@@ -17,7 +17,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格、�
 
 - **客户端**：`.mrpack` 用 Axolotl Launcher、Prism Launcher 等启动器导入，启动器会按清单下载全部模组。包里有 CurseForge 下载地址，只能导入启动器，不能上传到 Modrinth 网站。
 - **服务端**：解压 ZIP，运行 `python3 -B install_server.py /path/to/server`。脚本安装 NeoForge、下载服务端模组并校验 SHA-256，再复制配置和地形数据包。已有文件默认不覆盖，加 `--force` 才覆盖；加 `--accept-eula` 才写入 EULA。具体步骤见 Release 说明。
-- **Heracles 补丁版**：同一个 Release 里附有客户端用的 `heracles-neoforge-1.21.1-2.0.3-patch1.jar` 和它的 MIT 许可证。导入 `.mrpack` 时会自动下载，不用手动放。原因见 [已知问题](#已知问题与补丁)。
+- **Heracles 补丁版**：同一个 Release 里附有客户端用的 `heracles-neoforge-1.21.1-2.0.3-patch1.jar`，MIT 许可证全文写在 Release 说明里。导入 `.mrpack` 时会自动下载，不用手动放。原因见 [已知问题](#已知问题与补丁)。
 
 资源包和光影不在锁定清单里，Release 不包含。
 
@@ -34,7 +34,7 @@ python3 -B verify_pack.py pack.lock.json server "$SERVER_INSTANCE"
 
 - 推送到 `main` 且改了 `pack.lock.json`、`overrides/`、`licenses/`、`tools/` 或 `verify_pack.py` 时，GitHub Actions 重新构建并更新滚动的 `latest` Release。推送 `v*` 标签会生成对应版本的 Release，也可以手动触发。
 - 本地构建用 `python3 -B tools/build_release.py`，产物在 `dist/`。
-- Release 里只有客户端 `.mrpack`、服务端 ZIP、说明和 Heracles 补丁版，其余模组都引用官方下载地址。Modrinth 条目核对了官方 SHA-1 和 SHA-512。CurseForge 不提供官方哈希，清单记录文件 ID、CDN 地址和下载样本的 SHA-512。
+- Release 附件只有客户端 `.mrpack`、服务端 ZIP 和 Heracles 补丁版，说明写在 Release 正文里，其余模组都引用官方下载地址。Modrinth 条目核对了官方 SHA-1 和 SHA-512。CurseForge 不提供官方哈希，清单记录文件 ID、CDN 地址和下载样本的 SHA-512。
 - Heracles 补丁版的下载地址指向 `latest` Release 里的那个文件，构建时从那里下载、校验后再上传回去。所以不要删除 `latest` Release；万一删了，要先手动把这个 JAR 传回 `latest`，构建才能通过。
 - `overrides/client/` 和 `overrides/server/` 按实例根目录的相对路径放预置文件：客户端的 `config/fml.toml`（`earlyWindowControl=false`），服务端的 Infinite Railways、Millager 配置和 FTA 预设数据包。
 - CurseForge 文件优先用 `edge.forgecdn.net`。Spice of Life: Carrot Edition 在 `mediafilez.forgecdn.net/files/7374/098/` 返回 403，`edge.forgecdn.net/files/7374/98/`（去掉文件 ID 后半段的前导零）可以下载。

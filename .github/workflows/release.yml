@@ -40,8 +40,9 @@ jobs:
           server=(dist/*-server-*.zip)
           [[ ${#client[@]} -eq 1 && ${#server[@]} -eq 1 ]]
           notes=dist/RELEASE_NOTES.md
-          extras=(dist/*.jar dist/LICENSE-*)
-          assets=("${client[0]}" "${server[0]}" "$notes" "${extras[@]}")
+          # RELEASE_NOTES.md becomes the release body, not an asset.
+          extras=(dist/*.jar)
+          assets=("${client[0]}" "${server[0]}" "${extras[@]}")
           commit=$(git rev-parse HEAD)
 
           if [[ "$GITHUB_REF_TYPE" == tag ]]; then
@@ -67,13 +68,9 @@ jobs:
           fi
           gh release edit "$tag" --title "$title" --notes-file "$notes" "${edit_options[@]}"
 
-          if [[ "$tag" == latest ]]; then
-            old_assets=$(gh release view "$tag" --json assets --jq '.assets[].name')
-            while IFS= read -r name; do
-              case "$name" in
-                "${client[0]##*/}"|"${server[0]##*/}") ;;
-                modpack-neoforge-1.21.1-*.mrpack|modpack-neoforge-1.21.1-server-*.zip)
-                  gh release delete-asset "$tag" "$name" --yes ;;
-              esac
-            done <<< "$old_assets"
-          fi
+          # Drop every asset that is not part of this build (old builds, legacy files).
+          declare -A keep=()
+          for asset in "${assets[@]}"; do keep["${asset##*/}"]=1; done
+          while IFS= read -r name; do
+            [[ -z "$name" || -n "${keep[$name]:-}" ]] || gh release delete-asset "$tag" "$name" --yes
+          done < <(gh release view "$tag" --json assets --jq '.assets[].name')

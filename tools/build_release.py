@@ -113,7 +113,9 @@ def release_notes(entries, baseline, version, client_asset, server_asset):
         for entry, asset in hosted:
             upstream = entry["source"].get("upstream", {})
             lines.append(f"- `{asset}`（{SIDE_NAMES[entry['side']]}）：上游补丁提交 `{upstream.get('patch_commit', '?')}`，"
-                         f"许可证见 `LICENSE-{Path(entry['source']['license']).name}`。导入 `.mrpack` 时启动器会自动下载，不用手动放。")
+                         "导入 `.mrpack` 时启动器会自动下载，不用手动放。上游许可证全文：")
+            license_text = (ROOT / entry["source"]["license"]).read_text(encoding="utf-8").strip()
+            lines += ["", "<details><summary>MIT License（Heracles）</summary>", "", "```text", license_text, "```", "", "</details>", ""]
     lines += [
         "", "## 安装客户端", "",
         f"1. 下载 `{client_asset}`，用支持 NeoForge 和 `.mrpack` 的启动器（如 Axolotl Launcher 或 Prism Launcher）导入。",
@@ -167,9 +169,7 @@ def build():
         extra = []
         for entry, asset in self_hosted(entries):
             shutil.copyfile(CACHE / entry["sha256"].lower(), staging / asset)
-            license_path = ROOT / entry["source"]["license"]
-            shutil.copyfile(license_path, staging / f"LICENSE-{license_path.name}")
-            extra += [asset, f"LICENSE-{license_path.name}"]
+            extra.append(asset)
         for name in (client_asset, server_asset, notes_asset, *dict.fromkeys(extra)):
             (staging / name).replace(DIST / name)
             print(f"dist/{name}")
