@@ -1,0 +1,4 @@
+/dist/
+/.release-cache/
+__pycache__/
+*.local.md

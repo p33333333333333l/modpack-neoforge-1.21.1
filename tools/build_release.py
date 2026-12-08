@@ -1,0 +1,183 @@
+"""Build client and server release assets without bundling mod JARs."""
+
+from collections import Counter
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+import shutil
+from urllib.parse import urlsplit
+from zipfile import ZIP_DEFLATED, ZipFile
+
+from install_server import fetch_mods
+
+
+ROOT = Path(__file__).resolve().parent.parent
+DIST = ROOT / "dist"
+CACHE = ROOT / ".release-cache"
+SLUG = "modpack-neoforge-1.21.1"
+NAME = "NeoForge 1.21.1 休闲生活服"
+SERVER_PRESET = "world/datapacks/reterraforged-preset-1.21.1.zip"
+SIDE_NAMES = {"client": "仅客户端", "server": "仅服务端", "both": "双端"}
+MANUAL_REASONS = {
+    "mods/solcarrot-1.21.1-1.16.6.jar": "锁定版本的官方下载地址返回 HTTP 403",
+}
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
+
+
+def release_version():
+    ref_type = os.environ.get("GITHUB_REF_TYPE")
+    tags = [] if ref_type else git("tag", "--points-at", "HEAD", "--list", "v*").splitlines()
+    if ref_type == "tag":
+        version = os.environ["GITHUB_REF_NAME"]
+    elif tags:
+        version = tags[0]
+    else:
+        version = git("show", "-s", "--format=%cd-%h", "--date=format:%Y%m%d", "HEAD")
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", version):
+        raise ValueError(f"Git version is not usable in an asset filename: {version!r}")
+    return version
+
+
+def add_overrides(archive, side, prefix):
+    root = ROOT / "overrides" / side
+    if not root.is_dir() or root.resolve() != root:
+        raise ValueError(f"missing or symlinked overrides/{side}")
+    for path in sorted(root.rglob("*")):
+        if path.is_symlink() or path.suffix.lower() == ".jar":
+            raise ValueError(f"cannot include override {path.relative_to(ROOT)}")
+        if path.is_file():
+            archive.write(path, f"{prefix}/{path.relative_to(root).as_posix()}")
+
+
+def make_index(entries, downloads, baseline, version):
+    index = {
+        "formatVersion": 1,
+        "game": "minecraft",
+        "versionId": version,
+        "name": NAME,
+        "dependencies": {key: baseline[key] for key in ("minecraft", "neoforge")},
+        "files": [],
+    }
+    for entry in entries:
+        if entry["source"] is None:
+            continue
+        path, side = entry["path"], entry["side"]
+        url, hashes, size = downloads[side, path]
+        index["files"].append({
+            "path": path,
+            "hashes": {name: hashes[name] for name in ("sha1", "sha512")},
+            "env": {"client": "required", "server": "required" if side == "both" else "unsupported"},
+            "downloads": [url],
+            "fileSize": size,
+        })
+    return index
+
+
+def self_hosted(entries):
+    """Return (entry, asset name) for patched JARs served from this repo's releases."""
+    return [(entry, Path(urlsplit(entry["source"]["url"]).path).name)
+            for entry in entries
+            if entry["source"] is not None and entry["source"].get("provider") == "github"]
+
+
+def release_notes(entries, baseline, version, client_asset, server_asset):
+    counts = Counter(entry["side"] for entry in entries)
+    manual = [entry for entry in entries if entry["source"] is None]
+    manual_counts = Counter(entry["side"] for entry in manual)
+    lines = [
+        f"# {NAME} {version}", "",
+        f"Minecraft **{baseline['minecraft']}** · NeoForge **{baseline['neoforge']}** · Java **{baseline['java']}**", "",
+        "| 安装端 | 锁定 JAR | 自动下载 | 手动安装 |", "| --- | ---: | ---: | ---: |",
+    ]
+    for side in ("client", "server"):
+        total = counts[side] + counts["both"]
+        missing = manual_counts[side] + manual_counts["both"]
+        lines.append(f"| {'客户端' if side == 'client' else '服务端'} | {total} | {total - missing} | {missing} |")
+    lines += ["", "## 手动安装", ""]
+    if not manual:
+        lines.append("本版本无需手动安装模组。")
+    for entry in manual:
+        path = entry["path"]
+        reason = MANUAL_REASONS.get(path, "锁定清单没有自动下载来源")
+        lines.append(f"- `{path}`（{SIDE_NAMES[entry['side']]}，{reason}）。取得匹配的 JAR 后放入实例对应路径。SHA-256 `{entry['sha256']}`。")
+    hosted = self_hosted(entries)
+    if hosted:
+        lines += ["", "## 随包发布的补丁版", ""]
+        for entry, asset in hosted:
+            upstream = entry["source"].get("upstream", {})
+            lines.append(f"- `{asset}`（{SIDE_NAMES[entry['side']]}）：上游补丁提交 `{upstream.get('patch_commit', '?')}`，"
+                         f"许可证见 `LICENSE-{Path(entry['source']['license']).name}`。导入 `.mrpack` 时启动器会自动下载，不用手动放。")
+    lines += [
+        "", "## 安装客户端", "",
+        f"1. 下载 `{client_asset}`，用支持 NeoForge 和 `.mrpack` 的启动器（如 Axolotl Launcher 或 Prism Launcher）导入。",
+        "2. 使用 Java 21，补齐上文标注为客户端或双端的手动安装项后启动。部分启动器可能限制 CurseForge 下载链接。",
+        "", "## 安装服务端", "",
+        f"1. 安装 Python 3.8+ 和 Java 21，将 `{server_asset}` 解压到独立目录。",
+        "2. 把服务端需要手动安装的 JAR 放进目标实例的 `mods/`。",
+        "3. 在解压目录运行 `python3 -B install_server.py /path/to/server`。确认接受 Minecraft EULA 后可加 `--accept-eula`。已有对应版本 NeoForge 的实例可加 `--skip-neoforge`。",
+        f"4. 首次启动前确认 `server.properties` 使用 `level-type=minecraft:normal` 和 `level-name=world`，并且 `{SERVER_PRESET}` 已就位。安装时会保留已有的配置和世界文件，`--force` 会替换与预置文件同名的文件。",
+        "5. 进入目标实例目录运行 `./run.sh`（Linux）或 `run.bat`（Windows）。", "",
+        "测试安装可以加 `--allow-missing`，它仅允许缺少手动安装项。实际开服前请补齐，并从解压目录运行 `python3 -B verify_pack.py pack.lock.json server /path/to/server`。", "",
+    ]
+    return "\n".join(lines)
+
+
+def build():
+    sys.path.insert(0, str(ROOT))
+    from verify_pack import BASELINE, load_lock
+
+    lock = ROOT / "pack.lock.json"
+    by_side = load_lock(lock)
+    entries = sorted({(entry["side"], entry["path"]): entry
+                      for side in by_side.values() for entry in side.values()}.values(),
+                     key=lambda entry: (entry["path"], entry["side"]))
+    version = release_version()
+    client_asset = f"{SLUG}-{version}.mrpack"
+    server_asset = f"{SLUG}-server-{version}.zip"
+    notes_asset = "RELEASE_NOTES.md"
+    if not (ROOT / "overrides" / "server" / SERVER_PRESET).is_file():
+        raise ValueError(f"missing required server override: overrides/server/{SERVER_PRESET}")
+    CACHE.mkdir(exist_ok=True)
+    downloads = fetch_mods(entries, lambda entry: CACHE / entry["sha256"].lower(), strict_cache=True)
+    computed = sum(entry["source"] is not None and "sha512" not in entry["source"] for entry in entries)
+    print(f"Verified {len(downloads)} downloadable JAR(s) against SHA-256, "
+          f"including {len(downloads) - computed} against a locked SHA-512.")
+    index = make_index(sorted(by_side["client"].values(), key=lambda entry: entry["path"]),
+                       downloads, BASELINE, version)
+    DIST.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=DIST) as directory:
+        staging = Path(directory)
+        with ZipFile(staging / client_asset, "w", ZIP_DEFLATED) as archive:
+            archive.writestr("modrinth.index.json", json.dumps(index, indent=2, ensure_ascii=False) + "\n")
+            add_overrides(archive, "client", "overrides")
+        with ZipFile(staging / server_asset, "w", ZIP_DEFLATED) as archive:
+            archive.write(ROOT / "tools" / "install_server.py", "install_server.py")
+            archive.write(lock, "pack.lock.json")
+            archive.write(ROOT / "verify_pack.py", "verify_pack.py")
+            add_overrides(archive, "server", "overrides/server")
+        (staging / notes_asset).write_text(
+            release_notes(entries, BASELINE, version, client_asset, server_asset), encoding="utf-8")
+        extra = []
+        for entry, asset in self_hosted(entries):
+            shutil.copyfile(CACHE / entry["sha256"].lower(), staging / asset)
+            license_path = ROOT / entry["source"]["license"]
+            shutil.copyfile(license_path, staging / f"LICENSE-{license_path.name}")
+            extra += [asset, f"LICENSE-{license_path.name}"]
+        for name in (client_asset, server_asset, notes_asset, *dict.fromkeys(extra)):
+            (staging / name).replace(DIST / name)
+            print(f"dist/{name}")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(build())
+    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+        sys.exit(f"error: {exc}")

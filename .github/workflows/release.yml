@@ -1,0 +1,79 @@
+name: Build and publish pack releases
+
+'on':
+  push:
+    branches: [main]
+    tags: ['v*']
+    paths:
+      - pack.lock.json
+      - 'overrides/**'
+      - 'licenses/**'
+      - 'tools/**'
+      - verify_pack.py
+      - .github/workflows/release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pack-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+      - name: Build client pack and server bundle
+        run: python3 -B tools/build_release.py
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          shopt -s nullglob
+          client=(dist/*.mrpack)
+          server=(dist/*-server-*.zip)
+          [[ ${#client[@]} -eq 1 && ${#server[@]} -eq 1 ]]
+          notes=dist/RELEASE_NOTES.md
+          extras=(dist/*.jar dist/LICENSE-*)
+          assets=("${client[0]}" "${server[0]}" "$notes" "${extras[@]}")
+          commit=$(git rev-parse HEAD)
+
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            tag="$GITHUB_REF_NAME"
+            title="Pack $tag"
+            create_options=(--verify-tag --latest=false)
+            edit_options=()
+          else
+            tag=latest
+            title="Latest pack build"
+            create_options=(--target "$commit" --latest)
+            edit_options=(--latest)
+          fi
+
+          if ! gh release view "$tag" > /dev/null; then
+            gh release create "$tag" "${assets[@]}" --title "$title" --notes-file "$notes" "${create_options[@]}"
+            exit
+          fi
+
+          gh release upload "$tag" "${assets[@]}" --clobber
+          if [[ "$tag" == latest ]]; then
+            gh api --method PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/latest" -f sha="$commit" -F force=true > /dev/null
+          fi
+          gh release edit "$tag" --title "$title" --notes-file "$notes" "${edit_options[@]}"
+
+          if [[ "$tag" == latest ]]; then
+            old_assets=$(gh release view "$tag" --json assets --jq '.assets[].name')
+            while IFS= read -r name; do
+              case "$name" in
+                "${client[0]##*/}"|"${server[0]##*/}") ;;
+                modpack-neoforge-1.21.1-*.mrpack|modpack-neoforge-1.21.1-server-*.zip)
+                  gh release delete-asset "$tag" "$name" --yes ;;
+              esac
+            done <<< "$old_assets"
+          fi
