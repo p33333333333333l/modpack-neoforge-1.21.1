@@ -19,6 +19,8 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 
 新实例预设启用资源包，语言为简体中文，最大帧率为无限制。为减轻帧率压力，渲染距离 10、模拟距离 8、粒子「减少」、生物群系过渡 1、关闭实体阴影、云为「快速」。视场角默认 90，界面尺寸默认 5（窗口放不下时游戏自动降到最大可用档）。Distant Horizons 默认不渲染（「Distant Horizons 设置 → 启用渲染」可打开）。光影在「视频设置 → 光影包」手动开启。多人游戏列表预置「丸子星（国内线路）」`mc.p3l.me` 和「丸子星（海外线路）」`mc-global.p3l.me`（`configureddefaults/servers.dat`）。这些预设由 Configured Defaults 在实例没有对应文件时写入，`options.txt` 缺的项会补上，更新整合包不会覆盖玩家改过的设置。
 
+新世界和内测服默认：一半在线玩家睡觉即可跳过夜晚（`playersSleepingPercentage 50`），开启 Millager 野外戍民巡逻队（`millager:enable_wild_patrols`）和 Promaid 殉道坛生成（`promaidAltar`）。这些由两端的 Moonlight 全局数据包 `moonlight-global-datapacks/gamerule-defaults` 在每个世界首次加载时设置一次，之后用 `/gamerule` 改过的值不会被覆盖。内测服已用 RCON 确认三项生效。
+
 资源包从下到上依次为模组自带包、机械动力附属汉化、Modded Swords x Punchy!、Hyper Punchy、Punchy Swimming Fix、Drigo 3D Lanterns、Just 3D Potions、Animated 3D Wind Charge、Fresh End Crystal、Itemed arrows、Waystones 材质、I18n 汉化、钠汉化、Explorer's Compass 结构汉化。Punchy Swimming Fix 只标了 1.21.9 以后的包格式，内容只有 Punchy 的动作文件；它和结构汉化一样预设为「不兼容仍启用」。
 
 | 包 | 版本 | 用途 |

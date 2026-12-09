@@ -1,0 +1,3 @@
+gamerule playersSleepingPercentage 50
+gamerule millager:enable_wild_patrols true
+gamerule promaidAltar true
