@@ -103,7 +103,7 @@ def release_notes(entries, baseline, version, client_asset, server_asset):
         missing = manual_counts[side] + manual_counts["both"]
         lines.append(f"| {'客户端' if side == 'client' else '服务端'} | {total} | {total - missing} | {missing} |")
     if packs:
-        lines += ["", "客户端另含资源包、光影包和数据包，首次启动时自动启用资源包和 Complementary Unbound 光影，之后以玩家自己的设置为准；"
+        lines += ["", "客户端另含资源包、光影包和数据包，导入后默认不启用，资源包和光影包在游戏设置里手动打开；"
                   "数据包在单人新建世界时从「更多 → 数据包」拖入，联机以服务器世界为准：", ""]
         lines += [f"- `{entry['path']}`（{entry['version']}）" for entry in packs]
     lines += ["", "## 手动安装", ""]
