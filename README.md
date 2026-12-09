@@ -6,7 +6,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 
 截至 2026-12-10：
 
-- 当前锁定清单共 271 条。203 个 JAR 为双端，49 个仅客户端，3 个仅服务端（BlueMap、Vouch、Heracles 官方版），另有 16 个客户端外置包。现有 Axolotl 客户端通过 252 个 JAR 和 16 个锁定包的校验，随包提供的 FTA 预设也与仓库一致。12-10 移除 FurniCraft、Blueprint、Buzzier Bees、High Noon 后，内测服 206 个 JAR 校验通过。游戏内项目见首测清单。[锁定清单](pack.lock.json)
+- 当前锁定清单共 270 条。202 个 JAR 为双端，49 个仅客户端，3 个仅服务端（BlueMap、Vouch、Heracles 官方版），另有 16 个客户端外置包。客户端应有 251 个 JAR 和 16 个锁定包，重新导入后用校验脚本核对。12-10 移除 FurniCraft、Blueprint、Buzzier Bees、High Noon、Crop Critters 后，内测服 205 个 JAR 校验通过。游戏内项目见首测清单。[锁定清单](pack.lock.json)
 - 内测服已用 ReTerraForged: From the Ashes（FTA）新开世界，登录需要正版验证和 Vouch 0.4.1 的本服独立密码。
 - 出生点周围 1,500 格已预生成，范围外探索仍可能卡顿。铁路只铺好一小部分，预生成效果和其他联机功能待验收。见 [卡顿](#卡顿)和[首测清单](#首测清单)。
 
@@ -143,6 +143,7 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 | Save My Shaky Network 1.4.5（双端） | 12-09 装上 | 拦截 Placebo、Aquamirae、Quark 的赞助者名单和更新检查请求，不影响正版验证、皮肤和连服。默认配置。1.4.4 配 Aquamirae 会崩（[#20](https://github.com/gizmo-ds/smsn-mod/issues/20)），1.4.5 已修。 |
 | ProjectE / Botania / Storage Drawers 13.11.4 / Pixelmon 9.4.3 | 不装 | 依次因为：专服崩溃；没有 1.21.1 版；压实抽屉吞物品；NPC 战斗崩溃。 |
 | RoadWeaver 2.3.2 | 不装 | 有专服崩溃报告，功能与 Country Roads 重复。 |
+| Crop Critters 1.5.0 | 12-10 移除 | 用户决定。它让作物种子能种在泥土、草方块等非耕地方块上（`VegetationBlockMixin` 放宽 `mayPlaceOn`，`CropBlockMixin` 让作物在泥土上不掉落），但不在耕地上的作物不会生长，配置里没有开关。它的杂草、作物小生物、灵魂耕地和种子球一起移除，已生成的这些方块和物品会消失。 |
 | Moog's Paths 1.2.0 | 移除 | 与 Country Roads 重复，路面和路灯不合原版风格。 |
 | Distant Horizons 3.4.1（双端） | 12-09 加入，待首测 | 远景地形。FTA 的地形客户端按种子算不出来，所以服务端也装，由服务端真实生成区块后出远景，结果准确但更吃 CPU。新实例客户端默认不渲染，需要时自己打开。未关闭的风险：Iris 1.8.14-beta.1 配 DH 报 `DhApi$Delayed.configs` NPE 后禁用光影（[Iris #3346](https://github.com/IrisShaders/Iris/issues/3346)）；专服玩家全退出后 DH-IO 线程占约 10 核（[#1362](https://gitlab.com/distant-horizons-team/distant-horizons/-/work_items/1362)，可用 `generation.plan DISABLED` 规避）；专服堆增长（[#1365](https://gitlab.com/distant-horizons-team/distant-horizons/-/work_items/1365)，26.3 Fabric 报告）；飞行器在远处被 LOD 遮挡（[Sable #376](https://github.com/ryanhcode/sable/issues/376)）。已不成立的旧备注：Chunky 专服崩溃（[#1329](https://gitlab.com/distant-horizons-team/distant-horizons/-/work_items/1329)）已关闭；深度排序问题（[#1304](https://gitlab.com/distant-horizons-team/distant-horizons/-/work_items/1304)）由 DH 要求 SSRD 高于 1.8.6 处理，包内为 2.1.1-beta；空转忙等（#1352）3.4.0 已修。DH 生成的区块不带光照数据，BlueMap 可能缺块。以上均为公开报告，尚未实机复现。 |
 | Turbo for Distant Horizons 1.6.4 | 12-10 移除 | 内测服启动自检时，它算的主世界高度与 FTA 实际地形 32 个采样点全部不符（`heights agree on 0 of 32`），主世界自动退回 DH 自带生成，Turbo 只接管下界、末地等少数维度，对本包没有实际收益。已移出清单、内测服和收藏。社区另有指其抄袭 DH SeedGen 的留言（[#1](https://github.com/Pocky-l/dhturbo/issues/1)），未附证据。 |

@@ -1105,20 +1105,6 @@
   },
   {
    "side": "both",
-   "path": "mods/cropcritters-neoforge-1.21.1-1.5.0.jar",
-   "sha256": "503fe2da6f6184bb99cd2bc0952a87d6632b8a9168ce621016c5c0912c8f02cb",
-   "version": "1.5.0",
-   "source": {
-    "provider": "modrinth",
-    "project_id": "5u8twXEK",
-    "version_id": "B5anPvZD",
-    "url": "https://cdn.modrinth.com/data/5u8twXEK/versions/B5anPvZD/cropcritters-neoforge-1.21.1-1.5.0.jar",
-    "release_url": "https://modrinth.com/mod/5u8twXEK/version/B5anPvZD",
-    "sha512": "05a3e61aa84302c6d314fc1540ee2ff31fb81738cd30cf2f6033a027f1d0149cd0ea9384b4f1ffc6f1502e1a02b7e3686319edcb23c4a959a0d69837015c52d4"
-   }
-  },
-  {
-   "side": "both",
    "path": "mods/cupboard-1.21.1-4.2.jar",
    "sha256": "5162922647fe07c7b9f446870915b57ddd0ae9dcf56b243611130fea30f2f77a",
    "version": "4.2",
