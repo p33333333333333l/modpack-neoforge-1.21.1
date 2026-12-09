@@ -12,8 +12,8 @@ from pathlib import Path
 BASELINE = {"schema": 1, "minecraft": "1.21.1", "neoforge": "21.1.268", "java": 21}
 SIDES = ("client", "server")
 JAR_PATH = re.compile(r"mods/[^/\\:\x00-\x1f]+(?i:\.jar)")
-# Resource and shader packs are client-only; extra user packs in these folders are allowed.
-PACK_PATH = re.compile(r"(?:resourcepacks|shaderpacks)/[^/\\:\x00-\x1f]+(?i:\.zip)")
+# Resource, shader and data packs are client-only; extra user packs in these folders are allowed.
+PACK_PATH = re.compile(r"(?:resourcepacks|shaderpacks|datapacks)/[^/\\:\x00-\x1f]+(?i:\.zip)")
 SHA256 = re.compile(r"[0-9a-fA-F]{64}")
 
 
@@ -42,7 +42,7 @@ def load_lock(path):
             JAR_PATH.fullmatch(target) or (side == "client" and PACK_PATH.fullmatch(target))
         ):
             raise ValueError(f"{label}.path must be mods/<name>.jar, or a client "
-                             "resourcepacks/ or shaderpacks/ <name>.zip")
+                             "resourcepacks/, shaderpacks/ or datapacks/ <name>.zip")
         if not isinstance(digest, str) or not SHA256.fullmatch(digest):
             raise ValueError(f"{label}.sha256 must be 64 hexadecimal digits")
         if not isinstance(version, str) or not version.strip():

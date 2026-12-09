@@ -4113,24 +4113,6 @@
   },
   {
    "side": "client",
-   "path": "resourcepacks/LowOnFire v26.2§8.zip",
-   "sha256": "25fc89fedc6d47fe2480a60910c65c8fd8b50121aaab919933e47cc6ba730a67",
-   "version": "26.3",
-   "source": {
-    "provider": "modrinth",
-    "project_id": "RRxvWKNC",
-    "version_id": "yQdcUfnr",
-    "url": "https://cdn.modrinth.com/data/RRxvWKNC/versions/yQdcUfnr/LowOnFire%20v26.2%C2%A78.zip",
-    "release_url": "https://modrinth.com/project/RRxvWKNC/version/yQdcUfnr",
-    "sha512": "713a20a8171c8249c30d9eb72342162754c627c7a86dc0971cb555faf43c322c181fd5546e0c770fc9ae922161ee846a7af951267c1d9a8a75af466a17e19d5e",
-    "official_hashes_verified": [
-     "sha1",
-     "sha512"
-    ]
-   }
-  },
-  {
-   "side": "client",
    "path": "resourcepacks/Modded Swords x Punchy! 1.20.1 - 1.21.1 v1.5.2.zip",
    "sha256": "a172cce45c02cd773363a616ce4f959e596c74a7aca2d85c5ed260a8d6545482",
    "version": "1.5.2",
@@ -4195,6 +4177,60 @@
     "url": "https://cdn.modrinth.com/data/R6NEzAwj/versions/6R8q1g3h/ComplementaryUnbound_r5.10.1.zip",
     "release_url": "https://modrinth.com/project/R6NEzAwj/version/6R8q1g3h",
     "sha512": "a4dd92aad49c96db70c12e5958febb45aea39db9d05705b9e7cab564c3e24c7b41ed39ce900a955747f2505728198b996320117429a26854781ec47264dbad02",
+    "official_hashes_verified": [
+     "sha1",
+     "sha512"
+    ]
+   }
+  },
+  {
+   "side": "client",
+   "path": "datapacks/hopobetterruinedportals-1-21-3-1-4-4b.zip",
+   "sha256": "c1e68c98ea538167ca7d4ac530c254e9d5dd400bee408b0d72574b3c7f29e14b",
+   "version": "1.4.4b-datapack",
+   "source": {
+    "provider": "modrinth",
+    "project_id": "hIpLSyga",
+    "version_id": "LPzbrvx2",
+    "url": "https://cdn.modrinth.com/data/hIpLSyga/versions/LPzbrvx2/hopobetterruinedportals-1-21-3-1-4-4b.zip",
+    "release_url": "https://modrinth.com/project/hIpLSyga/version/LPzbrvx2",
+    "sha512": "5c19550c0d26490b329bf2fe0448dcac39e7a69954f80b7f6158472a4f9d4fffb20e0e71306ad222b18c8a9ba2444bd756df251f2e643a939a48ba4e826e561d",
+    "official_hashes_verified": [
+     "sha1",
+     "sha512"
+    ]
+   }
+  },
+  {
+   "side": "client",
+   "path": "datapacks/Panda Temple.zip",
+   "sha256": "d9f780817db0b6b4caba075b758a24dc448630cdf89444eaa6a4e2b06e67240f",
+   "version": "V1-1.21+",
+   "source": {
+    "provider": "modrinth",
+    "project_id": "z0qJSbtP",
+    "version_id": "iH5FicSI",
+    "url": "https://cdn.modrinth.com/data/z0qJSbtP/versions/iH5FicSI/Panda%20Temple.zip",
+    "release_url": "https://modrinth.com/project/z0qJSbtP/version/iH5FicSI",
+    "sha512": "a8a533bcd0197ca889350b3195dfa00b77cdb9068039ff9bac338991941b363fcdabbbb594bd6712c3fcf978a202f74eacf3836300304b417a22c73946bd9276",
+    "official_hashes_verified": [
+     "sha1",
+     "sha512"
+    ]
+   }
+  },
+  {
+   "side": "client",
+   "path": "datapacks/Towers_Of_The_Wild_Reworked-v4.4.4+1.21-26.2-Regular.zip",
+   "sha256": "6ef8182cb47e1a06839bf25daddef97d897c74165423e4adb6a7ba11071cdffc",
+   "version": "v4.4.4",
+   "source": {
+    "provider": "modrinth",
+    "project_id": "iqOgCgNa",
+    "version_id": "ZX6y4Poc",
+    "url": "https://cdn.modrinth.com/data/iqOgCgNa/versions/ZX6y4Poc/Towers_Of_The_Wild_Reworked-v4.4.4%2B1.21-26.2-Regular.zip",
+    "release_url": "https://modrinth.com/project/iqOgCgNa/version/ZX6y4Poc",
+    "sha512": "a656800226a4dc08eb3c5b71df37b436033ed8aed60112b7e8c654e7f47f017365fb1b58278e1121da0f38ea17ba347276da91a2f068ade77c4974d46d051d71",
     "official_hashes_verified": [
      "sha1",
      "sha512"
