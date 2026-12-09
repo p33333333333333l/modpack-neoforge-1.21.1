@@ -199,6 +199,7 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 - **Heracles 2.0.3**（Odyssey Quests）官方客户端在同步任务时因 `Heracles.getRegistryAccess` 空指针断开。上游修复尚未发布。客户端用补丁版，只把 `HeraclesNeoForgeClient.class` 换为上游修复，专服仍用官方版。新版发布后换回官方版。[#292](https://github.com/terrarium-earth/Heracles/issues/292) · [上游提交 0f71ee8](https://github.com/terrarium-earth/Heracles/commit/0f71ee807a8e6fd1189a90085b0ff13995dc99bb)
 - **BluemapCreateEntityAddon 1.3.0-5.7** 把整段弯轨或坡轨画在起点高清瓦片，起点离开加载范围后整段消失，调高 `hires-slider-default` 无效。内测服用 `createentityaddon-1.3.0-5.7-tileclip2.jar` 按瓦片分画。本地 225 块瓦片渲染耗时 25.8 秒（原版 25.7 秒），近景和斜视角均能看到完整双线。换 JAR 后重启专服，再用 `bluemap force-update <地图 ID>` 重画瓦片。上游发布修复后换回官方版。[#15](https://github.com/BeneHenke/BluemapCreateEntityAddon/issues/15)
 - **Create Stuff 'N Additions 2.1.5a** 默认禁用踏云附魔效果。服务端预置 `config/create-stuff-additions.toml` 已设 `enableAboveCloudEnchant=true`，修改后要重启，服务器会同步配置。
+- **Touhou Little Maid Promaid 1.4.0** 默认开启内置日语语音（`jarPackEnabled`），在系统消息、排班和亲昵台词时播放，优先级高于车万女仆语音包，播放时还会静音原生语音包，玩家切换的语音包听起来像没生效。联机时由服务端决定是否播放，单人用实例自己的配置，所以两端都预置了 `config/promaid-common.toml`，其中 `jarPackEnabled=false`：专服在 `overrides/server/config/`，客户端在 `configureddefaults/config/`（实例没有这个文件时才写入）。关闭后，没装语音包的玩家听车万女仆自带的默认语音。改专服配置后要重启。
 - **Vouch 0.4.1** 的注册或登录命令可能把明文密码留在客户端聊天历史。联测只用一次性密码，正式上线前再评估。
 - **Vouch 0.4.1 的 Tab 列表**已实机复现新玩家登录后仍不显示。`PreAuthManager.showInTabList` 只发 `ADD_PLAYER`，缺少 `UPDATE_LISTED`。专服已设 `ui.effects.hide_from_tab_list=false`，登录前仍由 `hide_from_others` 隐身。
 - **IMBlocker 5.6.3**：5.6.2 在 NeoForge 1.21.1 上启动崩溃，5.6.3 已修（[#164](https://github.com/reserveword/IMBlocker/issues/164)）。Linux 下切换输入法的效果待确认。
