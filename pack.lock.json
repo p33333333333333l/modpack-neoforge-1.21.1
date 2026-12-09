@@ -4095,24 +4095,6 @@
   },
   {
    "side": "client",
-   "path": "resourcepacks/Sodium(钠)模组汉化包8.zip",
-   "sha256": "a8691a5fa0933cb78a8318ab7232b6fe1e63fd6f1ae3e04a82c659e6e25b3b19",
-   "version": "8.0",
-   "source": {
-    "provider": "modrinth",
-    "project_id": "c6ZgwIPR",
-    "version_id": "A6OVXPOV",
-    "url": "https://cdn.modrinth.com/data/c6ZgwIPR/versions/A6OVXPOV/Sodium%28%E9%92%A0%29%E6%A8%A1%E7%BB%84%E6%B1%89%E5%8C%96%E5%8C%858.zip",
-    "release_url": "https://modrinth.com/project/c6ZgwIPR/version/A6OVXPOV",
-    "sha512": "feb6aa03e47075127e12c03df8108d66e3c3468ff8a6f461f2d4026cea89f05161baeea436645cbafd95d8334b8b0ce4126f2531d874f0c3dc5176d2f1013b3b",
-    "official_hashes_verified": [
-     "sha1",
-     "sha512"
-    ]
-   }
-  },
-  {
-   "side": "client",
    "path": "resourcepacks/Modded Swords x Punchy! 1.20.1 - 1.21.1 v1.5.2.zip",
    "sha256": "a172cce45c02cd773363a616ce4f959e596c74a7aca2d85c5ed260a8d6545482",
    "version": "1.5.2",
@@ -4233,6 +4215,142 @@
     "sha512": "a656800226a4dc08eb3c5b71df37b436033ed8aed60112b7e8c654e7f47f017365fb1b58278e1121da0f38ea17ba347276da91a2f068ade77c4974d46d051d71",
     "official_hashes_verified": [
      "sha1",
+     "sha512"
+    ]
+   }
+  },
+  {
+   "side": "client",
+   "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
+   "sha256": "0b6594418245efbe4ae2cf7fde133878d56a4c41eff06e231ba7e1a233e0b615",
+   "version": "1.11.4",
+   "source": {
+    "provider": "modrinth",
+    "project_id": "zV5r3pPn",
+    "version_id": "GJTnQGfe",
+    "url": "https://cdn.modrinth.com/data/zV5r3pPn/versions/GJTnQGfe/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
+    "release_url": "https://modrinth.com/mod/zV5r3pPn/version/GJTnQGfe",
+    "sha512": "541d39edf2781676d9777e3c4a18f179f0b0c04f3ea10d279154996b165e02ae5431100f74f95125ba6df2d7f78aacb9353a02e0c2a436b878e7393788cb0a6b",
+    "official_hashes_verified": [
+     "sha512"
+    ]
+   }
+  },
+  {
+   "side": "client",
+   "path": "mods/waveycapes-neoforge-1.11.3-mc1.21.1.jar",
+   "sha256": "f24f8bf4282c67f0cb9278e92264d801f7ccd4eafd7a76be1b836f525ec190a1",
+   "version": "1.11.3",
+   "source": {
+    "provider": "modrinth",
+    "project_id": "kYuIpRLv",
+    "version_id": "A5I6bbOi",
+    "url": "https://cdn.modrinth.com/data/kYuIpRLv/versions/A5I6bbOi/waveycapes-neoforge-1.11.3-mc1.21.1.jar",
+    "release_url": "https://modrinth.com/mod/kYuIpRLv/version/A5I6bbOi",
+    "sha512": "42a285e1cbf0e4b04d29d31a65963c71b10947980cab2f8c6463d77714ddf14a0e9b8220b450bbd0a916fe73f647ffd0d43e7a6b548d81652dea3eb681bba6da",
+    "official_hashes_verified": [
+     "sha512"
+    ]
+   }
+  },
+  {
+   "side": "client",
+   "path": "resourcepacks/SodiumTranslations.zip",
+   "sha256": "0c0c7321b39d6cfdb6bb633fd2aa0eb9f4f4aef4c6a6b9d06bb161e4c6771fb9",
+   "version": "v9.3.0",
+   "source": {
+    "provider": "modrinth",
+    "project_id": "yfDziwn1",
+    "version_id": "TIpF6VOz",
+    "url": "https://cdn.modrinth.com/data/yfDziwn1/versions/TIpF6VOz/SodiumTranslations.zip",
+    "release_url": "https://modrinth.com/project/yfDziwn1/version/TIpF6VOz",
+    "sha512": "09a6605c3fa09aa0d3746d008d4dd8fb461a14f6dd68c4adfa94434abf3d6db532b82fe4accf9923ea260b29f2e799684ec5f97a082f70f6844363ab6c43a7d8",
+    "official_hashes_verified": [
+     "sha512"
+    ]
+   }
+  },
+  {
+   "side": "client",
+   "path": "resourcepacks/探险者指南针结构汉化 v3.3.zip",
+   "sha256": "eba794c14eaf1b6684bea3c2cc05ad6b1c89f287f999658ade740c4df86664d1",
+   "version": "v3.3",
+   "source": {
+    "provider": "modrinth",
+    "project_id": "nphazg3u",
+    "version_id": "Qhg472r3",
+    "url": "https://cdn.modrinth.com/data/nphazg3u/versions/Qhg472r3/%E6%8E%A2%E9%99%A9%E8%80%85%E6%8C%87%E5%8D%97%E9%92%88%E7%BB%93%E6%9E%84%E6%B1%89%E5%8C%96%20v3.3.zip",
+    "release_url": "https://modrinth.com/project/nphazg3u/version/Qhg472r3",
+    "sha512": "1f818242e5d29f3ef9512ad104e81893538d779462625eaf9b9bcd7762783a85e73b936c875906310e0a9a7b63d09e5826ae263796ed46808566be8c096e45cf",
+    "official_hashes_verified": [
+     "sha512"
+    ]
+   }
+  },
+  {
+   "side": "client",
+   "path": "resourcepacks/Create Chinese Translation.zip",
+   "sha256": "76f53290845b8dd3e6aa62b2d23f57ec8af4440819f686e8dfcc893fd98224b5",
+   "version": "2.0.1",
+   "source": {
+    "provider": "modrinth",
+    "project_id": "b1AN6IrD",
+    "version_id": "6IpPawOQ",
+    "url": "https://cdn.modrinth.com/data/b1AN6IrD/versions/6IpPawOQ/Create%20Chinese%20Translation.zip",
+    "release_url": "https://modrinth.com/project/b1AN6IrD/version/6IpPawOQ",
+    "sha512": "4ece28bc89fb739e34eb24935239c809d0177cbf64f5dae1acd7abff7c6b399600a006fe3d770fcbdd312589dcd96e4a3b7ef9deaaefccdd301b920c224c12f6",
+    "official_hashes_verified": [
+     "sha512"
+    ]
+   }
+  },
+  {
+   "side": "both",
+   "path": "mods/ItemPhysic_NEOFORGE_v1.8.17_mc1.21.1.jar",
+   "sha256": "71e6085c5a31fa4c5dce3908ce41a7f896c6a67f122fa062a5913971d02d0ac9",
+   "version": "1.8.17",
+   "source": {
+    "provider": "modrinth",
+    "project_id": "aT8BzaOj",
+    "version_id": "rYw9JKpB",
+    "url": "https://cdn.modrinth.com/data/aT8BzaOj/versions/rYw9JKpB/ItemPhysic_NEOFORGE_v1.8.17_mc1.21.1.jar",
+    "release_url": "https://modrinth.com/mod/aT8BzaOj/version/rYw9JKpB",
+    "sha512": "4fd8eef8eaeadb4f90244c4f98ce641da65d7fa379bb2cc071047effe78bb59bc61390c61c1193e6f30d3d5aa87e9fe8a88547945d29a388d4e740e64cdb4b60",
+    "official_hashes_verified": [
+     "sha512"
+    ]
+   }
+  },
+  {
+   "side": "server",
+   "path": "mods/HopoBetterUnderwaterRuins-[1.21.1-1.21.3]-1.2.1b.jar",
+   "sha256": "818206b8a031fa16169428681cbebafbd20270b7b34331b5b20e15af34664563",
+   "version": "1.2.1b",
+   "source": {
+    "provider": "modrinth",
+    "project_id": "BuWCQzqf",
+    "version_id": "cCUmdH6y",
+    "url": "https://cdn.modrinth.com/data/BuWCQzqf/versions/cCUmdH6y/HopoBetterUnderwaterRuins-%5B1.21.1-1.21.3%5D-1.2.1b.jar",
+    "release_url": "https://modrinth.com/mod/BuWCQzqf/version/cCUmdH6y",
+    "sha512": "a659df6cc3409c8c334e034ffb7da09af08b084e22d5cc7c5e99c609727c5034dd0f4c1dce8f75fe6c845edb9a85b31d2b6605dd4870b1da4c2e1445fda749f7",
+    "official_hashes_verified": [
+     "sha512"
+    ]
+   }
+  },
+  {
+   "side": "server",
+   "path": "mods/better-chorus-trees-1.1.0.0.jar",
+   "sha256": "87bf2b28de27212e5137e793808426b854eab3a2aa9bdfee34b12d0dbb5a44be",
+   "version": "1.1.0.0+mod",
+   "source": {
+    "provider": "modrinth",
+    "project_id": "Ffd3QAwi",
+    "version_id": "GuKbtAYX",
+    "url": "https://cdn.modrinth.com/data/Ffd3QAwi/versions/GuKbtAYX/better-chorus-trees-1.1.0.0.jar",
+    "release_url": "https://modrinth.com/mod/Ffd3QAwi/version/GuKbtAYX",
+    "sha512": "90354b84068bdbb6343931410486b722c359e12d12f67a408b06508a48e3022b9fce0ac88f597235bf6b5475c6f63a2820e39ca0fe39b5275e1e4dd1ecf9d764",
+    "official_hashes_verified": [
      "sha512"
     ]
    }

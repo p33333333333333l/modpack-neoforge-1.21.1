@@ -6,7 +6,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格、�
 
 截至 2026-12-09：
 
-- **配装**：[锁定清单](pack.lock.json) 共 263 条：双端 186 条、仅客户端 56 条（含 5 个资源包、1 个光影包和 3 个数据包）、仅服务端 21 条。客户端 233 个 JAR 和 9 个包、内测服 207 个 JAR 都通过校验。
+- **配装**：[锁定清单](pack.lock.json) 共 270 条：双端 187 条、仅客户端 60 条（含 7 个资源包、1 个光影包和 3 个数据包）、仅服务端 23 条。客户端 236 个 JAR 和 11 个包、内测服 210 个 JAR 都通过校验。
 - **地形**：12-09 从 UltraTerraForged（UTG）换成 ReTerraForged: From the Ashes（FTA），新开了世界，见 [地形](#地形)。
 - **登录**：正版验证，另加 Vouch 0.4.1 的本服独立密码。
 - **未解决**：出生点半径 1,500 格已预生成，走出这片区域仍可能卡顿，见 [卡顿](#卡顿)。Infinite Railways 的铁路只铺好一小部分。还有一批功能没联机验收，见 [首测清单](#首测清单)。
@@ -19,7 +19,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格、�
 - **服务端**：解压 ZIP，运行 `python3 -B install_server.py /path/to/server`。脚本安装 NeoForge、下载服务端模组并校验 SHA-256，再复制配置和地形数据包。已有文件默认不覆盖，加 `--force` 才覆盖；加 `--accept-eula` 才写入 EULA。具体步骤见 Release 说明。
 - **Heracles 补丁版**：同一个 Release 里附有客户端用的 `heracles-neoforge-1.21.1-2.0.3-patch1.jar`，MIT 许可证全文写在 Release 说明里。导入 `.mrpack` 时会自动下载，不用手动放。原因见 [已知问题](#已知问题与补丁)。
 
-客户端 `.mrpack` 带 5 个资源包、1 个光影包和 3 个数据包。资源包和光影包导入后默认不启用，要在「选项 → 资源包」和「视频设置 → 光影包」里手动打开：
+客户端 `.mrpack` 带 7 个资源包、1 个光影包和 3 个数据包。资源包和光影包导入后默认不启用，要在「选项 → 资源包」和「视频设置 → 光影包」里手动打开。机械动力附属汉化包要排在已启用列表的最下面，只补缺的译名；Explorer's Compass 结构汉化的格式号是旧版，游戏会提示不兼容，确认启用即可，它只含语言文件。
 
 | 包 | 版本 | 用途 |
 |---|---|---|
@@ -27,7 +27,9 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格、�
 | [Itemed arrows](https://modrinth.com/resourcepack/7ZutAWfU/version/vz0L4dTc) | 2 | 射出的箭显示成物品图标的样子 |
 | [Fresh Waystones](https://modrinth.com/resourcepack/BcyGAwlg/version/p9SyNNXU) | 3.4 | Waystones 外观 |
 | [Modded Swords x Punchy!](https://modrinth.com/resourcepack/dJ0eaUH6/version/uAIEPgpB) | 1.5.2 | 模组剑的 Punchy 握持动作 |
-| [钠模组汉化包](https://modrinth.com/resourcepack/c6ZgwIPR/version/A6OVXPOV) | 8.0 | Sodium 0.8.13 的 89 条英文键里覆盖 73 条 |
+| [Translations for Sodium](https://modrinth.com/resourcepack/yfDziwn1/version/TIpF6VOz) | v9.3.0 | Sodium 0.8.13 的 89 条英文键里覆盖 88 条 |
+| [Explorer's Compass 结构汉化](https://modrinth.com/resourcepack/nphazg3u/version/Qhg472r3) | v3.3 | 探险家指南针里 152 个模组结构的中文名 |
+| [机械动力附属汉化包](https://modrinth.com/resourcepack/b1AN6IrD/version/6IpPawOQ) | 2.0.1 | 给 Sable 等 6 个模组补 330 条中文 |
 | [Complementary Unbound](https://modrinth.com/shader/R6NEzAwj/version/6R8q1g3h)（光影） | r5.10.1 | 需要 Iris |
 
 | [Towers of the Wild: Reworked](https://modrinth.com/datapack/iqOgCgNa/version/ZX6y4Poc)（数据包） | 4.4.4 Regular | 野外高塔 |
@@ -141,14 +143,19 @@ Create: Infinite Railways 0.3.1 和前置 Railways Untold 1.2.2 装在两端，�
 | Colorwheel | 技术阻断 | 与 Create Deep Seas 需要的 `irisflw` 冲突。 |
 | Better Trees 1.9.3 | 不装 | 与地形数据包有 14 个同名 `configured_feature`。 |
 | Keep Some Inventory 2.0.1 | 不装 | 加载时强制 `keepInventory=true` 并改写死亡掉落。 |
-| Mandala's GUI - Dark mode 2.1 | 待用户看过再定 | 12-09 复查：平台标了 1.21.1，552 张图里有 463 张对得上 1.21.1 的原版界面图，但 `pack.mcmeta` 写的格式 64、没写兼容范围，游戏会标成不兼容，要确认后才能启用。只改原版界面，模组界面仍是浅色，深浅混搭，也偏离原版风格。 |
+| Mandala's GUI - Dark mode 2.1 | 12-09 不装 | 用户决定，已移出收藏。格式号 64 没写兼容范围，游戏标为不兼容；只改原版界面，模组界面仍是浅色。 |
 | Pixlli Emiores V2 | 不装 | 覆盖 Pixlli 的 18 条矿石纹理。 |
-| Explorer's Compass 结构汉化 v3.3（仅客户端） | 12-09 建议装 | 探险家指南针开着 `translateStructureNames`，按 `structure.<命名空间>.<路径>` 查译名。内测服 247 个结构里它能翻译 152 个（Moog's、Formations、Explorify、Hopo、Aquamirae 等），现有语言包只翻了其中 1 个。 |
-| Translations for Sodium v9.3.0（仅客户端） | 12-09 建议替换钠汉化包 8.0 | Sodium 0.8.13 有 89 条英文键，它覆盖 88 条，钠汉化包 8.0 覆盖 73 条。两者同一命名空间，留一个即可。 |
-| 机械动力附属汉化包 2.0.1（仅客户端） | 12-09 建议装，排在其他语言包下面 | 115 个命名空间里本包装了 9 个，能补 330 条现在缺的中文：Sable 119、Simulated Coasters 109、Aerophysics Gantry 44、Climbable Ropes 26、Create Bic Bit 21、Linear Bearing 11。它也带 Aeroworks、Sodium 等已有译名，放在下层才不会盖掉现有译名。没有源码仓库。 |
-| Hopo Better Underwater Ruins 1.2.1b（仅服务端） | 12-09 待联测 | 新增 4 组水下遗迹，并改写原版沉船：间距从 24/4 改成 35/26，生成范围扩到海洋、海滩和河流。内测服没有其他模组改这几个文件。要像其他结构数据包一样在 FTA 隔离服里测一次。 |
-| Better Chorus Trees 1.1.0.0（仅服务端） | 12-09 可装 | 只替换 `minecraft:blocks/chorus_flower` 战利品表，砍茎时紫颂花一起掉落。内测服没有其他模组改这张表。 |
-| Fresh Animations 1.11.2 + Extensions 1.10.2 | 12-09 暂缓 | 要加 EMF 3.3.16 和 ETF 7.2.9（仅客户端）。EMF 有两个和本包相关的未关闭问题：玩家站在 Sable 物理结构上进入视距时动作冻结（[#552](https://github.com/Traben-0/Entity_Model_Features/issues/552)，最新 Sable 仍复现，触发条件是 Player Extensions），Create 仓库管理员帽子错位（[#541](https://github.com/Traben-0/Entity_Model_Features/issues/541)）。 |
+| Explorer's Compass 结构汉化 v3.3（仅客户端） | 12-09 装上 | 探险家指南针开着 `translateStructureNames`，按 `structure.<命名空间>.<路径>` 查译名。内测服 247 个结构里它能翻译 152 个（Moog's、Formations、Explorify、Hopo、Aquamirae 等），现有语言包只翻了其中 1 个。 |
+| Translations for Sodium v9.3.0（仅客户端） | 12-09 装上，替换钠汉化包 8.0 | Sodium 0.8.13 有 89 条英文键，它覆盖 88 条，钠汉化包 8.0 覆盖 73 条。钠汉化包已移出清单和收藏。 |
+| 机械动力附属汉化包 2.0.1（仅客户端） | 12-09 装上，排在最下面 | 115 个命名空间里本包装了 9 个，能补 330 条现在缺的中文：Sable 119、Simulated Coasters 109、Aerophysics Gantry 44、Climbable Ropes 26、Create Bic Bit 21、Linear Bearing 11。它也带 Aeroworks、Sodium 等已有译名，放在下层才不会盖掉现有译名。没有源码仓库。 |
+| Hopo Better Underwater Ruins 1.2.1b（仅服务端） | 12-09 装上 | 新增 4 组水下遗迹，并改写原版沉船：间距从 24/4 改成 35/26，生成范围扩到海洋、海滩和河流。内测服没有其他模组改这几个文件。12-09 FTA 隔离服（种子 731822617）对照测试：启动、重启都正常退出，没有新增 `ERROR`；`locate` 找到水下城市（722 格）、小遗迹（51 格）和化石（975 格），最近的沉船从 376 格变成 1,903 格。现有世界只在新生成的区块里出现。 |
+| Better Chorus Trees 1.1.0.0（仅服务端） | 12-09 装上 | 只替换 `minecraft:blocks/chorus_flower` 战利品表，砍茎时紫颂花一起掉落。内测服没有其他模组改这张表，和 Hopo 水下遗迹一起过了 FTA 隔离服测试。 |
+| Fresh Animations 1.11.2 + Extensions 1.10.2 | 12-09 不装 | 用户决定，已移出收藏。要加 EMF 3.3.16 和 ETF 7.2.9（仅客户端）。EMF 有两个和本包相关的未关闭问题：玩家站在 Sable 物理结构上进入视距时动作冻结（[#552](https://github.com/Traben-0/Entity_Model_Features/issues/552)，最新 Sable 仍复现，触发条件是 Player Extensions），Create 仓库管理员帽子错位（[#541](https://github.com/Traben-0/Entity_Model_Features/issues/541)）。 |
+| 3D Skin Layers 1.11.4、Wavey Capes 1.11.3（仅客户端） | 12-09 装上 | 替代 Fresh Animations，让玩家皮肤外层和披风立体化，不需要 EMF。3D Skin Layers 有一个和 Sable 相关的未关闭问题：Sable Ragdolls 布娃娃状态下外层显示异常（[#330](https://github.com/tr7zw/3d-Skin-Layers/issues/330)），本包没装玩家布娃娃，只装了女仆布娃娃。Sable 的多个崩溃报告里出现 3D Skin Layers，但都不是它引起的。 |
+| ItemPhysic 1.8.17（双端） | 12-09 装上 | 掉落物平躺在地上、按 3D 模型显示。1.8.17 的更新说明修了看 Sable 结构时的性能和日志问题，仓库只有 1 个未关闭 issue，与本包无关。前置 CreativeCore 2.13.57 已装（要求 2.13.48 以上）。默认配置会改掉落物在水里的漂流规则、让仙人掌不再销毁物品，会影响 Create 和农场的水流运物、仙人掌垃圾桶，所以服务端配置把 `vanillaFlowBehavior` 设为 `true`、`disableCactusDamage` 设为 `false`。拾取方式保持原版。 |
+| 3D 资源包（Better Lanterns、Ray's 3D Rails / Ladders、3D Crops、Better 3D Beds 等） | 12-09 不装 | 都自带 16x 贴图，盖掉 Pixlli 的 128x 贴图和光影用的法线、高光贴图；3D Crops 用的是 1.21.4 的格式，Better 3D Beds 要 EMF。 |
+| Fancy Block Particles Renewed 21.1.6.0 | 12-09 暂缓 | NeoForge 上有方块变黑（[#54](https://github.com/Hantonik/FancyBlockParticles/issues/54)）和渲染不安全导致崩溃（[#74](https://github.com/Hantonik/FancyBlockParticles/issues/74)）的未关闭报告，Sable 本身也改粒子。 |
+| 3D Armor 0.9.4.2 | 不装 | beta 版，要 EMF。 |
 | Create: Treadmill 1.17 | 不装 | 专服加载客户端类崩溃，[#11](https://github.com/gly091020/CreateTreadmill/issues/11) 未关闭。 |
 | TLM Agent Tweaks 1.0.0-beta.1 | 不装 | 与已装的 maid_self_talk 重复，服务端会连 OpenAI 接口。 |
 | Server Browser 1.4.2 | 不装 | 默认从第三方拉服务器列表，私服用不上。 |
@@ -192,7 +199,7 @@ Create: Infinite Railways 0.3.1 和前置 Railways Untold 1.2.2 装在两端，�
 2. **铁路**：出生点附近的车站和轨道完整，斜向石桥不缺件，初始列车能开到相邻车站。
 3. **两人联测**：Simple Voice Chat 互相能听到，Waystones 能传送且权限正确，保存后重连正常。
 4. **地图和配方**：Diorama 能新建并显示路点；REI 能找到原版箱子配方，材料齐全时能填入工作台。
-5. **客户端外观**：逐个启用资源包和 Complementary Unbound 光影；Spyglass Improvements 的缩放、遮罩、`Z` 键和设置界面；SelectiveBounds 的边界显示；Punchy 与 Better Combat、Vintage Animations、望远镜同用时动作不重复、不错位。
+5. **客户端外观**：逐个启用资源包和 Complementary Unbound 光影；Spyglass Improvements 的缩放、遮罩、`Z` 键和设置界面；SelectiveBounds 的边界显示；Punchy 与 Better Combat、Vintage Animations、望远镜同用时动作不重复、不错位。3D Skin Layers 和 Wavey Capes 开着光影时不闪烁、不穿模；ItemPhysic 的掉落物在 Sable 飞行器甲板上、水流里和 Create 传送带旁表现正常，水流仍能把物品冲进收集口。
 6. **改键界面**：Controlling 和 Raw's Visual Keybinder 都能打开、搜索和改键。
 7. **数据包**：Towers Regular、Hopo Better Ruined Portals、Panda Temple 导入同一个 FTA 世界后都能启用，`/locate` 能找到结构，重开后仍启用。
 8. **死亡流程**：Ghost 1.4.0 和 PlayerRevive 2.1.3 都监听 `LivingDeathEvent`。验证图腾和倒地的触发顺序、救援过程，死亡掉落只结算一次。
