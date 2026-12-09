@@ -6,7 +6,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格、�
 
 截至 2026-12-09：
 
-- **配装**：[锁定清单](pack.lock.json) 共 266 条：双端 184 条、仅客户端 59 条（含 7 个资源包、1 个光影包和 3 个数据包）、仅服务端 23 条。客户端 232 个 JAR 和 11 个包、内测服 207 个 JAR 都通过校验。
+- **配装**：[锁定清单](pack.lock.json) 共 265 条：双端 184 条、仅客户端 58 条（含 6 个资源包、1 个光影包和 3 个数据包）、仅服务端 23 条。客户端 232 个 JAR 和 10 个包、内测服 207 个 JAR 都通过校验。
 - **地形**：12-09 从 UltraTerraForged（UTG）换成 ReTerraForged: From the Ashes（FTA），新开了世界，见 [地形](#地形)。
 - **登录**：正版验证，另加 Vouch 0.4.1 的本服独立密码。
 - **未解决**：出生点半径 1,500 格已预生成，走出这片区域仍可能卡顿，见 [卡顿](#卡顿)。Infinite Railways 的铁路只铺好一小部分。还有一批功能没联机验收，见 [首测清单](#首测清单)。
@@ -19,13 +19,12 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格、�
 - **服务端**：解压 ZIP，运行 `python3 -B install_server.py /path/to/server`。脚本安装 NeoForge、下载服务端模组并校验 SHA-256，再复制配置和地形数据包。已有文件默认不覆盖，加 `--force` 才覆盖；加 `--accept-eula` 才写入 EULA。具体步骤见 Release 说明。
 - **Heracles 补丁版**：同一个 Release 里附有客户端用的 `heracles-neoforge-1.21.1-2.0.3-patch1.jar`，MIT 许可证全文写在 Release 说明里。导入 `.mrpack` 时会自动下载，不用手动放。原因见 [已知问题](#已知问题与补丁)。
 
-客户端 `.mrpack` 带 7 个资源包、1 个光影包和 3 个数据包。包里的 `options.txt` 让新导入的实例默认按下面的顺序启用资源包，并把语言设为简体中文、最大帧率设为无限制；光影包仍要在「视频设置 → 光影包」里手动打开，多人游戏列表也要自己添加服务器（国内线路 `mc.p3l.me`，海外线路 `mc-global.p3l.me`）。部分启动器更新整合包时会用这份 `options.txt` 覆盖已有实例的同名文件，玩家自己改过的视频、按键等设置会回到默认值；更新前可先备份实例里的 `options.txt`。12-09 曾用 Default Options 自动套用这些设置，用户反馈它导致客户端崩溃，已移除，见 [选装取舍](#选装取舍)。
+客户端 `.mrpack` 带 6 个资源包、1 个光影包和 3 个数据包。包里的 `options.txt` 让新导入的实例默认按下面的顺序启用资源包，并把语言设为简体中文、最大帧率设为无限制；光影包仍要在「视频设置 → 光影包」里手动打开，多人游戏列表也要自己添加服务器（国内线路 `mc.p3l.me`，海外线路 `mc-global.p3l.me`）。部分启动器更新整合包时会用这份 `options.txt` 覆盖已有实例的同名文件，玩家自己改过的视频、按键等设置会回到默认值；更新前可先备份实例里的 `options.txt`。12-09 曾用 Default Options 自动套用这些设置，用户反馈它导致客户端崩溃，已移除，见 [选装取舍](#选装取舍)。
 
-`options.txt` 预设的启用顺序从下到上：模组自带的包（Collective 汉化、Critters and Companions、Lootr、Punchy 等）、机械动力附属汉化（垫底，只补缺的译名）、Pixlli、Modded Swords x Punchy!、Itemed arrows、Waystones 材质、I18n 汉化包、钠汉化、Explorer's Compass 结构汉化。最后这个包的格式号是旧版，游戏会标为不兼容，但它只含语言文件，能正常用。
+`options.txt` 预设的启用顺序从下到上：模组自带的包（Collective 汉化、Critters and Companions、Lootr、Punchy 等）、机械动力附属汉化（垫底，只补缺的译名）、Modded Swords x Punchy!、Itemed arrows、Waystones 材质、I18n 汉化包、钠汉化、Explorer's Compass 结构汉化。最后这个包的格式号是旧版，游戏会标为不兼容，但它只含语言文件，能正常用。
 
 | 包 | 版本 | 用途 |
 |---|---|---|
-| [Pixlli](https://modrinth.com/resourcepack/E8fGzGhh/version/kUrziPiM) | V58 2D Foliage，128x | 材质包，带光影用的法线和高光贴图 |
 | [Itemed arrows](https://modrinth.com/resourcepack/7ZutAWfU/version/vz0L4dTc) | 2 | 射出的箭显示成物品图标的样子 |
 | [Fresh Waystones](https://modrinth.com/resourcepack/BcyGAwlg/version/p9SyNNXU) | 3.4 | Waystones 外观 |
 | [Modded Swords x Punchy!](https://modrinth.com/resourcepack/dJ0eaUH6/version/uAIEPgpB) | 1.5.2 | 模组剑的 Punchy 握持动作 |
@@ -146,7 +145,7 @@ Create: Infinite Railways 0.3.1 和前置 Railways Untold 1.2.2 装在两端，�
 | Better Trees 1.9.3 | 不装 | 与地形数据包有 14 个同名 `configured_feature`。 |
 | Keep Some Inventory 2.0.1 | 不装 | 加载时强制 `keepInventory=true` 并改写死亡掉落。 |
 | Mandala's GUI - Dark mode 2.1 | 12-09 不装 | 用户决定，已移出收藏。格式号 64 没写兼容范围，游戏标为不兼容；只改原版界面，模组界面仍是浅色。 |
-| Pixlli Emiores V2 | 不装 | 覆盖 Pixlli 的 18 条矿石纹理。 |
+| Pixlli V58 2D Foliage 128x（仅客户端） | 12-09 移除 | 用户决定，开着帧率太低，已移出收藏。以后找到更合适的材质包再加。附属的 Pixlli Emiores V2 一直没装。 |
 | Explorer's Compass 结构汉化 v3.3（仅客户端） | 12-09 装上 | 探险家指南针开着 `translateStructureNames`，按 `structure.<命名空间>.<路径>` 查译名。内测服 247 个结构里它能翻译 152 个（Moog's、Formations、Explorify、Hopo、Aquamirae 等），现有语言包只翻了其中 1 个。 |
 | Translations for Sodium v9.3.0（仅客户端） | 12-09 装上，替换钠汉化包 8.0 | Sodium 0.8.13 有 89 条英文键，它覆盖 88 条，钠汉化包 8.0 覆盖 73 条。钠汉化包已移出清单和收藏。 |
 | 机械动力附属汉化包 2.0.1（仅客户端） | 12-09 装上，排在最下面 | 115 个命名空间里本包装了 9 个，能补 330 条现在缺的中文：Sable 119、Simulated Coasters 109、Aerophysics Gantry 44、Climbable Ropes 26、Create Bic Bit 21、Linear Bearing 11。它也带 Aeroworks、Sodium 等已有译名，放在下层才不会盖掉现有译名。没有源码仓库。 |
@@ -159,7 +158,7 @@ Create: Infinite Railways 0.3.1 和前置 Railways Untold 1.2.2 装在两端，�
 | Analog Audio 0.1.6（内嵌 AnalogLib 0.1.1、LampLib 0.1.0） | 12-09 移除 | 用户决定，双端都删了，已移出收藏。两个库只内嵌在它里面，没有其他模组依赖。删除前备份了内测服世界，重启后日志只记录这三个模组缺失。世界里已放下的 Analog Audio 方块和物品会消失。 |
 | Create: Advanced Frequency Network 2.0.2、Touhou Maid: Steward 2.1.0 | 12-09 移除 | 用户决定，双端都删了，已移出收藏。删除前备份了内测服世界，重启后日志只记录这两个模组缺失，没有报错。世界里已放下的 AFN 方块和物品会消失。 |
 | ItemPhysic 1.8.17（双端） | 12-09 装上 | 掉落物平躺在地上、按 3D 模型显示。1.8.17 的更新说明修了看 Sable 结构时的性能和日志问题，仓库只有 1 个未关闭 issue，与本包无关。前置 CreativeCore 2.13.57 已装（要求 2.13.48 以上）。默认配置会改掉落物在水里的漂流规则、让仙人掌不再销毁物品，会影响 Create 和农场的水流运物、仙人掌垃圾桶，所以服务端配置把 `vanillaFlowBehavior` 设为 `true`、`disableCactusDamage` 设为 `false`。拾取方式保持原版。 |
-| 3D 资源包（Better Lanterns、Ray's 3D Rails / Ladders、3D Crops、Better 3D Beds 等） | 12-09 不装 | 都自带 16x 贴图，盖掉 Pixlli 的 128x 贴图和光影用的法线、高光贴图；3D Crops 用的是 1.21.4 的格式，Better 3D Beds 要 EMF。 |
+| 3D 资源包（Better Lanterns、Ray's 3D Rails / Ladders、3D Crops、Better 3D Beds 等） | 12-09 不装 | 都自带 16x 贴图，盖掉 Pixlli 的 128x 贴图和光影用的法线、高光贴图；3D Crops 用的是 1.21.4 的格式，Better 3D Beds 要 EMF。Pixlli 12-09 已移除，覆盖贴图这条理由不再成立，另外两条仍在。 |
 | Fancy Block Particles Renewed 21.1.6.0 | 12-09 暂缓 | NeoForge 上有方块变黑（[#54](https://github.com/Hantonik/FancyBlockParticles/issues/54)）和渲染不安全导致崩溃（[#74](https://github.com/Hantonik/FancyBlockParticles/issues/74)）的未关闭报告，Sable 本身也改粒子。 |
 | 3D Armor 0.9.4.2 | 不装 | beta 版，要 EMF。 |
 | Create: Treadmill 1.17 | 不装 | 专服加载客户端类崩溃，[#11](https://github.com/gly091020/CreateTreadmill/issues/11) 未关闭。 |
