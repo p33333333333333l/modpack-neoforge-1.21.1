@@ -47,9 +47,10 @@ python3 -B verify_pack.py pack.lock.json server "$SERVER_INSTANCE"
 
 ## 构建与发布
 
-- 推送到 `main` 且改了 `pack.lock.json`、`overrides/`、`licenses/`、`tools/` 或 `verify_pack.py` 时，GitHub Actions 重新构建并更新滚动的 `latest` Release。推送 `v*` 标签会生成对应版本的 Release，也可以手动触发。
+- 推送到 `main` 且改了 `pack.lock.json`、`overrides/`、`licenses/`、`tools/`、`verify_pack.py` 或 `.github/workflows/release.yml` 时，GitHub Actions 重新构建并更新滚动的 `latest` Release。推送 `v*` 标签会生成对应版本的 Release，也可以手动触发。
 - 本地构建用 `python3 -B tools/build_release.py`，产物在 `dist/`。
-- Release 附客户端 `.mrpack`、服务端 ZIP 和 Heracles 补丁 JAR，补丁的 MIT 许可证在 Release 正文。其余模组使用官方下载地址。Modrinth 条目核对官方 SHA-1 和 SHA-512，CurseForge 条目记录文件 ID、CDN 地址和下载样本的 SHA-512。
+- Release 附带版本号的客户端 `.mrpack`、服务端 ZIP 和 Heracles 补丁 JAR，补丁的 MIT 许可证在 Release 正文。其余模组使用官方下载地址。Modrinth 条目核对官方 SHA-1 和 SHA-512，CurseForge 条目记录文件 ID、CDN 地址和下载样本的 SHA-512。
+- `main` 的 `latest` Release 额外提供固定文件名 `modpack-neoforge-1.21.1.mrpack`，内容与同次构建的带版本号附件完全相同。每次更新 Release 时清理不属于本次构建的附件。[下载最新发布的客户端整合包](https://github.com/p33333333333333l/modpack-neoforge-1.21.1/releases/download/latest/modpack-neoforge-1.21.1.mrpack)
 - 构建从 `latest` 下载并校验 Heracles 补丁，再上传回去。若误删 `latest`，先恢复 Release 及补丁 JAR，再触发构建。
 - 两端预置文件按实例根目录的相对路径放入 `overrides/client/` 或 `overrides/server/`。
 - CurseForge CDN 优先用 `edge.forgecdn.net`。Spice of Life: Carrot Edition 的 `/files/7374/098/` 曾返回 403，改用 `edge.forgecdn.net/files/7374/98/` 可下载。
