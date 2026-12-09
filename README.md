@@ -17,7 +17,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 - **客户端**用 Axolotl Launcher 或 Prism Launcher 导入 `.mrpack`，启动器会下载模组及 Heracles 补丁。部分启动器可能限制 CurseForge 下载，含此类链接的包不能上传到 Modrinth 网站。
 - **服务端**用 Python 3.8+，解压 ZIP 后运行 `python3 -B install_server.py /path/to/server`。脚本安装 NeoForge、下载并校验模组，再复制配置和地形数据包。`--force` 会覆盖同名预置文件。接受 Minecraft EULA 后可加 `--accept-eula` 写入同意记录。详见 Release 说明。
 
-新实例预设启用资源包，语言为简体中文，最大帧率为无限制。为减轻帧率压力，渲染距离 10、模拟距离 8、粒子「减少」、生物群系过渡 1、关闭实体阴影、云为「快速」，Distant Horizons 默认不渲染（「Distant Horizons 设置 → 启用渲染」可打开）。光影在「视频设置 → 光影包」手动开启。向管理员获取服务器地址后，在多人游戏列表手动添加。这些预设由 Configured Defaults 在实例没有 `options.txt` 时写入，更新整合包不会覆盖玩家改过的设置。
+新实例预设启用资源包，语言为简体中文，最大帧率为无限制。为减轻帧率压力，渲染距离 10、模拟距离 8、粒子「减少」、生物群系过渡 1、关闭实体阴影、云为「快速」。视场角默认 90，界面尺寸默认 5（窗口放不下时游戏自动降到最大可用档）。Distant Horizons 默认不渲染（「Distant Horizons 设置 → 启用渲染」可打开）。光影在「视频设置 → 光影包」手动开启。向管理员获取服务器地址后，在多人游戏列表手动添加。这些预设由 Configured Defaults 在实例没有 `options.txt` 时写入，更新整合包不会覆盖玩家改过的设置。
 
 资源包从下到上依次为模组自带包、机械动力附属汉化、Modded Swords x Punchy!、Hyper Punchy、Punchy Swimming Fix、Drigo 3D Lanterns、Just 3D Potions、Animated 3D Wind Charge、Fresh End Crystal、Itemed arrows、Waystones 材质、I18n 汉化、钠汉化、Explorer's Compass 结构汉化。Punchy Swimming Fix 只标了 1.21.9 以后的包格式，内容只有 Punchy 的动作文件；它和结构汉化一样预设为「不兼容仍启用」。
 
@@ -224,5 +224,5 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 10. **[已装但有风险](#已装但有风险)** 表里各项。
 11. **女仆和其他新装模组**：女仆在 Sable 物理结构上被推、坠落、死亡时布娃娃正常；用凿子做放大雕像，专服不报 invalid dist；Liubai 在 Create 机器和烟花附近画面不缺块；Stronger Farmland 的耕地被踩不退化；MoreMaidTask、Maid Function Extension 可用（后者要在 TLM 配置里开启函数调用）。
 12. **单人完整度**：新实例创建单人世界，拖入 4 个数据包（含 FTA 预设），确认能进入世界、地形与内测服一致（岛屿和 576 格高度）、Moog's 结构和水下遗迹能 `/locate`、退出重进不报错；同一客户端再进内测服无注册表不一致提示。
-13. **默认资源包**：用新构建的 `.mrpack` 新建一个实例，首次进主菜单时「选项 → 资源包」里已按预设顺序启用全部资源包，语言为简体中文，最大帧率为无限制，Explorer's Compass 结构汉化和 Punchy Swimming Fix 标为不兼容但仍启用；Punchy 资源包同开时游泳、末影水晶、灯笼、药水、风弹动作都正常；改几项视频设置和按键后用启动器更新同一实例，确认 `options.txt` 没有被预设覆盖。
+13. **默认资源包**：用新构建的 `.mrpack` 新建一个实例，首次进主菜单时「选项 → 资源包」里已按预设顺序启用全部资源包，语言为简体中文，最大帧率为无限制，视场角为 90、界面尺寸为 5，Explorer's Compass 结构汉化和 Punchy Swimming Fix 标为不兼容但仍启用；Punchy 资源包同开时游泳、末影水晶、灯笼、药水、风弹动作都正常；改几项视频设置和按键后用启动器更新同一实例，确认 `options.txt` 没有被预设覆盖。
 14. **Distant Horizons**：①客户端开 Complementary Unbound 进世界，开关光影 3 次并切换维度，不出现 `DhApi$Delayed.configs` 报错，远景连续无大洞，再加 Colorwheel 重测；②在 FTA 世界选 20 个点比较远景高度和走到该处的实际高度，90% 的点误差不超过 4 格；③专服两人进出后观察 30 分钟，DH 线程在全员退出 5 分钟后低于 1 核，否则改 `generation.plan DISABLED`；游玩 2 小时内存不持续上涨；④飞行器在 256 格外不被远景吞没，Chunky 预生成和 DH 生成先后运行都不崩，BlueMap 不缺块，经 FRP 首次进服远景能在合理时间内加载。
