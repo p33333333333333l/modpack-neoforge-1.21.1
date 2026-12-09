@@ -4238,23 +4238,6 @@
   },
   {
    "side": "client",
-   "path": "mods/waveycapes-neoforge-1.11.3-mc1.21.1.jar",
-   "sha256": "f24f8bf4282c67f0cb9278e92264d801f7ccd4eafd7a76be1b836f525ec190a1",
-   "version": "1.11.3",
-   "source": {
-    "provider": "modrinth",
-    "project_id": "kYuIpRLv",
-    "version_id": "A5I6bbOi",
-    "url": "https://cdn.modrinth.com/data/kYuIpRLv/versions/A5I6bbOi/waveycapes-neoforge-1.11.3-mc1.21.1.jar",
-    "release_url": "https://modrinth.com/mod/kYuIpRLv/version/A5I6bbOi",
-    "sha512": "42a285e1cbf0e4b04d29d31a65963c71b10947980cab2f8c6463d77714ddf14a0e9b8220b450bbd0a916fe73f647ffd0d43e7a6b548d81652dea3eb681bba6da",
-    "official_hashes_verified": [
-     "sha512"
-    ]
-   }
-  },
-  {
-   "side": "client",
    "path": "resourcepacks/SodiumTranslations.zip",
    "sha256": "0c0c7321b39d6cfdb6bb633fd2aa0eb9f4f4aef4c6a6b9d06bb161e4c6771fb9",
    "version": "v9.3.0",

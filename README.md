@@ -6,7 +6,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格、�
 
 截至 2026-12-09：
 
-- **配装**：[锁定清单](pack.lock.json) 共 270 条：双端 187 条、仅客户端 60 条（含 7 个资源包、1 个光影包和 3 个数据包）、仅服务端 23 条。客户端 236 个 JAR 和 11 个包、内测服 210 个 JAR 都通过校验。
+- **配装**：[锁定清单](pack.lock.json) 共 269 条：双端 187 条、仅客户端 59 条（含 7 个资源包、1 个光影包和 3 个数据包）、仅服务端 23 条。客户端 235 个 JAR 和 11 个包、内测服 210 个 JAR 都通过校验。
 - **地形**：12-09 从 UltraTerraForged（UTG）换成 ReTerraForged: From the Ashes（FTA），新开了世界，见 [地形](#地形)。
 - **登录**：正版验证，另加 Vouch 0.4.1 的本服独立密码。
 - **未解决**：出生点半径 1,500 格已预生成，走出这片区域仍可能卡顿，见 [卡顿](#卡顿)。Infinite Railways 的铁路只铺好一小部分。还有一批功能没联机验收，见 [首测清单](#首测清单)。
@@ -151,7 +151,8 @@ Create: Infinite Railways 0.3.1 和前置 Railways Untold 1.2.2 装在两端，�
 | Hopo Better Underwater Ruins 1.2.1b（仅服务端） | 12-09 装上 | 新增 4 组水下遗迹，并改写原版沉船：间距从 24/4 改成 35/26，生成范围扩到海洋、海滩和河流。内测服没有其他模组改这几个文件。12-09 FTA 隔离服（种子 731822617）对照测试：启动、重启都正常退出，没有新增 `ERROR`；`locate` 找到水下城市（722 格）、小遗迹（51 格）和化石（975 格），最近的沉船从 376 格变成 1,903 格。现有世界只在新生成的区块里出现。 |
 | Better Chorus Trees 1.1.0.0（仅服务端） | 12-09 装上 | 只替换 `minecraft:blocks/chorus_flower` 战利品表，砍茎时紫颂花一起掉落。内测服没有其他模组改这张表，和 Hopo 水下遗迹一起过了 FTA 隔离服测试。 |
 | Fresh Animations 1.11.2 + Extensions 1.10.2 | 12-09 不装 | 用户决定，已移出收藏。要加 EMF 3.3.16 和 ETF 7.2.9（仅客户端）。EMF 有两个和本包相关的未关闭问题：玩家站在 Sable 物理结构上进入视距时动作冻结（[#552](https://github.com/Traben-0/Entity_Model_Features/issues/552)，最新 Sable 仍复现，触发条件是 Player Extensions），Create 仓库管理员帽子错位（[#541](https://github.com/Traben-0/Entity_Model_Features/issues/541)）。 |
-| 3D Skin Layers 1.11.4、Wavey Capes 1.11.3（仅客户端） | 12-09 装上 | 替代 Fresh Animations，让玩家皮肤外层和披风立体化，不需要 EMF。3D Skin Layers 有一个和 Sable 相关的未关闭问题：Sable Ragdolls 布娃娃状态下外层显示异常（[#330](https://github.com/tr7zw/3d-Skin-Layers/issues/330)），本包没装玩家布娃娃，只装了女仆布娃娃。Sable 的多个崩溃报告里出现 3D Skin Layers，但都不是它引起的。 |
+| 3D Skin Layers 1.11.4（仅客户端） | 12-09 装上 | 替代 Fresh Animations，让玩家皮肤外层立体化，不需要 EMF。3D Skin Layers 有一个和 Sable 相关的未关闭问题：Sable Ragdolls 布娃娃状态下外层显示异常（[#330](https://github.com/tr7zw/3d-Skin-Layers/issues/330)），本包没装玩家布娃娃，只装了女仆布娃娃。Sable 的多个崩溃报告里出现 3D Skin Layers，但都不是它引起的。 |
+| Wavey Capes 1.11.3 | 12-09 移除 | 用户决定，已移出收藏。 |
 | ItemPhysic 1.8.17（双端） | 12-09 装上 | 掉落物平躺在地上、按 3D 模型显示。1.8.17 的更新说明修了看 Sable 结构时的性能和日志问题，仓库只有 1 个未关闭 issue，与本包无关。前置 CreativeCore 2.13.57 已装（要求 2.13.48 以上）。默认配置会改掉落物在水里的漂流规则、让仙人掌不再销毁物品，会影响 Create 和农场的水流运物、仙人掌垃圾桶，所以服务端配置把 `vanillaFlowBehavior` 设为 `true`、`disableCactusDamage` 设为 `false`。拾取方式保持原版。 |
 | 3D 资源包（Better Lanterns、Ray's 3D Rails / Ladders、3D Crops、Better 3D Beds 等） | 12-09 不装 | 都自带 16x 贴图，盖掉 Pixlli 的 128x 贴图和光影用的法线、高光贴图；3D Crops 用的是 1.21.4 的格式，Better 3D Beds 要 EMF。 |
 | Fancy Block Particles Renewed 21.1.6.0 | 12-09 暂缓 | NeoForge 上有方块变黑（[#54](https://github.com/Hantonik/FancyBlockParticles/issues/54)）和渲染不安全导致崩溃（[#74](https://github.com/Hantonik/FancyBlockParticles/issues/74)）的未关闭报告，Sable 本身也改粒子。 |
@@ -199,7 +200,7 @@ Create: Infinite Railways 0.3.1 和前置 Railways Untold 1.2.2 装在两端，�
 2. **铁路**：出生点附近的车站和轨道完整，斜向石桥不缺件，初始列车能开到相邻车站。
 3. **两人联测**：Simple Voice Chat 互相能听到，Waystones 能传送且权限正确，保存后重连正常。
 4. **地图和配方**：Diorama 能新建并显示路点；REI 能找到原版箱子配方，材料齐全时能填入工作台。
-5. **客户端外观**：逐个启用资源包和 Complementary Unbound 光影；Spyglass Improvements 的缩放、遮罩、`Z` 键和设置界面；SelectiveBounds 的边界显示；Punchy 与 Better Combat、Vintage Animations、望远镜同用时动作不重复、不错位。3D Skin Layers 和 Wavey Capes 开着光影时不闪烁、不穿模；ItemPhysic 的掉落物在 Sable 飞行器甲板上、水流里和 Create 传送带旁表现正常，水流仍能把物品冲进收集口。
+5. **客户端外观**：逐个启用资源包和 Complementary Unbound 光影；Spyglass Improvements 的缩放、遮罩、`Z` 键和设置界面；SelectiveBounds 的边界显示；Punchy 与 Better Combat、Vintage Animations、望远镜同用时动作不重复、不错位。3D Skin Layers 开着光影时不闪烁、不穿模；ItemPhysic 的掉落物在 Sable 飞行器甲板上、水流里和 Create 传送带旁表现正常，水流仍能把物品冲进收集口。
 6. **改键界面**：Controlling 和 Raw's Visual Keybinder 都能打开、搜索和改键。
 7. **数据包**：Towers Regular、Hopo Better Ruined Portals、Panda Temple 导入同一个 FTA 世界后都能启用，`/locate` 能找到结构，重开后仍启用。
 8. **死亡流程**：Ghost 1.4.0 和 PlayerRevive 2.1.3 都监听 `LivingDeathEvent`。验证图腾和倒地的触发顺序、救援过程，死亡掉落只结算一次。
