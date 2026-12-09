@@ -340,24 +340,6 @@
    }
   },
   {
-   "side": "both",
-   "path": "mods/blueprint-1.21.1-8.2.1.jar",
-   "sha256": "4bd90f424477fed1266c8930381d4ec921b2fcd24964644ef7469a3114fac5d6",
-   "version": "8.2.1",
-   "source": {
-    "provider": "modrinth",
-    "project_id": "VsM5EDoI",
-    "version_id": "V8XJpyQM",
-    "url": "https://cdn.modrinth.com/data/VsM5EDoI/versions/V8XJpyQM/blueprint-1.21.1-8.2.1.jar",
-    "release_url": "https://modrinth.com/mod/VsM5EDoI/version/V8XJpyQM",
-    "sha512": "14a80ef6c6c44a9a577a07d687e851a8cc9486d19d926cbefaacd93b8a16754faa415077e960c804f7318196ec36d401e4ee39b279a63df50e1246392be19402",
-    "official_hashes_verified": [
-     "sha1",
-     "sha512"
-    ]
-   }
-  },
-  {
    "side": "client",
    "path": "mods/blur-neoforge-6.3.1+1.21.1.jar",
    "sha256": "292f8a8f7bd29589634b574a9e61f9a08f4ed9417d39f32f5b55b2ac6c22156b",
@@ -398,24 +380,6 @@
     "sha512": "c77893a81ea06d7b7d7ff2440aa068be7b5a1cca5ac72b7242a536b1c83af1748d867c4eb8111da18e0c6a09bd92a2b2744814e3c802cb7258ea45e54d2a4e35",
     "official_hashes_verified": [],
     "modrinth_cross_check": null
-   }
-  },
-  {
-   "side": "both",
-   "path": "mods/buzzier_bees-1.21.1-7.0.1.jar",
-   "sha256": "c44256a3433add5eb1b5f6587aad3b03dc29d586f7549df3bbe1b81a15683ea7",
-   "version": "7.0.1",
-   "source": {
-    "provider": "modrinth",
-    "project_id": "b7vOFSIp",
-    "version_id": "Y12rtT96",
-    "url": "https://cdn.modrinth.com/data/b7vOFSIp/versions/Y12rtT96/buzzier_bees-1.21.1-7.0.1.jar",
-    "release_url": "https://modrinth.com/mod/b7vOFSIp/version/Y12rtT96",
-    "sha512": "eac6e3ab7b25d23f6dd4676a35a68912e89ad03fe2cac1688065747a05bf04d08466fc9013131478ec0824600c6738b652dc269125c16a0d22e057d15c3fd2cf",
-    "official_hashes_verified": [
-     "sha1",
-     "sha512"
-    ]
    }
   },
   {
@@ -1770,24 +1734,6 @@
   },
   {
    "side": "both",
-   "path": "mods/high_noon-1.21.1-1.1.2.jar",
-   "sha256": "0efef795ec7b26f1312888e92346738351913b665060a35d7aae995320aded7e",
-   "version": "1.1.2",
-   "source": {
-    "provider": "modrinth",
-    "project_id": "lseLi1yB",
-    "version_id": "Lm2ODvoE",
-    "url": "https://cdn.modrinth.com/data/lseLi1yB/versions/Lm2ODvoE/high_noon-1.21.1-1.1.2.jar",
-    "release_url": "https://modrinth.com/mod/lseLi1yB/version/Lm2ODvoE",
-    "sha512": "6bfc7c4f754eb062a37383b509c92c8a5046af8d762f82e8329e138ee1e00287d4b602ebb6382f42755b0c10e8cd9994cbb234dc1b688766b5365b26ea0f1e0d",
-    "official_hashes_verified": [
-     "sha1",
-     "sha512"
-    ]
-   }
-  },
-  {
-   "side": "both",
    "path": "mods/HopoBetterMineshaft-[1.21-1.21.3]-1.3.0b.jar",
    "sha256": "abbb04d93e9dcb350f3415afc56f4566e47ad88e0f696bb6d11e04afdb538136",
    "version": "1.3.0",
@@ -2264,20 +2210,6 @@
     "url": "https://cdn.modrinth.com/data/r9RZvhiJ/versions/W9ILsQt7/kaleidoscopetavern-1.2.0-neoforge%2Bmc1.21.1.jar",
     "release_url": "https://modrinth.com/mod/r9RZvhiJ/version/W9ILsQt7",
     "sha512": "2481f11727ee303004d2e849739651f63bc28493a79d2e6a784f45632fc92e27ce4a43cc3b08b71740aa1f2a1879c15cc097c65d7a95d9d642c4a9958df6c473"
-   }
-  },
-  {
-   "side": "both",
-   "path": "mods/ketkets-furnicraft-4.4.jar",
-   "sha256": "3bb2cb43aae8bba59b20e5e260d9f1f934ca9fa42999281b30056d6be4ba3852",
-   "version": "4.4",
-   "source": {
-    "provider": "modrinth",
-    "project_id": "7OgRKPcG",
-    "version_id": "nqkLY3mr",
-    "url": "https://cdn.modrinth.com/data/7OgRKPcG/versions/nqkLY3mr/ketkets-furnicraft-4.4.jar",
-    "release_url": "https://modrinth.com/mod/7OgRKPcG/version/nqkLY3mr",
-    "sha512": "6c08f19bd2b589cf9064bb2f18f9b8d440169760a8f19392bb2452e25fa6cdc8e490353b2e5eb6ce00912e837f2f0e7c55d29f586873b7722965bbc0bafb962c"
    }
   },
   {

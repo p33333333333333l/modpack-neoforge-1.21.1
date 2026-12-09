@@ -4,9 +4,9 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 
 ## 当前状态
 
-截至 2026-12-09：
+截至 2026-12-10：
 
-- 当前锁定清单共 275 条，双端 207 条、仅客户端 65 条、仅服务端 3 条（BlueMap、Vouch、Heracles 官方版）。上次实例校验覆盖客户端 232 个 JAR 和 10 个包、内测服 207 个 JAR。之后新增的 Configured Defaults、Distant Horizons、spark、Let The Adventure Begin、6 个 Punchy 资源包，以及 12-10 从仅服务端改为双端的 20 个模组待校验。[锁定清单](pack.lock.json)
+- 当前锁定清单共 271 条，双端 203 条、仅客户端 65 条、仅服务端 3 条（BlueMap、Vouch、Heracles 官方版）。12-10 移除 FurniCraft、Blueprint、Buzzier Bees、High Noon 后，内测服 206 个 JAR 校验通过。客户端上次校验覆盖 232 个 JAR 和 10 个包，之后新增的 Configured Defaults、Distant Horizons、spark、Let The Adventure Begin、6 个 Punchy 资源包，以及 12-10 从仅服务端改为双端的 20 个模组待校验。[锁定清单](pack.lock.json)
 - 内测服已用 ReTerraForged: From the Ashes（FTA）新开世界，登录需要正版验证和 Vouch 0.4.1 的本服独立密码。
 - 出生点周围 1,500 格已预生成，范围外探索仍可能卡顿。铁路只铺好一小部分，预生成效果和其他联机功能待验收。见 [卡顿](#卡顿)和[首测清单](#首测清单)。
 
@@ -111,6 +111,8 @@ Create: Infinite Railways 0.3.1 和前置 Railways Untold 1.2.2 装在两端，�
 
 12-09 无人在线时用 Chunky 预生成出生点周围 1,500 格，43 分钟完成 35,721 个区块。预生成期间 3 次 `Can't keep up`，最长落后 19 秒。覆盖范围内的实际游玩表现待联测。见[首测清单](#首测清单)。
 
+12-10 内测服反复卡顿的主因是 Ketket's FurniCraft 每 tick 序列化全部实体，已移除，见[选装取舍](#选装取舍)。
+
 Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 
 ## 选型与排除
@@ -127,6 +129,8 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 | Do a Barrel Roll 3.8.2 | 移除 | 实测鞘翅更难操作。 |
 | Slots Machine 1.1.8 | 移除 | 试玩后认为用处不大。 |
 | Touhou Little Maid：BetterGap 1.3.3 | 移除 | 实机复现联机按 `G` 打开女仆终端必定掉线。`OpenTerminalPacket` 的 `StreamCodec.unit` 无法编码未实现 `equals` 的新实例，报 `Failed to encode packet 'serverbound/minecraft:custom_payload'`。 |
+| Ketket's FurniCraft 4.4 | 12-10 移除 | 用户决定。它的 `tick.mcfunction` 每 tick 执行 `execute as @e[nbt={SelectedItem:...}]`，把全服所有实体序列化一遍做比对。内测服日志里有 11 次 `SERVER_STALL` 和多次落后约 2 秒的 `Can't keep up`，看门狗线程转储停在 `EntitySelectorOptions` 的 nbt 判断和 `Entity.saveWithoutId`。 |
+| Blueprint 8.2.1、Buzzier Bees 7.0.1、High Noon 1.1.2 | 12-10 移除 | 用户不想用 Blueprint 及依赖它的模组。包内只有 Buzzier Bees 硬依赖 Blueprint，High Noon 又硬依赖 Buzzier Bees（`[7.0.1,)`），三者一起移除。移除前冷备了世界和 Vouch 数据；已生成的 Buzzier Bees 方块和物品会消失。 |
 | The Bumblezone 7.20.2 | 12-09 移除 | 用户决定。前置 Resourceful Lib 仍被 Enderman Overhaul、Golem Overhaul、Heracles 依赖，保留。 |
 | UltraTerraForged 1.0.4、Improved Village Placement 1.2.0 | 12-09 移除 | 地形换成 FTA。Lithostitched 仍被 Abridged 和 More Fossils 依赖，保留。 |
 | 仅服务端改双端：FTA、Lithostitched、Abridged、Deeper Oceans、Formations 及 Formations Overworld、Moog's 结构库和 5 个结构包、More Fossils、Hopo Better Underwater Ruins、Better Chorus Trees、Village Spawn Point、Loot Integrations 及其 Hopo 附属、Civillis 两个兼容包 | 12-10 改为双端 | 用户要求单人也能体验完整内容。都是世界生成、战利品或数据类模组，联机时以服务端为准。FTA 0.0.36 的 `neoforge.mods.toml` 两端都声明，带建世界界面的客户端 Mixin；公开 issue 里 NeoForge 1.21.1 创建世界崩溃（#19、#39）已修或查明是其他模组，没有客户端专属的未关闭问题。单人建世界和进服未实测。 |
