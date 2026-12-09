@@ -17,7 +17,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 - **客户端**用 Axolotl Launcher 或 Prism Launcher 导入 `.mrpack`，启动器会下载模组及 Heracles 补丁。部分启动器可能限制 CurseForge 下载，含此类链接的包不能上传到 Modrinth 网站。
 - **服务端**用 Python 3.8+，解压 ZIP 后运行 `python3 -B install_server.py /path/to/server`。脚本校验 NeoForge 安装器后执行，再下载并校验模组、复制配置和地形数据包。升级前先停服并备份，移出不在当前服务端清单中的 JAR。`--force` 会覆盖同名预置文件。接受 Minecraft EULA 后可加 `--accept-eula` 写入同意记录。详见 Release 说明。
 
-新实例预设启用资源包，语言为简体中文，最大帧率为无限制。为减轻帧率压力，渲染距离 10、模拟距离 8、粒子「减少」、生物群系过渡 1、关闭实体阴影、云为「快速」。视场角默认 90，界面尺寸默认 5（窗口放不下时游戏自动降到最大可用档）。Distant Horizons 默认不渲染（「Distant Horizons 设置 → 启用渲染」可打开）。光影在「视频设置 → 光影包」手动开启。Diorama 地图按维护者当前设置预置（`configureddefaults/diorama/config.json`）：左上角 96 像素方形小地图、锁定北向，显示指南针、坐标和生物群系，雷达显示玩家、生物和掉落物头像，死亡点、床位置和路点都会标出。多人游戏列表预置「丸子星（国内线路）」`mc.p3l.me` 和「丸子星（海外线路）」`mc-global.p3l.me`（`configureddefaults/servers.dat`）。这些预设由 Configured Defaults 在实例没有对应文件时写入，`options.txt` 缺的项会补上，更新整合包不会覆盖玩家改过的设置。
+新实例预设启用资源包，语言为简体中文，最大帧率为无限制。为减轻帧率压力，渲染距离 10、模拟距离 8、粒子「减少」、生物群系过渡 1、关闭实体阴影、云为「快速」。视场角默认 90，界面尺寸默认 5（窗口放不下时游戏自动降到最大可用档）。Distant Horizons 默认不渲染（「Distant Horizons 设置 → 启用渲染」可打开）。光影在「视频设置 → 光影包」手动开启。Complementary Unbound 自带的语言文件只有英文，许可也不允许整合包改动光影包内容，所以光影设置的中文放在 `kubejs/assets/minecraft/lang/zh_cn.json`。这份译文是本整合包自己翻译的，KubeJS 会把它作为常驻资源加载，Iris 查找选项名时会优先用游戏语言表里的条目，所以不用改光影包，玩家也不用做任何操作。光影更新后运行 `python3 tools/shader_lang.py <光影包 zip>` 检查有没有缺漏或多余的键。Diorama 地图按维护者当前设置预置（`configureddefaults/diorama/config.json`）：左上角 96 像素方形小地图、锁定北向，显示指南针、坐标和生物群系，雷达显示玩家、生物和掉落物头像，死亡点、床位置和路点都会标出。多人游戏列表预置「丸子星（国内线路）」`mc.p3l.me` 和「丸子星（海外线路）」`mc-global.p3l.me`（`configureddefaults/servers.dat`）。这些预设由 Configured Defaults 在实例没有对应文件时写入，`options.txt` 缺的项会补上，更新整合包不会覆盖玩家改过的设置。
 
 新世界和内测服默认：一半在线玩家睡觉即可跳过夜晚（`playersSleepingPercentage 50`），开启 Millager 野外戍民巡逻队（`millager:enable_wild_patrols`）和 Promaid 殉道坛生成（`promaidAltar`）。这些由两端的 Moonlight 全局数据包 `moonlight-global-datapacks/gamerule-defaults` 在每个世界首次加载时设置一次，之后用 `/gamerule` 改过的值不会被覆盖。内测服已用 RCON 确认三项生效。
 
@@ -225,7 +225,7 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 2. **铁路**：出生点附近的车站和轨道完整，斜向石桥不缺件，初始列车能开到相邻车站。
 3. **两人联测** 检查 Waystones 能否按权限传送，以及保存后重连是否正常。
 4. **地图和配方**：Diorama 能新建并显示路点；REI 能找到原版箱子配方，材料齐全时能填入工作台。
-5. **客户端外观**：逐个启用资源包和 Complementary Unbound 光影；Spyglass Improvements 的缩放、遮罩、`Z` 键和设置界面；SelectiveBounds 的边界显示；Punchy 与 Better Combat、Vintage Animations、望远镜同用时动作不重复、不错位。3D Skin Layers 开着光影时不闪烁、不穿模；ItemPhysic 的掉落物在 Sable 飞行器甲板上、水流里和 Create 传送带旁表现正常，水流仍能把物品冲进收集口。
+5. **客户端外观**：逐个启用资源包和 Complementary Unbound 光影，光影设置的菜单、选项和悬停说明都显示中文；Spyglass Improvements 的缩放、遮罩、`Z` 键和设置界面；SelectiveBounds 的边界显示；Punchy 与 Better Combat、Vintage Animations、望远镜同用时动作不重复、不错位。3D Skin Layers 开着光影时不闪烁、不穿模；ItemPhysic 的掉落物在 Sable 飞行器甲板上、水流里和 Create 传送带旁表现正常，水流仍能把物品冲进收集口。
 6. **改键界面**：Controlling 和 Raw's Visual Keybinder 都能打开、搜索和改键。
 7. **数据包**：在单人 FTA 世界导入 Towers Regular、Hopo Better Ruined Portals、Panda Temple，确认重开后仍启用，并能用 `/locate` 定位三类结构。隔离服另补测废弃传送门定位。
 8. **死亡流程**：Ghost 1.4.0 和 PlayerRevive 2.1.3 都监听 `LivingDeathEvent`。验证图腾和倒地的触发顺序、救援过程，死亡掉落只结算一次。
