@@ -4312,24 +4312,6 @@
   },
   {
    "side": "both",
-   "path": "mods/dhturbo-neoforge-1.21.1-1.6.4.jar",
-   "sha256": "0070420654b1c0f127e3912b095309bd1e595a74b8ffbed899d0f46eada14ad7",
-   "version": "1.6.4-neoforge",
-   "source": {
-    "provider": "modrinth",
-    "project_id": "hPK04GEA",
-    "version_id": "fu6naBWD",
-    "url": "https://cdn.modrinth.com/data/hPK04GEA/versions/fu6naBWD/dhturbo-neoforge-1.21.1-1.6.4.jar",
-    "release_url": "https://modrinth.com/mod/hPK04GEA/version/fu6naBWD",
-    "sha512": "a214876856d4c40378fb23c7cb7796b0ff8b727f81aa79b30e7823e4c6507dd84cf6107d16f034452873db6ecdcd13b5b318ec8b14218a70e14f66495231ce11",
-    "official_hashes_verified": [
-     "sha1",
-     "sha512"
-    ]
-   }
-  },
-  {
-   "side": "both",
    "path": "mods/spark-1.10.124-neoforge.jar",
    "sha256": "647e8a81afbe414dba1df4ba15fd06c5d32d4cb544e68828405e8e074c2e16db",
    "version": "1.10.124-neoforge",

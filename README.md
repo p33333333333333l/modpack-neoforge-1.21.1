@@ -6,7 +6,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 
 截至 2026-12-09：
 
-- 当前锁定清单共 270 条，双端 188 条、仅客户端 59 条、仅服务端 23 条。上次实例校验覆盖客户端 232 个 JAR 和 10 个包、内测服 207 个 JAR。之后新增的 Configured Defaults、Distant Horizons、Turbo、spark、Let The Adventure Begin 待校验。[锁定清单](pack.lock.json)
+- 当前锁定清单共 269 条，双端 187 条、仅客户端 59 条、仅服务端 23 条。上次实例校验覆盖客户端 232 个 JAR 和 10 个包、内测服 207 个 JAR。之后新增的 Configured Defaults、Distant Horizons、spark、Let The Adventure Begin 待校验。[锁定清单](pack.lock.json)
 - 内测服已用 ReTerraForged: From the Ashes（FTA）新开世界，登录需要正版验证和 Vouch 0.4.1 的本服独立密码。
 - 出生点周围 1,500 格已预生成，范围外探索仍可能卡顿。铁路只铺好一小部分，预生成效果和其他联机功能待验收。见 [卡顿](#卡顿)和[首测清单](#首测清单)。
 
@@ -128,8 +128,9 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 | ProjectE / Botania / Storage Drawers 13.11.4 / Pixelmon 9.4.3 | 不装 | 依次因为：专服崩溃；没有 1.21.1 版；压实抽屉吞物品；NPC 战斗崩溃。 |
 | RoadWeaver 2.3.2 | 不装 | 有专服崩溃报告，功能与 Country Roads 重复。 |
 | Moog's Paths 1.2.0 | 移除 | 与 Country Roads 重复，路面和路灯不合原版风格。 |
-| Distant Horizons 3.4.1 + Turbo for DH 1.6.4（双端） | 12-09 加入，待首测 | 远景地形。FTA 的地形客户端按种子算不出来，所以服务端也装，由服务端出远景。Turbo 自称支持 ReTerraForged，但内测服启动时它对主世界自检失败（`heights agree on 0 of 32`），主世界退回 DH 自带的生成方式，即服务端真实生成区块，结果准确但更吃 CPU；下界、末地和 `svm_ep:paradise` 由 Turbo 绘制，其余模组维度用自定义生成器，同样退回 DH。新实例客户端默认不渲染 DH，需要时自己打开。Turbo 1.6.4 声明支持 DH `[3.3.3,3.5)`，低于 1.6.4 时 DH 3.4 多人不出远景（[#9](https://github.com/Pocky-l/dhturbo/issues/9)）。未关闭的风险：Iris 1.8.14-beta.1 配 DH 报 `DhApi$Delayed.configs` NPE 后禁用光影（[Iris #3346](https://github.com/IrisShaders/Iris/issues/3346)）；专服玩家全退出后 DH-IO 线程占约 10 核（[#1362](https://gitlab.com/distant-horizons-team/distant-horizons/-/work_items/1362)，可用 `generation.plan DISABLED` 规避）；专服堆增长（[#1365](https://gitlab.com/distant-horizons-team/distant-horizons/-/work_items/1365)，26.3 Fabric 报告）；飞行器在远处被 LOD 遮挡（[Sable #376](https://github.com/ryanhcode/sable/issues/376)）。已不成立的旧备注：Chunky 专服崩溃（[#1329](https://gitlab.com/distant-horizons-team/distant-horizons/-/work_items/1329)）已关闭；深度排序问题（[#1304](https://gitlab.com/distant-horizons-team/distant-horizons/-/work_items/1304)）由 DH 要求 SSRD 高于 1.8.6 处理，包内为 2.1.1-beta；空转忙等（#1352）3.4.0 已修。DH 生成的区块不带光照数据，BlueMap 可能缺块。Turbo 仓库有指其抄袭 DH SeedGen 的社区留言（[#1](https://github.com/Pocky-l/dhturbo/issues/1)），未附证据，Turbo 为 MIT 开源。以上均为公开报告，尚未实机复现。 |
-| Distant Horizons SeedGen 0.9.1 | 不装，用 Turbo | 2026-10-12 后未更新，未声明支持 DH 3.4。自述对自定义区块生成器"按设计不兼容"，FTA 属此类；多人要求服务端所有改地形的模组和数据包也装在客户端，本包的 FTA 和 Lithostitched 只在服务端。ARR 许可。 |
+| Distant Horizons 3.4.1（双端） | 12-09 加入，待首测 | 远景地形。FTA 的地形客户端按种子算不出来，所以服务端也装，由服务端真实生成区块后出远景，结果准确但更吃 CPU。新实例客户端默认不渲染，需要时自己打开。未关闭的风险：Iris 1.8.14-beta.1 配 DH 报 `DhApi$Delayed.configs` NPE 后禁用光影（[Iris #3346](https://github.com/IrisShaders/Iris/issues/3346)）；专服玩家全退出后 DH-IO 线程占约 10 核（[#1362](https://gitlab.com/distant-horizons-team/distant-horizons/-/work_items/1362)，可用 `generation.plan DISABLED` 规避）；专服堆增长（[#1365](https://gitlab.com/distant-horizons-team/distant-horizons/-/work_items/1365)，26.3 Fabric 报告）；飞行器在远处被 LOD 遮挡（[Sable #376](https://github.com/ryanhcode/sable/issues/376)）。已不成立的旧备注：Chunky 专服崩溃（[#1329](https://gitlab.com/distant-horizons-team/distant-horizons/-/work_items/1329)）已关闭；深度排序问题（[#1304](https://gitlab.com/distant-horizons-team/distant-horizons/-/work_items/1304)）由 DH 要求 SSRD 高于 1.8.6 处理，包内为 2.1.1-beta；空转忙等（#1352）3.4.0 已修。DH 生成的区块不带光照数据，BlueMap 可能缺块。以上均为公开报告，尚未实机复现。 |
+| Turbo for Distant Horizons 1.6.4 | 12-10 移除 | 内测服启动自检时，它算的主世界高度与 FTA 实际地形 32 个采样点全部不符（`heights agree on 0 of 32`），主世界自动退回 DH 自带生成，Turbo 只接管下界、末地等少数维度，对本包没有实际收益。已移出清单、内测服和收藏。社区另有指其抄袭 DH SeedGen 的留言（[#1](https://github.com/Pocky-l/dhturbo/issues/1)），未附证据。 |
+| Distant Horizons SeedGen 0.9.1 | 不装 | 2026-10-12 后未更新，未声明支持 DH 3.4。自述对自定义区块生成器"按设计不兼容"，FTA 属此类；多人要求服务端所有改地形的模组和数据包也装在客户端，本包的 FTA 和 Lithostitched 只在服务端。ARR 许可。 |
 | Touhou Little Maid: Spell 1.9.2 | 技术阻断 | 它的 coremod 改 Create 的 `AbstractContraptionEntity`，让 Sable 的 Mixin 注入失败，已复现。 |
 | Separate Sable Render Distance 1.8.8 | 技术阻断 | 与 Immersive Aeronautics 1.1.4 的 `@Overwrite` 冲突，首次追踪实体时崩溃。 |
 | Goety 3.2.3、Goety Owned Fix | 技术阻断 | Goety 的 TOML 含未展开的 `${neo_version_range}`，加载器无法解析。 |
@@ -211,4 +212,4 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 10. **[已装但有风险](#已装但有风险)** 表里各项。
 11. **女仆和其他新装模组**：女仆在 Sable 物理结构上被推、坠落、死亡时布娃娃正常；用凿子做放大雕像，专服不报 invalid dist；Liubai 在 Create 机器和烟花附近画面不缺块；Stronger Farmland 的耕地被踩不退化；MoreMaidTask、Maid Function Extension 可用（后者要在 TLM 配置里开启函数调用）。
 12. **默认资源包**：用新构建的 `.mrpack` 新建一个实例，首次进主菜单时「选项 → 资源包」里已按预设顺序启用全部资源包，语言为简体中文，最大帧率为无限制，Explorer's Compass 结构汉化标为不兼容但仍启用；改几项视频设置和按键后用启动器更新同一实例，确认 `options.txt` 没有被预设覆盖。
-13. **Distant Horizons + Turbo**：①客户端开 Complementary Unbound 进世界，开关光影 3 次并切换维度，不出现 `DhApi$Delayed.configs` 报错，远景连续无大洞，再加 Colorwheel 重测；②在 FTA 世界选 20 个点比较远景高度和走到该处的实际高度，90% 的点误差不超过 4 格；③专服两人进出后观察 30 分钟，DH 线程在全员退出 5 分钟后低于 1 核，否则改 `generation.plan DISABLED`；游玩 2 小时内存不持续上涨；④飞行器在 256 格外不被远景吞没，Chunky 预生成和 DH 生成先后运行都不崩，BlueMap 不缺块，经 FRP 首次进服远景能在合理时间内加载。
+13. **Distant Horizons**：①客户端开 Complementary Unbound 进世界，开关光影 3 次并切换维度，不出现 `DhApi$Delayed.configs` 报错，远景连续无大洞，再加 Colorwheel 重测；②在 FTA 世界选 20 个点比较远景高度和走到该处的实际高度，90% 的点误差不超过 4 格；③专服两人进出后观察 30 分钟，DH 线程在全员退出 5 分钟后低于 1 核，否则改 `generation.plan DISABLED`；游玩 2 小时内存不持续上涨；④飞行器在 256 格外不被远景吞没，Chunky 预生成和 DH 生成先后运行都不崩，BlueMap 不缺块，经 FRP 首次进服远景能在合理时间内加载。
