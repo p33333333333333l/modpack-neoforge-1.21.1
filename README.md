@@ -17,7 +17,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 - **客户端**用 Axolotl Launcher 或 Prism Launcher 导入 `.mrpack`，启动器会下载模组及 Heracles 补丁。部分启动器可能限制 CurseForge 下载，含此类链接的包不能上传到 Modrinth 网站。
 - **服务端**用 Python 3.8+，解压 ZIP 后运行 `python3 -B install_server.py /path/to/server`。脚本校验 NeoForge 安装器后执行，再下载并校验模组、复制配置和地形数据包。升级前先停服并备份，移出不在当前服务端清单中的 JAR。`--force` 会覆盖同名预置文件。接受 Minecraft EULA 后可加 `--accept-eula` 写入同意记录。详见 Release 说明。
 
-新实例预设启用资源包，语言为简体中文，最大帧率为无限制。为减轻帧率压力，渲染距离 10、模拟距离 8、粒子「减少」、生物群系过渡 1、关闭实体阴影、云为「快速」。视场角默认 90，界面尺寸默认 5（窗口放不下时游戏自动降到最大可用档）。Distant Horizons 默认不渲染（「Distant Horizons 设置 → 启用渲染」可打开）。光影在「视频设置 → 光影包」手动开启。多人游戏列表预置「丸子星（国内线路）」`mc.p3l.me` 和「丸子星（海外线路）」`mc-global.p3l.me`（`configureddefaults/servers.dat`）。这些预设由 Configured Defaults 在实例没有对应文件时写入，`options.txt` 缺的项会补上，更新整合包不会覆盖玩家改过的设置。
+新实例预设启用资源包，语言为简体中文，最大帧率为无限制。为减轻帧率压力，渲染距离 10、模拟距离 8、粒子「减少」、生物群系过渡 1、关闭实体阴影、云为「快速」。视场角默认 90，界面尺寸默认 5（窗口放不下时游戏自动降到最大可用档）。Distant Horizons 默认不渲染（「Distant Horizons 设置 → 启用渲染」可打开）。光影在「视频设置 → 光影包」手动开启。Diorama 地图按维护者当前设置预置（`configureddefaults/diorama/config.json`）：左上角 96 像素方形小地图、锁定北向，显示指南针、坐标和生物群系，雷达显示玩家、生物和掉落物头像，死亡点、床位置和路点都会标出。多人游戏列表预置「丸子星（国内线路）」`mc.p3l.me` 和「丸子星（海外线路）」`mc-global.p3l.me`（`configureddefaults/servers.dat`）。这些预设由 Configured Defaults 在实例没有对应文件时写入，`options.txt` 缺的项会补上，更新整合包不会覆盖玩家改过的设置。
 
 新世界和内测服默认：一半在线玩家睡觉即可跳过夜晚（`playersSleepingPercentage 50`），开启 Millager 野外戍民巡逻队（`millager:enable_wild_patrols`）和 Promaid 殉道坛生成（`promaidAltar`）。这些由两端的 Moonlight 全局数据包 `moonlight-global-datapacks/gamerule-defaults` 在每个世界首次加载时设置一次，之后用 `/gamerule` 改过的值不会被覆盖。内测服已用 RCON 确认三项生效。
 
@@ -177,7 +177,7 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 | Create: Treadmill 1.17 | 不装 | 专服加载客户端类崩溃，[#11](https://github.com/gly091020/CreateTreadmill/issues/11) 未关闭。 |
 | TLM Agent Tweaks 1.0.0-beta.1 | 不装 | 与已装的 maid_self_talk 重复，服务端会连 OpenAI 接口。 |
 | Server Browser 1.4.2 | 不装 | 默认从第三方拉服务器列表，私服用不上。 |
-| Configured Defaults 21.1.3 | 已列入客户端清单 | 用于新实例的 `options.txt` 和 `config/DistantHorizons.toml` 预设，升级时是否保留玩家设置见首测清单。 |
+| Configured Defaults 21.1.3 | 已列入客户端清单 | 用于新实例的 `options.txt`、`config/DistantHorizons.toml` 和 `diorama/config.json` 预设，升级时是否保留玩家设置见首测清单。 |
 | spark 1.10.124（双端） | 12-09 加入 | 帧率和卡顿诊断：客户端 `/sparkc profiler`，服务端 `/spark profiler`。GPL-3.0，NeoForge 1.21.1 最新版。 |
 | Create: Let The Adventure Begin 4.1.1（双端） | 12-09 加入 | 纯数据包，33 种 Create 风格结构和 1 个附魔，GPL-3.0。FTA 隔离服验证：加载、6 类结构 `/locate` 可定位、重启正常，新增错误只是远距离 `/locate` 引起的停顿诊断。只有英文和俄文。 |
 | Withering Heights | 不装 | 1.21.1 只有 2024-10 的 beta，Forge 专用，已移出收藏。 |
