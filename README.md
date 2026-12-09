@@ -6,7 +6,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格、�
 
 截至 2026-12-09：
 
-- **配装**：[锁定清单](pack.lock.json) 共 269 条：双端 187 条、仅客户端 59 条（含 7 个资源包、1 个光影包和 3 个数据包）、仅服务端 23 条。客户端 235 个 JAR 和 11 个包、内测服 210 个 JAR 都通过校验。
+- **配装**：[锁定清单](pack.lock.json) 共 267 条：双端 185 条、仅客户端 59 条（含 7 个资源包、1 个光影包和 3 个数据包）、仅服务端 23 条。客户端 233 个 JAR 和 11 个包、内测服 208 个 JAR 都通过校验。
 - **地形**：12-09 从 UltraTerraForged（UTG）换成 ReTerraForged: From the Ashes（FTA），新开了世界，见 [地形](#地形)。
 - **登录**：正版验证，另加 Vouch 0.4.1 的本服独立密码。
 - **未解决**：出生点半径 1,500 格已预生成，走出这片区域仍可能卡顿，见 [卡顿](#卡顿)。Infinite Railways 的铁路只铺好一小部分。还有一批功能没联机验收，见 [首测清单](#首测清单)。
@@ -153,6 +153,7 @@ Create: Infinite Railways 0.3.1 和前置 Railways Untold 1.2.2 装在两端，�
 | Fresh Animations 1.11.2 + Extensions 1.10.2 | 12-09 不装 | 用户决定，已移出收藏。要加 EMF 3.3.16 和 ETF 7.2.9（仅客户端）。EMF 有两个和本包相关的未关闭问题：玩家站在 Sable 物理结构上进入视距时动作冻结（[#552](https://github.com/Traben-0/Entity_Model_Features/issues/552)，最新 Sable 仍复现，触发条件是 Player Extensions），Create 仓库管理员帽子错位（[#541](https://github.com/Traben-0/Entity_Model_Features/issues/541)）。 |
 | 3D Skin Layers 1.11.4（仅客户端） | 12-09 装上 | 替代 Fresh Animations，让玩家皮肤外层立体化，不需要 EMF。3D Skin Layers 有一个和 Sable 相关的未关闭问题：Sable Ragdolls 布娃娃状态下外层显示异常（[#330](https://github.com/tr7zw/3d-Skin-Layers/issues/330)），本包没装玩家布娃娃，只装了女仆布娃娃。Sable 的多个崩溃报告里出现 3D Skin Layers，但都不是它引起的。 |
 | Wavey Capes 1.11.3 | 12-09 移除 | 用户决定，已移出收藏。 |
+| Create: Advanced Frequency Network 2.0.2、Touhou Maid: Steward 2.1.0 | 12-09 移除 | 用户决定，双端都删了，已移出收藏。删除前备份了内测服世界，重启后日志只记录这两个模组缺失，没有报错。世界里已放下的 AFN 方块和物品会消失。 |
 | ItemPhysic 1.8.17（双端） | 12-09 装上 | 掉落物平躺在地上、按 3D 模型显示。1.8.17 的更新说明修了看 Sable 结构时的性能和日志问题，仓库只有 1 个未关闭 issue，与本包无关。前置 CreativeCore 2.13.57 已装（要求 2.13.48 以上）。默认配置会改掉落物在水里的漂流规则、让仙人掌不再销毁物品，会影响 Create 和农场的水流运物、仙人掌垃圾桶，所以服务端配置把 `vanillaFlowBehavior` 设为 `true`、`disableCactusDamage` 设为 `false`。拾取方式保持原版。 |
 | 3D 资源包（Better Lanterns、Ray's 3D Rails / Ladders、3D Crops、Better 3D Beds 等） | 12-09 不装 | 都自带 16x 贴图，盖掉 Pixlli 的 128x 贴图和光影用的法线、高光贴图；3D Crops 用的是 1.21.4 的格式，Better 3D Beds 要 EMF。 |
 | Fancy Block Particles Renewed 21.1.6.0 | 12-09 暂缓 | NeoForge 上有方块变黑（[#54](https://github.com/Hantonik/FancyBlockParticles/issues/54)）和渲染不安全导致崩溃（[#74](https://github.com/Hantonik/FancyBlockParticles/issues/74)）的未关闭报告，Sable 本身也改粒子。 |
@@ -206,4 +207,4 @@ Create: Infinite Railways 0.3.1 和前置 Railways Untold 1.2.2 装在两端，�
 8. **死亡流程**：Ghost 1.4.0 和 PlayerRevive 2.1.3 都监听 `LivingDeathEvent`。验证图腾和倒地的触发顺序、救援过程，死亡掉落只结算一次。
 9. **村庄选址**：`/locate structure` 找出生点附近的村庄，确认没建在陡坡上、没被农田的水淹。
 10. **[已装但有风险](#已装但有风险)** 表里各项。
-11. **女仆和其他新装模组**：女仆在 Sable 物理结构上被推、坠落、死亡时布娃娃正常；用凿子做放大雕像，专服不报 invalid dist；Liubai 在 Create 机器和烟花附近画面不缺块；AFN 终端可用，Steward 女仆能收发频率信号；Stronger Farmland 的耕地被踩不退化；MoreMaidTask、Maid Function Extension 可用（后者要在 TLM 配置里开启函数调用）。
+11. **女仆和其他新装模组**：女仆在 Sable 物理结构上被推、坠落、死亡时布娃娃正常；用凿子做放大雕像，专服不报 invalid dist；Liubai 在 Create 机器和烟花附近画面不缺块；Stronger Farmland 的耕地被踩不退化；MoreMaidTask、Maid Function Extension 可用（后者要在 TLM 配置里开启函数调用）。

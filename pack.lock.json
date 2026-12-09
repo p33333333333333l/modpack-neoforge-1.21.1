@@ -887,20 +887,6 @@
   },
   {
    "side": "both",
-   "path": "mods/create_afn-2.0.2.jar",
-   "sha256": "19d5cb66f94b1389cd5372f795774e37c2d57be98bad5ee8f6a211fef88a7030",
-   "version": "create_afn-2.0.2.jar",
-   "source": {
-    "provider": "curseforge",
-    "project_id": 1646446,
-    "project_slug": "create-advanced-frequency-network",
-    "file_id": 10034495,
-    "url": "https://www.curseforge.com/minecraft/mc-mods/create-advanced-frequency-network/files/10034495",
-    "download_url": "https://edge.forgecdn.net/files/10034/495/create_afn-2.0.2.jar"
-   }
-  },
-  {
-   "side": "both",
    "path": "mods/create_aquatic_ambitions-1.21.1-2.0.4.jar",
    "sha256": "d50180fd30dc7f034ea4ad5185d18cfa652457be1d8e7a45f0b491d0e6642d44",
    "version": "2.0.4",
@@ -3574,20 +3560,6 @@
     "download_url": "https://edge.forgecdn.net/files/9945/353/tlm_sablecompat-neoforge-1.21.1-1.0.4-beta.jar",
     "sha512": "ad8faf82b52fc264d513f229ef5a08d98fe5c5337cbbb763fe14ceb7452647d58b496cd099ec0c4ecd447b01be6950273f0cdf3945c5b903b7b94c8cb9d1bb21",
     "official_hashes_verified": []
-   }
-  },
-  {
-   "side": "both",
-   "path": "mods/touhou_little_maid_afn-2.1.0.jar",
-   "sha256": "5ff8c4302852b0baf5daa9afca5588ade74469731ac78338a18649655841fe15",
-   "version": "touhou_little_maid_afn-2.1.0.jar",
-   "source": {
-    "provider": "curseforge",
-    "project_id": 1701969,
-    "project_slug": "touhou-maid-steward",
-    "file_id": 9660588,
-    "url": "https://www.curseforge.com/minecraft/mc-mods/touhou-maid-steward/files/9660588",
-    "download_url": "https://edge.forgecdn.net/files/9660/588/touhou_little_maid_afn-2.1.0.jar"
    }
   },
   {
