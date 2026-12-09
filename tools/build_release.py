@@ -165,6 +165,9 @@ def build():
         with ZipFile(staging / client_asset, "w", ZIP_DEFLATED) as archive:
             archive.writestr("modrinth.index.json", json.dumps(index, indent=2, ensure_ascii=False) + "\n")
             add_overrides(archive, "client", "overrides")
+            # Singleplayer players drag the same terrain preset in when creating a world.
+            archive.write(ROOT / "overrides" / "server" / SERVER_PRESET,
+                          f"overrides/datapacks/{Path(SERVER_PRESET).name}")
         with ZipFile(staging / server_asset, "w", ZIP_DEFLATED) as archive:
             archive.write(ROOT / "tools" / "install_server.py", "install_server.py")
             archive.write(lock, "pack.lock.json")
