@@ -103,7 +103,7 @@ def release_notes(entries, baseline, version, client_asset, server_asset):
         missing = manual_counts[side] + manual_counts["both"]
         lines.append(f"| {'客户端' if side == 'client' else '服务端'} | {total} | {total - missing} | {missing} |")
     if packs:
-        lines += ["", "客户端另含资源包、光影包和数据包。资源包由包内 `options.txt` 默认启用（更新整合包时部分启动器会用它覆盖实例里的同名文件，改过设置的玩家请先备份）；光影包要在视频设置里手动打开；"
+        lines += ["", "客户端另含资源包、光影包和数据包。新实例由 Configured Defaults 写入预设的 `options.txt` 来默认启用资源包，实例里已有 `options.txt` 时不会覆盖；光影包要在视频设置里手动打开；"
                   "数据包在单人新建世界时从「更多 → 数据包」拖入，联机以服务器世界为准：", ""]
         lines += [f"- `{entry['path']}`（{entry['version']}）" for entry in packs]
     lines += ["", "## 手动安装", ""]

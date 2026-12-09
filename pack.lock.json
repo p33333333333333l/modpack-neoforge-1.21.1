@@ -4273,6 +4273,94 @@
      "sha512"
     ]
    }
+  },
+  {
+   "side": "client",
+   "path": "mods/ConfiguredDefaults-v21.1.3-1.21.1-NeoForge.jar",
+   "sha256": "48b97dada951826b4abf9b2dcab79c0e701bb2980c5bca4977bac7ca0c264ea7",
+   "version": "v21.1.3-1.21.1-NeoForge",
+   "source": {
+    "provider": "modrinth",
+    "project_id": "SISoSFPP",
+    "version_id": "HJxTPhTM",
+    "url": "https://cdn.modrinth.com/data/SISoSFPP/versions/HJxTPhTM/ConfiguredDefaults-v21.1.3-1.21.1-NeoForge.jar",
+    "release_url": "https://modrinth.com/mod/SISoSFPP/version/HJxTPhTM",
+    "sha512": "3664a18ab0f55ea63664d057f1cea8653daca7bd05ed629c0f3c7ecc091589846617eef568e90eb76e4eed0c3a79ad0c97b86a125d55cd7153d197f49be59c6c",
+    "official_hashes_verified": [
+     "sha1",
+     "sha512"
+    ]
+   }
+  },
+  {
+   "side": "both",
+   "path": "mods/DistantHorizons-3.4.1-1.21.1-fabric-neoforge.jar",
+   "sha256": "8aa2776478dbd6b1a7c549efb09f2ced757dc22acdbc11a3893e7a402b2860d3",
+   "version": "3.4.1-1.21.1",
+   "source": {
+    "provider": "modrinth",
+    "project_id": "uCdwusMi",
+    "version_id": "BoqqUsRP",
+    "url": "https://cdn.modrinth.com/data/uCdwusMi/versions/BoqqUsRP/DistantHorizons-3.4.1-1.21.1-fabric-neoforge.jar",
+    "release_url": "https://modrinth.com/mod/uCdwusMi/version/BoqqUsRP",
+    "sha512": "42c3f6ccb2b29f32e6c11d148dc5c2dae1e88df5571968807d089187ba765eee01b20d201bb0771054a731011c680820b29865ad38a7a57c77c0a04fcc236935",
+    "official_hashes_verified": [
+     "sha1",
+     "sha512"
+    ]
+   }
+  },
+  {
+   "side": "both",
+   "path": "mods/dhturbo-neoforge-1.21.1-1.6.4.jar",
+   "sha256": "0070420654b1c0f127e3912b095309bd1e595a74b8ffbed899d0f46eada14ad7",
+   "version": "1.6.4-neoforge",
+   "source": {
+    "provider": "modrinth",
+    "project_id": "hPK04GEA",
+    "version_id": "fu6naBWD",
+    "url": "https://cdn.modrinth.com/data/hPK04GEA/versions/fu6naBWD/dhturbo-neoforge-1.21.1-1.6.4.jar",
+    "release_url": "https://modrinth.com/mod/hPK04GEA/version/fu6naBWD",
+    "sha512": "a214876856d4c40378fb23c7cb7796b0ff8b727f81aa79b30e7823e4c6507dd84cf6107d16f034452873db6ecdcd13b5b318ec8b14218a70e14f66495231ce11",
+    "official_hashes_verified": [
+     "sha1",
+     "sha512"
+    ]
+   }
+  },
+  {
+   "side": "both",
+   "path": "mods/spark-1.10.124-neoforge.jar",
+   "sha256": "647e8a81afbe414dba1df4ba15fd06c5d32d4cb544e68828405e8e074c2e16db",
+   "version": "1.10.124-neoforge",
+   "source": {
+    "provider": "modrinth",
+    "project_id": "l6YH9Als",
+    "version_id": "v5qtqRQi",
+    "url": "https://cdn.modrinth.com/data/l6YH9Als/versions/v5qtqRQi/spark-1.10.124-neoforge.jar",
+    "release_url": "https://modrinth.com/mod/l6YH9Als/version/v5qtqRQi",
+    "sha512": "f86ce34f2759c69df82578c397ff55b666c84626229a98f598458b960c21b38c95d6bfef4772af7f963c4f4868e5e2d9aef6b99c1d51bab55bf45e0e6e6b5ed4",
+    "official_hashes_verified": [
+     "sha512"
+    ]
+   }
+  },
+  {
+   "side": "both",
+   "path": "mods/create_ltab-4.1.1.jar",
+   "sha256": "46224ada0a0e4f9615d19faf34182b99a9806495605792dbe86893a7a52ec888",
+   "version": "4.1.1",
+   "source": {
+    "provider": "modrinth",
+    "project_id": "fUa6OtBG",
+    "version_id": "BQPhIZA4",
+    "url": "https://cdn.modrinth.com/data/fUa6OtBG/versions/BQPhIZA4/create_ltab-4.1.1.jar",
+    "release_url": "https://modrinth.com/mod/fUa6OtBG/version/BQPhIZA4",
+    "sha512": "4cdf61c00401058517f617f7c18ead3f8f09ce94c2901163a277ce46e5a4fb4d40713c2018043c1d130838d72cb46806a58709596ecf8cf6a610ea84781a510a",
+    "official_hashes_verified": [
+     "sha512"
+    ]
+   }
   }
  ]
 }

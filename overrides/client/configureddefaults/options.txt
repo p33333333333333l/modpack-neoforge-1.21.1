@@ -3,3 +3,9 @@ resourcePacks:["mod/crittersandcompanions:resourcepacks/friendlyart","mod/extrac
 incompatibleResourcePacks:["file/探险者指南针结构汉化 v3.3.zip"]
 lang:zh_cn
 maxFps:260
+renderDistance:10
+simulationDistance:8
+particles:1
+biomeBlendRadius:1
+entityShadows:false
+renderClouds:"fast"
