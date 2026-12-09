@@ -137,7 +137,7 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 | Better Combat Particle、Even Better Enchants | 技术阻断 | 只有 Fabric 版，或必需前置只有 Fabric 版。 |
 | Colorwheel | 技术阻断 | 与 Create Deep Seas 需要的 `irisflw` 冲突。 |
 | Better Trees 1.9.3 | 不装 | 与地形数据包有 14 个同名 `configured_feature`。 |
-| Keep Some Inventory 2.0.1 | 不装 | 加载时强制 `keepInventory=true` 并改写死亡掉落。 |
+| Keep Some Inventory 2.0.1 | 不装 | 加载时强制 `keepInventory=true` 并改写死亡掉落，已移出收藏。改为 Curios 服务端 `keepCurios = "ON"`：死亡时保留饰品栏物品，其余照原版掉落。 |
 | Mandala's GUI - Dark mode 2.1 | 12-09 不装 | 用户决定，已移出收藏。格式号 64 没写兼容范围，游戏标为不兼容；只改原版界面，模组界面仍是浅色。 |
 | Pixlli V58 2D Foliage 128x（仅客户端） | 移除 | 实测帧率过低，已移出收藏。附属 Pixlli Emiores V2 未装。 |
 | Explorer's Compass 结构汉化 v3.3（仅客户端） | 启用 | 开启 `translateStructureNames` 后，能翻译内测服 247 个结构中的 152 个，原有语言包仅覆盖其中 1 个。 |
