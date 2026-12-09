@@ -153,6 +153,9 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 | Analog Audio 0.1.6（内嵌 AnalogLib 0.1.1、LampLib 0.1.0） | 双端移除 | 用户决定，已移出收藏。无其他模组依赖这两个库。内测服重启仅记录缺失，旧世界中该模组的方块和物品会消失。 |
 | Create: Advanced Frequency Network 2.0.2、Touhou Maid: Steward 2.1.0 | 双端移除 | 用户决定，已移出收藏。内测服重启仅记录缺失，旧世界中 AFN 的方块和物品会消失。 |
 | ItemPhysic 1.8.17（双端） | 已装 | 掉落物以平躺的 3D 模型显示。发行说明记录修复 Sable 性能和日志问题。复用 CreativeCore 2.13.57（要求 ≥2.13.48）。服务端用 `vanillaFlowBehavior=true`、`disableCactusDamage=false` 保留水流运物和仙人掌销毁物品，拾取保持原版。 |
+| Punchy! Compat Collection 资源包（[合集](https://modrinth.com/collection/GypBAs4y)） | 12-10 调研，待选 | 合集 80 项，其中资源包 67 个，53 个标了 1.21.1。不用额外模组就能用的：Hyper Punchy 2.8、Punchy Swimming Fix 0.1、zMezo's Punchy Tweaks 1.0、Drigo 3D Lanterns 1.1.0、Just 3D Potions 1.21 Backport 1.0.0、Animated 3D Wind Charge v1.0、Fresh End Crystal 1.0、Charmsy 1.0.0。动作包（Hyper Punchy、Untitled、Silly、Punched!、Punchy refined、KJPunchy、Gardenia、Polaris、Blacksea）都改同一套动作，只选一个做底。要 Modefite 才显示 3D 的：Refined Buckets / Tools / Torches / Totem、Refined Create Buckets、Luminous Lanterns、Fyoncle's 3D Trims、Just 3D Potions 1.2、Seo's 3D Bow & Arrow。不装：要 EMF、CIT Resewn 或 Sinytra Connector 的（LegacyTrident、Just 3D Armors、Totem Pets Fix、Fresh Flowers and Plants）；针对本包没有的模组的（Enderscape、Artifacts、Paragliders、Cobblemon、Spartan、背包等）；改风格的（Whimscape 整套换材质，还覆盖 Fresh Waystones；Karambit 刀皮；萌宠图腾）；已弃用的 Fresh food punchy fix；p1kl's 3D Items 和上面各包大面积重叠，1.21.1 还要 Puzzle。 |
+| Modefite 1.0.1+1.21.1（仅客户端） | 12-10 待定 | 把 1.21.4 的物品模型定义移植到 1.21.1，上面一半 3D 包靠它。NeoForge 原生，无前置，GPL-3.0；NeoForge 1.21.1 只有 2026-05-12 这一版，5 个客户端 Mixin，其中一个改手持物品渲染，和 Punchy 改同一处。公开问题里没有 NeoForge 1.21.1 的崩溃；作者提示部分包自带的核心着色器会让资源重载失败。 |
+| Don't Punch My TACZ 0.5.3-beta.1 | 不装 | 自动把 Create 土豆加农炮、伸缩手、建造之杖等加进 Punchy 黑名单，beta 版。先实测这几样物品，出问题再在 Punchy（F8）里手动拉黑。 |
 | Better Lanterns、Ray's 3D Rails / Ladders 等 3D 资源包 | 未装 | Pixlli 已移除，可重新评估这些包。3D Crops 仍使用 1.21.4 格式，Better 3D Beds 仍需要 EMF。 |
 | Fancy Block Particles Renewed 21.1.6.0 | 12-09 暂缓 | NeoForge 上有方块变黑（[#54](https://github.com/Hantonik/FancyBlockParticles/issues/54)）和渲染不安全导致崩溃（[#74](https://github.com/Hantonik/FancyBlockParticles/issues/74)）的未关闭报告，Sable 本身也改粒子。 |
 | 3D Armor 0.9.4.2 | 不装 | beta 版，要 EMF。 |
@@ -177,7 +180,7 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 | Sable: MaidRagdoll 2.3.3-beta-hotfix + RagdollLib 1.6-beta | 和 tlm_sablecompat 都改女仆实体，beta 两天三版。RagdollLib 的 Jade 插件在专服报一条加载客户端类的错误，不影响运行。 |
 | Bigger Better Statue 1.0.0 | 引用客户端渲染类的 Mixin 放在通用段，专服放雕像时可能报 invalid dist。 |
 | Liubai 1.0.3（仅客户端） | 剔除实体、方块实体和粒子渲染，要和 Create、Sodium、Iris 一起看画面。 |
-| Punchy! 3.2b + Better Combat Punchy Fix 1.0.1（仅客户端） | 闭源，只在 Discord 收问题。待看与 Vintage Animations、Spyglass Improvements 同屏时手部动作是否冲突。 |
+| Punchy! 3.2b + Better Combat Punchy Fix 1.0.1（仅客户端） | 闭源，只在 Discord 收问题，已有 3.2c（12-08，只写了"常规修复"）。待看与 Vintage Animations、Spyglass Improvements 同屏时手部动作是否冲突；Create 的土豆加农炮、伸缩手、建造之杖手持时是否错位；Better Combat 武器的攻击动作由谁接管。不要装 Hold My Items，Punchy 会报冲突。 |
 
 ## 已知问题与补丁
 
