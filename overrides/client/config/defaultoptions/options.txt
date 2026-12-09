@@ -1,0 +1,16 @@
+version:3955
+lang:zh_cn
+forceUnicodeFont:false
+renderDistance:10
+simulationDistance:10
+graphicsMode:1
+maxFps:120
+enableVsync:true
+mipmapLevels:4
+biomeBlendRadius:2
+autoJump:false
+realmsNotifications:false
+skipMultiplayerWarning:true
+joinedFirstServer:true
+onboardAccessibility:false
+tutorialStep:none

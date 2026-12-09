@@ -19,9 +19,9 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格、�
 - **服务端**：解压 ZIP，运行 `python3 -B install_server.py /path/to/server`。脚本安装 NeoForge、下载服务端模组并校验 SHA-256，再复制配置和地形数据包。已有文件默认不覆盖，加 `--force` 才覆盖；加 `--accept-eula` 才写入 EULA。具体步骤见 Release 说明。
 - **Heracles 补丁版**：同一个 Release 里附有客户端用的 `heracles-neoforge-1.21.1-2.0.3-patch1.jar`，MIT 许可证全文写在 Release 说明里。导入 `.mrpack` 时会自动下载，不用手动放。原因见 [已知问题](#已知问题与补丁)。
 
-客户端 `.mrpack` 带 7 个资源包、1 个光影包和 3 个数据包。首次启动时，Default Options 21.1.8 会启用全部资源包，并打开 Complementary Unbound 光影：资源包写在 `config/defaultoptions-common.toml` 的 `defaultResourcePacks`，光影来自 `config/defaultoptions/extra/config/iris.properties`。资源包只应用一次，记录写在实例根目录的 `defaultoptions.journal.json`；光影文件只在实例里还没有 `config/iris.properties` 时复制。之后玩家改的设置不会被更新覆盖。从旧版本更新的实例也会应用一次资源包，但已有的光影设置不变。
+客户端 `.mrpack` 带 7 个资源包、1 个光影包和 3 个数据包。首次启动时，Default Options 21.1.8 会套用整合包的默认设置：启用全部资源包，打开 Complementary Unbound 光影，写入基础视频设置，并在多人游戏列表里预置国内和海外服务器。基础视频设置在 `config/defaultoptions/options.txt`：中文，渲染距离和模拟距离都是 10（与服务器一致），画质「高品质」，帧率上限 120，开垂直同步，Mipmap 4 级（Pixlli 是 128x 材质），关自动跳跃、强制 Unicode 字体、Realms 通知和首次进多人的提示。服务器列表在 `config/defaultoptions/servers.dat`，含 `mc.p3l.me` 和 `mc-global.p3l.me`。这两个文件只在实例里还没有 `options.txt`、`servers.dat` 时复制，启动器若抢先生成了这两个文件，这部分就不生效。资源包写在 `config/defaultoptions-common.toml` 的 `defaultResourcePacks`，光影来自 `config/defaultoptions/extra/config/iris.properties`。资源包只应用一次，记录写在实例根目录的 `defaultoptions.journal.json`；光影文件只在实例里还没有 `config/iris.properties` 时复制。之后玩家改的设置不会被更新覆盖。从旧版本更新的实例也会应用一次资源包，但已有的光影设置不变。
 
-默认启用顺序从下到上：模组自带的包、机械动力附属汉化（垫底，只补缺的译名）、Pixlli、Modded Swords x Punchy!、Itemed arrows、Waystones 材质、I18n 汉化包、钠汉化、Explorer's Compass 结构汉化。最后这个包的格式号是旧版，游戏会标为不兼容，但它只含语言文件，能正常用。
+默认启用顺序从下到上：模组自带的包（Collective 汉化、Critters and Companions、Lootr、Punchy、Analog Audio 磁带等）、机械动力附属汉化（垫底，只补缺的译名）、Pixlli、Modded Swords x Punchy!、Itemed arrows、Waystones 材质、I18n 汉化包、钠汉化、Explorer's Compass 结构汉化。最后这个包的格式号是旧版，游戏会标为不兼容，但它只含语言文件，能正常用。
 
 | 包 | 版本 | 用途 |
 |---|---|---|
@@ -211,4 +211,4 @@ Create: Infinite Railways 0.3.1 和前置 Railways Untold 1.2.2 装在两端，�
 9. **村庄选址**：`/locate structure` 找出生点附近的村庄，确认没建在陡坡上、没被农田的水淹。
 10. **[已装但有风险](#已装但有风险)** 表里各项。
 11. **女仆和其他新装模组**：女仆在 Sable 物理结构上被推、坠落、死亡时布娃娃正常；用凿子做放大雕像，专服不报 invalid dist；Liubai 在 Create 机器和烟花附近画面不缺块；Stronger Farmland 的耕地被踩不退化；MoreMaidTask、Maid Function Extension 可用（后者要在 TLM 配置里开启函数调用）。
-12. **默认资源包和光影**：在启动器里把新包导入成新实例，首次进入主菜单后，资源包页显示上述顺序且全部启用，视频设置里光影是 Complementary Unbound；日志有 `Loaded default options for resource-packs`，没有 `Could not apply default resource pack`；手动关掉一个资源包后重启，不会被重新打开。
+12. **默认资源包和光影**：在启动器里把新包导入成新实例，首次进入主菜单后，资源包页显示上述顺序且全部启用，视频设置里光影是 Complementary Unbound；日志有 `Loaded default options for resource-packs`，没有 `Could not apply default resource pack`；多人游戏列表里有国内和海外两台服务器，视频设置的渲染距离是 10、语言是中文；手动关掉一个资源包后重启，不会被重新打开。
