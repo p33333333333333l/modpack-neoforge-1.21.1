@@ -141,7 +141,14 @@ Create: Infinite Railways 0.3.1 和前置 Railways Untold 1.2.2 装在两端，�
 | Colorwheel | 技术阻断 | 与 Create Deep Seas 需要的 `irisflw` 冲突。 |
 | Better Trees 1.9.3 | 不装 | 与地形数据包有 14 个同名 `configured_feature`。 |
 | Keep Some Inventory 2.0.1 | 不装 | 加载时强制 `keepInventory=true` 并改写死亡掉落。 |
-| Mandala、Pixlli Emiores V2 | 不装 | Mandala 不支持 1.21.1 的资源包格式 34；Emiores 覆盖 Pixlli 的 18 条矿石纹理。 |
+| Mandala's GUI - Dark mode 2.1 | 待用户看过再定 | 12-09 复查：平台标了 1.21.1，552 张图里有 463 张对得上 1.21.1 的原版界面图，但 `pack.mcmeta` 写的格式 64、没写兼容范围，游戏会标成不兼容，要确认后才能启用。只改原版界面，模组界面仍是浅色，深浅混搭，也偏离原版风格。 |
+| Pixlli Emiores V2 | 不装 | 覆盖 Pixlli 的 18 条矿石纹理。 |
+| Explorer's Compass 结构汉化 v3.3（仅客户端） | 12-09 建议装 | 探险家指南针开着 `translateStructureNames`，按 `structure.<命名空间>.<路径>` 查译名。内测服 247 个结构里它能翻译 152 个（Moog's、Formations、Explorify、Hopo、Aquamirae 等），现有语言包只翻了其中 1 个。 |
+| Translations for Sodium v9.3.0（仅客户端） | 12-09 建议替换钠汉化包 8.0 | Sodium 0.8.13 有 89 条英文键，它覆盖 88 条，钠汉化包 8.0 覆盖 73 条。两者同一命名空间，留一个即可。 |
+| 机械动力附属汉化包 2.0.1（仅客户端） | 12-09 建议装，排在其他语言包下面 | 115 个命名空间里本包装了 9 个，能补 330 条现在缺的中文：Sable 119、Simulated Coasters 109、Aerophysics Gantry 44、Climbable Ropes 26、Create Bic Bit 21、Linear Bearing 11。它也带 Aeroworks、Sodium 等已有译名，放在下层才不会盖掉现有译名。没有源码仓库。 |
+| Hopo Better Underwater Ruins 1.2.1b（仅服务端） | 12-09 待联测 | 新增 4 组水下遗迹，并改写原版沉船：间距从 24/4 改成 35/26，生成范围扩到海洋、海滩和河流。内测服没有其他模组改这几个文件。要像其他结构数据包一样在 FTA 隔离服里测一次。 |
+| Better Chorus Trees 1.1.0.0（仅服务端） | 12-09 可装 | 只替换 `minecraft:blocks/chorus_flower` 战利品表，砍茎时紫颂花一起掉落。内测服没有其他模组改这张表。 |
+| Fresh Animations 1.11.2 + Extensions 1.10.2 | 12-09 暂缓 | 要加 EMF 3.3.16 和 ETF 7.2.9（仅客户端）。EMF 有两个和本包相关的未关闭问题：玩家站在 Sable 物理结构上进入视距时动作冻结（[#552](https://github.com/Traben-0/Entity_Model_Features/issues/552)，最新 Sable 仍复现，触发条件是 Player Extensions），Create 仓库管理员帽子错位（[#541](https://github.com/Traben-0/Entity_Model_Features/issues/541)）。 |
 | Create: Treadmill 1.17 | 不装 | 专服加载客户端类崩溃，[#11](https://github.com/gly091020/CreateTreadmill/issues/11) 未关闭。 |
 | TLM Agent Tweaks 1.0.0-beta.1 | 不装 | 与已装的 maid_self_talk 重复，服务端会连 OpenAI 接口。 |
 | Server Browser 1.4.2 | 不装 | 默认从第三方拉服务器列表，私服用不上。 |
