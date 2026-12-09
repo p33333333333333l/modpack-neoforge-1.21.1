@@ -1,4 +1,4 @@
-"""Verify one side of a pack lock against an instance's top-level mods."""
+"""Verify one side of a pack lock against an instance's top-level mods and locked packs."""
 
 import argparse
 import hashlib
@@ -12,6 +12,8 @@ from pathlib import Path
 BASELINE = {"schema": 1, "minecraft": "1.21.1", "neoforge": "21.1.268", "java": 21}
 SIDES = ("client", "server")
 JAR_PATH = re.compile(r"mods/[^/\\:\x00-\x1f]+(?i:\.jar)")
+# Resource and shader packs are client-only; extra user packs in these folders are allowed.
+PACK_PATH = re.compile(r"(?:resourcepacks|shaderpacks)/[^/\\:\x00-\x1f]+(?i:\.zip)")
 SHA256 = re.compile(r"[0-9a-fA-F]{64}")
 
 
@@ -36,8 +38,11 @@ def load_lock(path):
         digest, version = entry.get("sha256"), entry.get("version")
         if side not in (*SIDES, "both"):
             raise ValueError(f"{label}.side must be client, server or both")
-        if not isinstance(target, str) or not JAR_PATH.fullmatch(target):
-            raise ValueError(f"{label}.path must be mods/<name>.jar")
+        if not isinstance(target, str) or not (
+            JAR_PATH.fullmatch(target) or (side == "client" and PACK_PATH.fullmatch(target))
+        ):
+            raise ValueError(f"{label}.path must be mods/<name>.jar, or a client "
+                             "resourcepacks/ or shaderpacks/ <name>.zip")
         if not isinstance(digest, str) or not SHA256.fullmatch(digest):
             raise ValueError(f"{label}.sha256 must be 64 hexadecimal digits")
         if not isinstance(version, str) or not version.strip():
@@ -54,7 +59,31 @@ def load_lock(path):
     return by_side
 
 
+def sha256_of(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def verify(instance, expected):
+    jars = {target: entry for target, entry in expected.items() if JAR_PATH.fullmatch(target)}
+    packs = {target: entry for target, entry in expected.items() if target not in jars}
+    errors = verify_jars(instance, jars)
+    root = instance.resolve(strict=True)
+    for target in sorted(packs):
+        path = root / target
+        if path.resolve() != path or not path.is_file() or path.is_symlink():
+            errors.append(f"missing: {target}")
+            continue
+        wanted, got = packs[target]["sha256"].lower(), sha256_of(path)
+        if got != wanted:
+            errors.append(f"SHA256 mismatch: {target} (expected {wanted}, got {got})")
+    return errors
+
+
+def verify_jars(instance, expected):
     mods = instance.resolve(strict=True) / "mods"
     if mods.resolve(strict=True) != mods:
         raise ValueError(f"mods must be a directory inside the instance: {mods}")
@@ -73,12 +102,8 @@ def verify(instance, expected):
         if not stat.S_ISREG(mode):
             errors.append(f"not a regular JAR file: {target}")
             continue
-        digest = hashlib.sha256()
-        with jar.open("rb") as stream:
-            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-                digest.update(chunk)
         wanted = expected[target]["sha256"].lower()
-        got = digest.hexdigest()
+        got = sha256_of(jar)
         if got != wanted:
             errors.append(f"SHA256 mismatch: {target} (expected {wanted}, got {got})")
     return errors
@@ -104,7 +129,9 @@ def main():
         print(error, file=sys.stderr)
     if errors:
         return 1
-    print(f"{args.side}: verified {len(expected)} JAR(s)")
+    packs = sum(not JAR_PATH.fullmatch(target) for target in expected)
+    print(f"{args.side}: verified {len(expected) - packs} JAR(s)"
+          + (f" and {packs} pack(s)" if packs else ""))
     return 0
 
 

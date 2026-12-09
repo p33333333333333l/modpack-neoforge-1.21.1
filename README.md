@@ -6,7 +6,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格、�
 
 截至 2026-12-09：
 
-- **配装**：[锁定清单](pack.lock.json) 共 254 条：双端 186 条、仅客户端 47 条、仅服务端 21 条。客户端 233 个 JAR、内测服 207 个 JAR 都通过校验。
+- **配装**：[锁定清单](pack.lock.json) 共 261 条：双端 186 条、仅客户端 54 条（含 6 个资源包和 1 个光影包）、仅服务端 21 条。客户端 233 个 JAR 和 7 个包、内测服 207 个 JAR 都通过校验。
 - **地形**：12-09 从 UltraTerraForged（UTG）换成 ReTerraForged: From the Ashes（FTA），新开了世界，见 [地形](#地形)。
 - **登录**：正版验证，另加 Vouch 0.4.1 的本服独立密码。
 - **未解决**：出生点半径 1,500 格已预生成，走出这片区域仍可能卡顿，见 [卡顿](#卡顿)。Infinite Railways 的铁路只铺好一小部分。还有一批功能没联机验收，见 [首测清单](#首测清单)。
@@ -19,11 +19,23 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格、�
 - **服务端**：解压 ZIP，运行 `python3 -B install_server.py /path/to/server`。脚本安装 NeoForge、下载服务端模组并校验 SHA-256，再复制配置和地形数据包。已有文件默认不覆盖，加 `--force` 才覆盖；加 `--accept-eula` 才写入 EULA。具体步骤见 Release 说明。
 - **Heracles 补丁版**：同一个 Release 里附有客户端用的 `heracles-neoforge-1.21.1-2.0.3-patch1.jar`，MIT 许可证全文写在 Release 说明里。导入 `.mrpack` 时会自动下载，不用手动放。原因见 [已知问题](#已知问题与补丁)。
 
-资源包和光影不在锁定清单里，Release 不包含。
+客户端 `.mrpack` 带 6 个资源包和 1 个光影包，导入后默认不启用，要在「选项 → 资源包」和「视频设置 → 光影包」里手动打开：
+
+| 包 | 版本 | 用途 |
+|---|---|---|
+| [Pixlli](https://modrinth.com/resourcepack/E8fGzGhh/version/kUrziPiM) | V58 2D Foliage，128x | 材质包，带光影用的法线和高光贴图 |
+| [Low On Fire](https://modrinth.com/resourcepack/RRxvWKNC/version/yQdcUfnr) | 26.3 | 着火时画面上的火焰变矮 |
+| [Itemed arrows](https://modrinth.com/resourcepack/7ZutAWfU/version/vz0L4dTc) | 2 | 射出的箭显示成物品图标的样子 |
+| [Fresh Waystones](https://modrinth.com/resourcepack/BcyGAwlg/version/p9SyNNXU) | 3.4 | Waystones 外观 |
+| [Modded Swords x Punchy!](https://modrinth.com/resourcepack/dJ0eaUH6/version/uAIEPgpB) | 1.5.2 | 模组剑的 Punchy 握持动作 |
+| [钠模组汉化包](https://modrinth.com/resourcepack/c6ZgwIPR/version/A6OVXPOV) | 8.0 | Sodium 0.8.13 的 89 条英文键里覆盖 73 条 |
+| [Complementary Unbound](https://modrinth.com/shader/R6NEzAwj/version/6R8q1g3h)（光影） | r5.10.1 | 需要 Iris |
+
+Towers Regular、Hopo Better Ruined Portals、Panda Temple 这类结构数据包要放进服务器世界的 `datapacks/` 才生效，放在客户端没有作用。
 
 ### 校验已有实例
 
-在仓库根目录运行，把参数换成实例目录。脚本只核对 `mods/` 下顶层 JAR 的文件名和 SHA-256，不改动任何文件。
+在仓库根目录运行，把参数换成实例目录。脚本核对 `mods/` 下顶层 JAR 的文件名和 SHA-256；客户端还核对清单里的资源包和光影包是否存在、SHA-256 是否一致，不管其他自加的包。脚本不改动任何文件。
 
 ```sh
 python3 -B verify_pack.py pack.lock.json client "$CLIENT_INSTANCE"

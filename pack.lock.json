@@ -4074,6 +4074,132 @@
     "download_url": "https://edge.forgecdn.net/files/10135/814/reterraforged-0.0.36-neoforge-1.21.1.jar",
     "sha512": "57eb8a4cf01aa7ef4a1ea5329d19af8b1d3ba5dacde873d42edc48e26c0b25c2f8f8d8714eac8bca6d77b7bb97560f680c6b45a32be6b326770309b2a5ae3499"
    }
+  },
+  {
+   "side": "client",
+   "path": "resourcepacks/itemed arrows.zip",
+   "sha256": "6c37e69be01a593f3405ee867993db3259acb15b8c695f10d0cb62999baccb60",
+   "version": "2",
+   "source": {
+    "provider": "modrinth",
+    "project_id": "7ZutAWfU",
+    "version_id": "vz0L4dTc",
+    "url": "https://cdn.modrinth.com/data/7ZutAWfU/versions/vz0L4dTc/itemed%20arrows.zip",
+    "release_url": "https://modrinth.com/project/7ZutAWfU/version/vz0L4dTc",
+    "sha512": "ba4bc37834ef844f41d64b63fdacc4e7bb347362b5118401a9edf908bc179a60cb71a5d504df998c77ea867562b319e0db0fd7cbd424005764f5bc8acf14d769",
+    "official_hashes_verified": [
+     "sha1",
+     "sha512"
+    ]
+   }
+  },
+  {
+   "side": "client",
+   "path": "resourcepacks/Sodium(钠)模组汉化包8.zip",
+   "sha256": "a8691a5fa0933cb78a8318ab7232b6fe1e63fd6f1ae3e04a82c659e6e25b3b19",
+   "version": "8.0",
+   "source": {
+    "provider": "modrinth",
+    "project_id": "c6ZgwIPR",
+    "version_id": "A6OVXPOV",
+    "url": "https://cdn.modrinth.com/data/c6ZgwIPR/versions/A6OVXPOV/Sodium%28%E9%92%A0%29%E6%A8%A1%E7%BB%84%E6%B1%89%E5%8C%96%E5%8C%858.zip",
+    "release_url": "https://modrinth.com/project/c6ZgwIPR/version/A6OVXPOV",
+    "sha512": "feb6aa03e47075127e12c03df8108d66e3c3468ff8a6f461f2d4026cea89f05161baeea436645cbafd95d8334b8b0ce4126f2531d874f0c3dc5176d2f1013b3b",
+    "official_hashes_verified": [
+     "sha1",
+     "sha512"
+    ]
+   }
+  },
+  {
+   "side": "client",
+   "path": "resourcepacks/LowOnFire v26.2§8.zip",
+   "sha256": "25fc89fedc6d47fe2480a60910c65c8fd8b50121aaab919933e47cc6ba730a67",
+   "version": "26.3",
+   "source": {
+    "provider": "modrinth",
+    "project_id": "RRxvWKNC",
+    "version_id": "yQdcUfnr",
+    "url": "https://cdn.modrinth.com/data/RRxvWKNC/versions/yQdcUfnr/LowOnFire%20v26.2%C2%A78.zip",
+    "release_url": "https://modrinth.com/project/RRxvWKNC/version/yQdcUfnr",
+    "sha512": "713a20a8171c8249c30d9eb72342162754c627c7a86dc0971cb555faf43c322c181fd5546e0c770fc9ae922161ee846a7af951267c1d9a8a75af466a17e19d5e",
+    "official_hashes_verified": [
+     "sha1",
+     "sha512"
+    ]
+   }
+  },
+  {
+   "side": "client",
+   "path": "resourcepacks/Modded Swords x Punchy! 1.20.1 - 1.21.1 v1.5.2.zip",
+   "sha256": "a172cce45c02cd773363a616ce4f959e596c74a7aca2d85c5ed260a8d6545482",
+   "version": "1.5.2",
+   "source": {
+    "provider": "modrinth",
+    "project_id": "dJ0eaUH6",
+    "version_id": "uAIEPgpB",
+    "url": "https://cdn.modrinth.com/data/dJ0eaUH6/versions/uAIEPgpB/Modded%20Swords%20x%20Punchy%21%201.20.1%20-%201.21.1%20v1.5.2.zip",
+    "release_url": "https://modrinth.com/project/dJ0eaUH6/version/uAIEPgpB",
+    "sha512": "ece01f7929dbe397d9e7e8d4f49704eb8e7c6204de75965eeda436d907c2ea34e6f23150890dd083f385d934b2e2af66801d0c8a9b790fa11d15bb2c739ca0e7",
+    "official_hashes_verified": [
+     "sha1",
+     "sha512"
+    ]
+   }
+  },
+  {
+   "side": "client",
+   "path": "resourcepacks/Pixlli V58 [2D Foliage] 26.3-1.13 128x.zip",
+   "sha256": "dffe5e6c66ebfa9b90f6946c4dcd2b59cd63aebbf56e49ab38199832716a215e",
+   "version": "V58-2D-Foliage",
+   "source": {
+    "provider": "modrinth",
+    "project_id": "E8fGzGhh",
+    "version_id": "kUrziPiM",
+    "url": "https://cdn.modrinth.com/data/E8fGzGhh/versions/kUrziPiM/Pixlli%20V58%20%5B2D%20Foliage%5D%2026.3-1.13%20128x.zip",
+    "release_url": "https://modrinth.com/project/E8fGzGhh/version/kUrziPiM",
+    "sha512": "901ed78ce7f87cf66f3fc089a32f564090da5c950a7e86a4467be8a78a1f33e4516152b7fc0470b9951343f7a3d7584c4c9706905d1291d2603d630e5f24fb1d",
+    "official_hashes_verified": [
+     "sha1",
+     "sha512"
+    ]
+   }
+  },
+  {
+   "side": "client",
+   "path": "resourcepacks/waystones_update_7.zip",
+   "sha256": "655504e3b8d8c23d7ba58bde22330c4627034c4764205b2f947f168bb35559f5",
+   "version": "3.4",
+   "source": {
+    "provider": "modrinth",
+    "project_id": "BcyGAwlg",
+    "version_id": "p9SyNNXU",
+    "url": "https://cdn.modrinth.com/data/BcyGAwlg/versions/p9SyNNXU/waystones_update_7.zip",
+    "release_url": "https://modrinth.com/project/BcyGAwlg/version/p9SyNNXU",
+    "sha512": "9f7356331c6cd3eebaa7f1f37a770bed1518fc9f95fd2d80cc24de5d86b1833ef971c207d59738060764e293970f947b3a05e348f6335a4a195ee57adc079c3a",
+    "official_hashes_verified": [
+     "sha1",
+     "sha512"
+    ]
+   }
+  },
+  {
+   "side": "client",
+   "path": "shaderpacks/ComplementaryUnbound_r5.10.1.zip",
+   "sha256": "1e0f191d15966f70f5369217a61230b2d6b13975921503ff6dd1cd9f7d2759c4",
+   "version": "r5.10.1",
+   "source": {
+    "provider": "modrinth",
+    "project_id": "R6NEzAwj",
+    "version_id": "6R8q1g3h",
+    "url": "https://cdn.modrinth.com/data/R6NEzAwj/versions/6R8q1g3h/ComplementaryUnbound_r5.10.1.zip",
+    "release_url": "https://modrinth.com/project/R6NEzAwj/version/6R8q1g3h",
+    "sha512": "a4dd92aad49c96db70c12e5958febb45aea39db9d05705b9e7cab564c3e24c7b41ed39ce900a955747f2505728198b996320117429a26854781ec47264dbad02",
+    "official_hashes_verified": [
+     "sha1",
+     "sha512"
+    ]
+   }
   }
  ]
 }

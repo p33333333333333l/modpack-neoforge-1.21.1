@@ -88,7 +88,9 @@ def self_hosted(entries):
 
 
 def release_notes(entries, baseline, version, client_asset, server_asset):
-    counts = Counter(entry["side"] for entry in entries)
+    packs = [entry for entry in entries if not entry["path"].startswith("mods/")]
+    jars = [entry for entry in entries if entry["path"].startswith("mods/")]
+    counts = Counter(entry["side"] for entry in jars)
     manual = [entry for entry in entries if entry["source"] is None]
     manual_counts = Counter(entry["side"] for entry in manual)
     lines = [
@@ -100,6 +102,9 @@ def release_notes(entries, baseline, version, client_asset, server_asset):
         total = counts[side] + counts["both"]
         missing = manual_counts[side] + manual_counts["both"]
         lines.append(f"| {'客户端' if side == 'client' else '服务端'} | {total} | {total - missing} | {missing} |")
+    if packs:
+        lines += ["", "客户端另含资源包和光影包，导入后默认不启用，需在游戏设置里手动打开：", ""]
+        lines += [f"- `{entry['path']}`（{entry['version']}）" for entry in packs]
     lines += ["", "## 手动安装", ""]
     if not manual:
         lines.append("本版本无需手动安装模组。")
@@ -149,7 +154,7 @@ def build():
     CACHE.mkdir(exist_ok=True)
     downloads = fetch_mods(entries, lambda entry: CACHE / entry["sha256"].lower(), strict_cache=True)
     computed = sum(entry["source"] is not None and "sha512" not in entry["source"] for entry in entries)
-    print(f"Verified {len(downloads)} downloadable JAR(s) against SHA-256, "
+    print(f"Verified {len(downloads)} downloadable file(s) against SHA-256, "
           f"including {len(downloads) - computed} against a locked SHA-512.")
     index = make_index(sorted(by_side["client"].values(), key=lambda entry: entry["path"]),
                        downloads, BASELINE, version)
