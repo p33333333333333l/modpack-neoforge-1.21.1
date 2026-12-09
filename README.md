@@ -6,7 +6,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 
 截至 2026-12-09：
 
-- 当前锁定清单共 269 条，双端 187 条、仅客户端 59 条、仅服务端 23 条。上次实例校验覆盖客户端 232 个 JAR 和 10 个包、内测服 207 个 JAR。之后新增的 Configured Defaults、Distant Horizons、spark、Let The Adventure Begin 待校验。[锁定清单](pack.lock.json)
+- 当前锁定清单共 275 条，双端 207 条、仅客户端 65 条、仅服务端 3 条（BlueMap、Vouch、Heracles 官方版）。上次实例校验覆盖客户端 232 个 JAR 和 10 个包、内测服 207 个 JAR。之后新增的 Configured Defaults、Distant Horizons、spark、Let The Adventure Begin、6 个 Punchy 资源包，以及 12-10 从仅服务端改为双端的 20 个模组待校验。[锁定清单](pack.lock.json)
 - 内测服已用 ReTerraForged: From the Ashes（FTA）新开世界，登录需要正版验证和 Vouch 0.4.1 的本服独立密码。
 - 出生点周围 1,500 格已预生成，范围外探索仍可能卡顿。铁路只铺好一小部分，预生成效果和其他联机功能待验收。见 [卡顿](#卡顿)和[首测清单](#首测清单)。
 
@@ -19,13 +19,19 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 
 新实例预设启用资源包，语言为简体中文，最大帧率为无限制。为减轻帧率压力，渲染距离 10、模拟距离 8、粒子「减少」、生物群系过渡 1、关闭实体阴影、云为「快速」，Distant Horizons 默认不渲染（「Distant Horizons 设置 → 启用渲染」可打开）。光影在「视频设置 → 光影包」手动开启。向管理员获取服务器地址后，在多人游戏列表手动添加。这些预设由 Configured Defaults 在实例没有 `options.txt` 时写入，更新整合包不会覆盖玩家改过的设置。
 
-资源包从下到上依次为模组自带包、机械动力附属汉化、Modded Swords x Punchy!、Itemed arrows、Waystones 材质、I18n 汉化、钠汉化、Explorer's Compass 结构汉化。最后一项只含语言文件，游戏标为不兼容时仍可使用。
+资源包从下到上依次为模组自带包、机械动力附属汉化、Modded Swords x Punchy!、Hyper Punchy、Punchy Swimming Fix、Drigo 3D Lanterns、Just 3D Potions、Animated 3D Wind Charge、Fresh End Crystal、Itemed arrows、Waystones 材质、I18n 汉化、钠汉化、Explorer's Compass 结构汉化。Punchy Swimming Fix 只标了 1.21.9 以后的包格式，内容只有 Punchy 的动作文件；它和结构汉化一样预设为「不兼容仍启用」。
 
 | 包 | 版本 | 用途 |
 |---|---|---|
 | [Itemed arrows](https://modrinth.com/resourcepack/7ZutAWfU/version/vz0L4dTc) | 2 | 射出的箭显示成物品图标的样子 |
 | [Fresh Waystones](https://modrinth.com/resourcepack/BcyGAwlg/version/p9SyNNXU) | 3.4 | Waystones 外观 |
 | [Modded Swords x Punchy!](https://modrinth.com/resourcepack/dJ0eaUH6/version/uAIEPgpB) | 1.5.2 | 模组剑的 Punchy 握持动作 |
+| [Hyper Punchy](https://modrinth.com/resourcepack/NVBMhec4/version/kZtBCHN5) | 2.8 | Punchy 的整套手部动作 |
+| [Punchy Swimming Fix](https://modrinth.com/resourcepack/3gVQbJ6U/version/MPapteuB) | 0.1 | 修正 Punchy 的游泳动作 |
+| [Drigo 3D Lanterns x Punchy](https://modrinth.com/resourcepack/X4S78Ho4/version/QOcINZ2E) | 1.1.0 | 手持灯笼显示为 3D |
+| [Just 3D Potions 1.21 Backport](https://modrinth.com/resourcepack/HJHc17pH/version/GkDN5SwX) | 1.0.0 | 药水瓶 3D 模型 |
+| [Animated 3D Wind Charge](https://modrinth.com/resourcepack/EHP4vB6U/version/1E4Djhpf) | v1.0 | 风弹 3D 动画 |
+| [Fresh End Crystal x Punchy](https://modrinth.com/resourcepack/rDe65SM5/version/4UR0FQTn) | 1.0 | 手持末影水晶的 3D 模型和动作 |
 | [Translations for Sodium](https://modrinth.com/resourcepack/yfDziwn1/version/TIpF6VOz) | v9.3.0 | Sodium 设置汉化 |
 | [Explorer's Compass 结构汉化](https://modrinth.com/resourcepack/nphazg3u/version/Qhg472r3) | v3.3 | 探险家指南针的结构名汉化 |
 | [机械动力附属汉化包](https://modrinth.com/resourcepack/b1AN6IrD/version/6IpPawOQ) | 2.0.1 | 补充 Sable 等模组的缺失译名 |
@@ -34,7 +40,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 | [Hopo Better Ruined Portals](https://modrinth.com/datapack/hIpLSyga/version/LPzbrvx2)（数据包） | 1.4.4b | 废弃传送门改版 |
 | [Panda Temple](https://modrinth.com/datapack/z0qJSbtP/version/iH5FicSI)（数据包） | V1-1.21+ | 竹林熊猫神殿 |
 
-实例根目录 `datapacks/` 里的 3 个 ZIP 需手动启用。单人新世界在「创建世界 → 更多 → 数据包」拖入 ZIP，专服放进世界目录的 `datapacks/`。已有世界只在新区块生成这些结构。FTA 隔离服已验证三个包共同加载、重启和退出正常，能定位高塔和熊猫神殿。废弃传送门定位及单人导入见[首测清单](#首测清单)。
+实例根目录 `datapacks/` 里的 4 个 ZIP 需手动启用，其中 `reterraforged-preset-1.21.1.zip` 是与内测服相同的 FTA 地形预设。单人新世界在「创建世界 → 更多 → 数据包」拖入 ZIP，世界类型保持默认，专服放进世界目录的 `datapacks/`。已有世界只在新区块生成这些结构。FTA 隔离服已验证三个包共同加载、重启和退出正常，能定位高塔和熊猫神殿。废弃传送门定位及单人导入见[首测清单](#首测清单)。
 
 ### 校验已有实例
 
@@ -63,9 +69,9 @@ python3 -B verify_pack.py pack.lock.json server "$SERVER_INSTANCE"
 
 ## 地形
 
-主世界用 ReTerraForged: From the Ashes（FTA）0.0.36，只装在服务端，客户端不用装。预设是 [fta-isles-v2](presets/reterraforged/fta-isles-v2.json)，世界高度 576（Y-64 到 Y511）。
+主世界用 ReTerraForged: From the Ashes（FTA）0.0.36，双端安装。客户端装它是为了单人世界也用同一套地形，联机时不依赖客户端这一份。预设是 [fta-isles-v2](presets/reterraforged/fta-isles-v2.json)，世界高度 576（Y-64 到 Y511）。
 
-- **预设只在世界第一次启动前生效**：把数据包 [reterraforged-preset-1.21.1.zip](overrides/server/world/datapacks/reterraforged-preset-1.21.1.zip) 放进世界的 `datapacks/`，`level-type` 保持 `minecraft:normal`。
+- **预设只在世界第一次启动前生效**：专服把数据包 [reterraforged-preset-1.21.1.zip](overrides/server/world/datapacks/reterraforged-preset-1.21.1.zip) 放进世界的 `datapacks/`，`level-type` 保持 `minecraft:normal`。单人用实例 `datapacks/` 里的[同一个文件](overrides/client/datapacks/reterraforged-preset-1.21.1.zip)，在创建世界时拖入。
 - **首次启动慢**：新世界第一次启动到 `Done` 用了 494 秒，主要是 Country Roads 扫描道路时调用 FTA 的地形计算。之后重启约 6 秒。
 - **Millager**：`command_post_scan_radius` 从 6 改为 2。它在主线程同步取区块，FTA 测试服上触发过 60 秒看门狗崩溃。
 
@@ -111,6 +117,7 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 
 - 沿用已定方案：地形 FTA，地图 Diorama 0.13.0，配方查看 REI 16.0.799，机械 Create 6.0.10，航空 Sable 2.0.6 及其附属。渲染用 Sodium 0.8.13、Iris 1.8.14-beta.1 和 Sodium Extra 0.9.5，三者的版本要求只在 Sodium 0.8.13 上重合。
 - 优先从用户收藏中选装。端别、版本和前置以平台发行和 JAR 里的声明为准，问题查公开 issue 和发行说明。
+- 单人玩家也要能玩到几乎全部内容。改地形、结构、战利品和玩法的模组装双端，只有专服管理用的 BlueMap 和 Vouch 留在服务端。平台把这类模组标为「客户端不支持」，指的是联机时客户端不需要，单人由内置服务端运行它们。
 
 ### 选装取舍
 
@@ -122,7 +129,8 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 | Touhou Little Maid：BetterGap 1.3.3 | 移除 | 实机复现联机按 `G` 打开女仆终端必定掉线。`OpenTerminalPacket` 的 `StreamCodec.unit` 无法编码未实现 `equals` 的新实例，报 `Failed to encode packet 'serverbound/minecraft:custom_payload'`。 |
 | The Bumblezone 7.20.2 | 12-09 移除 | 用户决定。前置 Resourceful Lib 仍被 Enderman Overhaul、Golem Overhaul、Heracles 依赖，保留。 |
 | UltraTerraForged 1.0.4、Improved Village Placement 1.2.0 | 12-09 移除 | 地形换成 FTA。Lithostitched 仍被 Abridged 和 More Fossils 依赖，保留。 |
-| FTA 0.0.36（仅服务端） | 采用 | 0.0.36 调整地形缓存内存上限和河流水流（需 Streams Reflowing），地形与 0.0.35 相同。见[地形](#地形)。 |
+| 仅服务端改双端：FTA、Lithostitched、Abridged、Deeper Oceans、Formations 及 Formations Overworld、Moog's 结构库和 5 个结构包、More Fossils、Hopo Better Underwater Ruins、Better Chorus Trees、Village Spawn Point、Loot Integrations 及其 Hopo 附属、Civillis 两个兼容包 | 12-10 改为双端 | 用户要求单人也能体验完整内容。都是世界生成、战利品或数据类模组，联机时以服务端为准。FTA 0.0.36 的 `neoforge.mods.toml` 两端都声明，带建世界界面的客户端 Mixin；公开 issue 里 NeoForge 1.21.1 创建世界崩溃（#19、#39）已修或查明是其他模组，没有客户端专属的未关闭问题。单人建世界和进服未实测。 |
+| FTA 0.0.36（双端，12-10 前仅服务端） | 采用 | 0.0.36 调整地形缓存内存上限和河流水流（需 Streams Reflowing），地形与 0.0.35 相同。见[地形](#地形)。 |
 | FreeTerraForged 1.0.0 | 不装 | 2026-09-18 后没有稳定版，有未关闭的海岸断层 [#383](https://github.com/ETcodehome/FreeTerraForged/issues/383)、海洋替换 [#388](https://github.com/ETcodehome/FreeTerraForged/issues/388)、卡死 [#374](https://github.com/ETcodehome/FreeTerraForged/issues/374)。 |
 | Terralith、Tectonic、Aero Islands | 不装 | 与地形模组同改主世界，没有兼容声明。 |
 | Save My Shaky Network 1.4.5（双端） | 12-09 装上 | 拦截 Placebo、Aquamirae、Quark 的赞助者名单和更新检查请求，不影响正版验证、皮肤和连服。默认配置。1.4.4 配 Aquamirae 会崩（[#20](https://github.com/gizmo-ds/smsn-mod/issues/20)），1.4.5 已修。 |
@@ -131,7 +139,7 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 | Moog's Paths 1.2.0 | 移除 | 与 Country Roads 重复，路面和路灯不合原版风格。 |
 | Distant Horizons 3.4.1（双端） | 12-09 加入，待首测 | 远景地形。FTA 的地形客户端按种子算不出来，所以服务端也装，由服务端真实生成区块后出远景，结果准确但更吃 CPU。新实例客户端默认不渲染，需要时自己打开。未关闭的风险：Iris 1.8.14-beta.1 配 DH 报 `DhApi$Delayed.configs` NPE 后禁用光影（[Iris #3346](https://github.com/IrisShaders/Iris/issues/3346)）；专服玩家全退出后 DH-IO 线程占约 10 核（[#1362](https://gitlab.com/distant-horizons-team/distant-horizons/-/work_items/1362)，可用 `generation.plan DISABLED` 规避）；专服堆增长（[#1365](https://gitlab.com/distant-horizons-team/distant-horizons/-/work_items/1365)，26.3 Fabric 报告）；飞行器在远处被 LOD 遮挡（[Sable #376](https://github.com/ryanhcode/sable/issues/376)）。已不成立的旧备注：Chunky 专服崩溃（[#1329](https://gitlab.com/distant-horizons-team/distant-horizons/-/work_items/1329)）已关闭；深度排序问题（[#1304](https://gitlab.com/distant-horizons-team/distant-horizons/-/work_items/1304)）由 DH 要求 SSRD 高于 1.8.6 处理，包内为 2.1.1-beta；空转忙等（#1352）3.4.0 已修。DH 生成的区块不带光照数据，BlueMap 可能缺块。以上均为公开报告，尚未实机复现。 |
 | Turbo for Distant Horizons 1.6.4 | 12-10 移除 | 内测服启动自检时，它算的主世界高度与 FTA 实际地形 32 个采样点全部不符（`heights agree on 0 of 32`），主世界自动退回 DH 自带生成，Turbo 只接管下界、末地等少数维度，对本包没有实际收益。已移出清单、内测服和收藏。社区另有指其抄袭 DH SeedGen 的留言（[#1](https://github.com/Pocky-l/dhturbo/issues/1)），未附证据。 |
-| Distant Horizons SeedGen 0.9.1 | 不装 | 2026-10-12 后未更新，未声明支持 DH 3.4。自述对自定义区块生成器"按设计不兼容"，FTA 属此类；多人要求服务端所有改地形的模组和数据包也装在客户端，本包的 FTA 和 Lithostitched 只在服务端。ARR 许可。 |
+| Distant Horizons SeedGen 0.9.1 | 不装 | 2026-10-12 后未更新，未声明支持 DH 3.4。自述对自定义区块生成器"按设计不兼容"，FTA 属此类；多人要求服务端所有改地形的模组和数据包也装在客户端；12-10 起 FTA 和 Lithostitched 已双端，但地形预设数据包仍只在服务器世界里。ARR 许可。 |
 | Touhou Little Maid: Spell 1.9.2 | 技术阻断 | 它的 coremod 改 Create 的 `AbstractContraptionEntity`，让 Sable 的 Mixin 注入失败，已复现。 |
 | Separate Sable Render Distance 1.8.8 | 技术阻断 | 与 Immersive Aeronautics 1.1.4 的 `@Overwrite` 冲突，首次追踪实体时崩溃。 |
 | Goety 3.2.3、Goety Owned Fix | 技术阻断 | Goety 的 TOML 含未展开的 `${neo_version_range}`，加载器无法解析。 |
@@ -144,8 +152,8 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 | Explorer's Compass 结构汉化 v3.3（仅客户端） | 启用 | 开启 `translateStructureNames` 后，能翻译内测服 247 个结构中的 152 个，原有语言包仅覆盖其中 1 个。 |
 | Translations for Sodium v9.3.0（仅客户端） | 替代钠汉化包 8.0 | Sodium 0.8.13 的 89 条英文键覆盖 88 条，旧包覆盖 73 条。旧包已移出清单和收藏。 |
 | 机械动力附属汉化包 2.0.1（仅客户端） | 低优先级启用 | 给 Sable 等 6 个模组补 330 条中文。放在其他外置包下方可保留已有译名。 |
-| Hopo Better Underwater Ruins 1.2.1b（仅服务端） | 已装 | 新增 4 组水下遗迹，沉船间距从 24/4 改为 35/26，分布扩至海滩和河流。与现有文件无覆盖冲突。FTA 隔离服启停和重启无新增 `ERROR`，能定位水下城市、小遗迹和化石。对照中最近的沉船从 376 格变为 1,903 格。只影响新区块。 |
-| Better Chorus Trees 1.1.0.0（仅服务端） | 已装 | 替换 `minecraft:blocks/chorus_flower`，砍茎会掉紫颂花。无同表覆盖，与 Hopo 水下遗迹通过 FTA 隔离服启停测试。 |
+| Hopo Better Underwater Ruins 1.2.1b（双端） | 已装 | 新增 4 组水下遗迹，沉船间距从 24/4 改为 35/26，分布扩至海滩和河流。与现有文件无覆盖冲突。FTA 隔离服启停和重启无新增 `ERROR`，能定位水下城市、小遗迹和化石。对照中最近的沉船从 376 格变为 1,903 格。只影响新区块。 |
+| Better Chorus Trees 1.1.0.0（双端） | 已装 | 替换 `minecraft:blocks/chorus_flower`，砍茎会掉紫颂花。无同表覆盖，与 Hopo 水下遗迹通过 FTA 隔离服启停测试。 |
 | Fresh Animations 1.11.2 + Extensions 1.10.2 | 12-09 不装 | 用户决定，已移出收藏。要加 EMF 3.3.16 和 ETF 7.2.9（仅客户端）。EMF 有两个和本包相关的未关闭问题：玩家站在 Sable 物理结构上进入视距时动作冻结（[#552](https://github.com/Traben-0/Entity_Model_Features/issues/552)，最新 Sable 仍复现，触发条件是 Player Extensions），Create 仓库管理员帽子错位（[#541](https://github.com/Traben-0/Entity_Model_Features/issues/541)）。 |
 | 3D Skin Layers 1.11.4（仅客户端） | 12-09 装上 | 替代 Fresh Animations，让玩家皮肤外层立体化，不需要 EMF。3D Skin Layers 有一个和 Sable 相关的未关闭问题：Sable Ragdolls 布娃娃状态下外层显示异常（[#330](https://github.com/tr7zw/3d-Skin-Layers/issues/330)），本包没装玩家布娃娃，只装了女仆布娃娃。Sable 的多个崩溃报告里出现 3D Skin Layers，但都不是它引起的。 |
 | Wavey Capes 1.11.3 | 12-09 移除 | 用户决定，已移出收藏。 |
@@ -153,7 +161,7 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 | Analog Audio 0.1.6（内嵌 AnalogLib 0.1.1、LampLib 0.1.0） | 双端移除 | 用户决定，已移出收藏。无其他模组依赖这两个库。内测服重启仅记录缺失，旧世界中该模组的方块和物品会消失。 |
 | Create: Advanced Frequency Network 2.0.2、Touhou Maid: Steward 2.1.0 | 双端移除 | 用户决定，已移出收藏。内测服重启仅记录缺失，旧世界中 AFN 的方块和物品会消失。 |
 | ItemPhysic 1.8.17（双端） | 已装 | 掉落物以平躺的 3D 模型显示。发行说明记录修复 Sable 性能和日志问题。复用 CreativeCore 2.13.57（要求 ≥2.13.48）。服务端用 `vanillaFlowBehavior=true`、`disableCactusDamage=false` 保留水流运物和仙人掌销毁物品，拾取保持原版。 |
-| Punchy! Compat Collection 资源包（[合集](https://modrinth.com/collection/GypBAs4y)） | 12-10 调研，待选 | 合集 80 项，其中资源包 67 个，53 个标了 1.21.1。不用额外模组就能用的：Hyper Punchy 2.8、Punchy Swimming Fix 0.1、zMezo's Punchy Tweaks 1.0、Drigo 3D Lanterns 1.1.0、Just 3D Potions 1.21 Backport 1.0.0、Animated 3D Wind Charge v1.0、Fresh End Crystal 1.0、Charmsy 1.0.0。动作包（Hyper Punchy、Untitled、Silly、Punched!、Punchy refined、KJPunchy、Gardenia、Polaris、Blacksea）都改同一套动作，只选一个做底。要 Modefite 才显示 3D 的：Refined Buckets / Tools / Torches / Totem、Refined Create Buckets、Luminous Lanterns、Fyoncle's 3D Trims、Just 3D Potions 1.2、Seo's 3D Bow & Arrow。不装：要 EMF、CIT Resewn 或 Sinytra Connector 的（LegacyTrident、Just 3D Armors、Totem Pets Fix、Fresh Flowers and Plants）；针对本包没有的模组的（Enderscape、Artifacts、Paragliders、Cobblemon、Spartan、背包等）；改风格的（Whimscape 整套换材质，还覆盖 Fresh Waystones；Karambit 刀皮；萌宠图腾）；已弃用的 Fresh food punchy fix；p1kl's 3D Items 和上面各包大面积重叠，1.21.1 还要 Puzzle。 |
+| Punchy! Compat Collection 资源包（[合集](https://modrinth.com/collection/GypBAs4y)） | 12-10 装其中 6 个 | 用户决定只装不需要额外模组的：Hyper Punchy、Punchy Swimming Fix、Drigo 3D Lanterns、Just 3D Potions 1.21 Backport、Animated 3D Wind Charge、Fresh End Crystal，SHA-512 与 Modrinth 一致。zMezo's Punchy Tweaks 和 Swimming Fix 都改游泳动作，不装；Charmsy 是饰品挂件，未装。Swimming Fix 和 Fresh End Crystal 都带 `punchy/compat/tuning_template.json`，前者是 1,100 行的整份调参，后者只有末影水晶一项，End Crystal 排在上面，两者合并还是覆盖待实测。合集 80 项，其中资源包 67 个，53 个标了 1.21.1。不用额外模组就能用的：Hyper Punchy 2.8、Punchy Swimming Fix 0.1、zMezo's Punchy Tweaks 1.0、Drigo 3D Lanterns 1.1.0、Just 3D Potions 1.21 Backport 1.0.0、Animated 3D Wind Charge v1.0、Fresh End Crystal 1.0、Charmsy 1.0.0。动作包（Hyper Punchy、Untitled、Silly、Punched!、Punchy refined、KJPunchy、Gardenia、Polaris、Blacksea）都改同一套动作，只选一个做底。要 Modefite 才显示 3D 的：Refined Buckets / Tools / Torches / Totem、Refined Create Buckets、Luminous Lanterns、Fyoncle's 3D Trims、Just 3D Potions 1.2、Seo's 3D Bow & Arrow。不装：要 EMF、CIT Resewn 或 Sinytra Connector 的（LegacyTrident、Just 3D Armors、Totem Pets Fix、Fresh Flowers and Plants）；针对本包没有的模组的（Enderscape、Artifacts、Paragliders、Cobblemon、Spartan、背包等）；改风格的（Whimscape 整套换材质，还覆盖 Fresh Waystones；Karambit 刀皮；萌宠图腾）；已弃用的 Fresh food punchy fix；p1kl's 3D Items 和上面各包大面积重叠，1.21.1 还要 Puzzle。 |
 | Modefite 1.0.1+1.21.1（仅客户端） | 12-10 待定 | 把 1.21.4 的物品模型定义移植到 1.21.1，上面一半 3D 包靠它。NeoForge 原生，无前置，GPL-3.0；NeoForge 1.21.1 只有 2026-05-12 这一版，5 个客户端 Mixin，其中一个改手持物品渲染，和 Punchy 改同一处。公开问题里没有 NeoForge 1.21.1 的崩溃；作者提示部分包自带的核心着色器会让资源重载失败。 |
 | Don't Punch My TACZ 0.5.3-beta.1 | 不装 | 自动把 Create 土豆加农炮、伸缩手、建造之杖等加进 Punchy 黑名单，beta 版。先实测这几样物品，出问题再在 Punchy（F8）里手动拉黑。 |
 | Better Lanterns、Ray's 3D Rails / Ladders 等 3D 资源包 | 未装 | Pixlli 已移除，可重新评估这些包。3D Crops 仍使用 1.21.4 格式，Better 3D Beds 仍需要 EMF。 |
@@ -175,7 +183,7 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 | Starfield Pastoral 0.6.3fix2 | 主线程在 `MutantBugLairService.ensureRewardChest` 同步取区块，旧测试触发过两次看门狗，[#19](https://github.com/ChangQingElysium/Starfield-Pastoral/issues/19) 未修。 |
 | Satisfying Buttons 1.1.2 | 有第二次进世界时崩溃的报告，已关闭但未注明修复版本。[#7](https://github.com/txnitxnichopper/SatisfyingButtons/issues/7) |
 | Spider Overhaul 0.1.0 | 声明 Minecraft `[1.21]`，能加载，内容待确认。 |
-| More Fossils 3.0.1（仅服务端） | 注入世界生成，与 FTA 的兼容待确认。 |
+| More Fossils 3.0.1（双端） | 注入世界生成，与 FTA 的兼容待确认。 |
 | Village Spawn Point 6.1 | 有历史卡顿报告 [#3876](https://github.com/Serilum/.issue-tracker/issues/3876)。 |
 | Sable: MaidRagdoll 2.3.3-beta-hotfix + RagdollLib 1.6-beta | 和 tlm_sablecompat 都改女仆实体，beta 两天三版。RagdollLib 的 Jade 插件在专服报一条加载客户端类的错误，不影响运行。 |
 | Bigger Better Statue 1.0.0 | 引用客户端渲染类的 Mixin 放在通用段，专服放雕像时可能报 invalid dist。 |
@@ -215,5 +223,6 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 9. **村庄选址**：`/locate structure` 找出生点附近的村庄，确认没建在陡坡上、没被农田的水淹。
 10. **[已装但有风险](#已装但有风险)** 表里各项。
 11. **女仆和其他新装模组**：女仆在 Sable 物理结构上被推、坠落、死亡时布娃娃正常；用凿子做放大雕像，专服不报 invalid dist；Liubai 在 Create 机器和烟花附近画面不缺块；Stronger Farmland 的耕地被踩不退化；MoreMaidTask、Maid Function Extension 可用（后者要在 TLM 配置里开启函数调用）。
-12. **默认资源包**：用新构建的 `.mrpack` 新建一个实例，首次进主菜单时「选项 → 资源包」里已按预设顺序启用全部资源包，语言为简体中文，最大帧率为无限制，Explorer's Compass 结构汉化标为不兼容但仍启用；改几项视频设置和按键后用启动器更新同一实例，确认 `options.txt` 没有被预设覆盖。
-13. **Distant Horizons**：①客户端开 Complementary Unbound 进世界，开关光影 3 次并切换维度，不出现 `DhApi$Delayed.configs` 报错，远景连续无大洞，再加 Colorwheel 重测；②在 FTA 世界选 20 个点比较远景高度和走到该处的实际高度，90% 的点误差不超过 4 格；③专服两人进出后观察 30 分钟，DH 线程在全员退出 5 分钟后低于 1 核，否则改 `generation.plan DISABLED`；游玩 2 小时内存不持续上涨；④飞行器在 256 格外不被远景吞没，Chunky 预生成和 DH 生成先后运行都不崩，BlueMap 不缺块，经 FRP 首次进服远景能在合理时间内加载。
+12. **单人完整度**：新实例创建单人世界，拖入 4 个数据包（含 FTA 预设），确认能进入世界、地形与内测服一致（岛屿和 576 格高度）、Moog's 结构和水下遗迹能 `/locate`、退出重进不报错；同一客户端再进内测服无注册表不一致提示。
+13. **默认资源包**：用新构建的 `.mrpack` 新建一个实例，首次进主菜单时「选项 → 资源包」里已按预设顺序启用全部资源包，语言为简体中文，最大帧率为无限制，Explorer's Compass 结构汉化和 Punchy Swimming Fix 标为不兼容但仍启用；Punchy 资源包同开时游泳、末影水晶、灯笼、药水、风弹动作都正常；改几项视频设置和按键后用启动器更新同一实例，确认 `options.txt` 没有被预设覆盖。
+14. **Distant Horizons**：①客户端开 Complementary Unbound 进世界，开关光影 3 次并切换维度，不出现 `DhApi$Delayed.configs` 报错，远景连续无大洞，再加 Colorwheel 重测；②在 FTA 世界选 20 个点比较远景高度和走到该处的实际高度，90% 的点误差不超过 4 格；③专服两人进出后观察 30 分钟，DH 线程在全员退出 5 分钟后低于 1 核，否则改 `generation.plan DISABLED`；游玩 2 小时内存不持续上涨；④飞行器在 256 格外不被远景吞没，Chunky 预生成和 DH 生成先后运行都不崩，BlueMap 不缺块，经 FRP 首次进服远景能在合理时间内加载。

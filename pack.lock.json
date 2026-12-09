@@ -23,7 +23,7 @@
    }
   },
   {
-   "side": "server",
+   "side": "both",
    "path": "mods/abridged-2.0.2-neoforge-21.1.jar",
    "sha256": "e346909876d72c9f14b5b9dcd4a3653fa850cac5b45be8a94fc222079fe2710d",
    "version": "2.0.2",
@@ -521,7 +521,7 @@
    }
   },
   {
-   "side": "server",
+   "side": "both",
    "path": "mods/civilis_magic-1.0.1-universal-1.21.1.jar",
    "sha256": "aa32f249073ab741dee44e1c0747fc54caf79acab67105e7ee148c7d6c8bd354",
    "version": "1.0.1",
@@ -539,7 +539,7 @@
    }
   },
   {
-   "side": "server",
+   "side": "both",
    "path": "mods/civilis_technology-1.0.3-universal-1.21.1.jar",
    "sha256": "63f3bbbc00d73f860df891ecdbd2117564ca348a06692bbba2d02d81719ae655",
    "version": "1.0.3",
@@ -1196,7 +1196,7 @@
    }
   },
   {
-   "side": "server",
+   "side": "both",
    "path": "mods/deeper-oceans-2.0.1-neoforge-21.1.jar",
    "sha256": "f2fddcf60e19823595906bb221f6492e0d87c6656967300ee840190bd1d6f0e0",
    "version": "2.0.1",
@@ -1529,7 +1529,7 @@
    }
   },
   {
-   "side": "server",
+   "side": "both",
    "path": "mods/formations-1.0.4-neoforge-mc1.21.jar",
    "sha256": "2d9b50575fdf42e59d5dacda23ce5d01fc5cb19db02a1278329e3ad40893848e",
    "version": "1.0.4",
@@ -1543,7 +1543,7 @@
    }
   },
   {
-   "side": "server",
+   "side": "both",
    "path": "mods/formationsoverworld-1.0.5c-mc1.21+.jar",
    "sha256": "8ac52001fd43b70bdb72209198152ae44137b476cf9124618f3c7106b95524ba",
    "version": "1.0.5+c",
@@ -2385,7 +2385,7 @@
    }
   },
   {
-   "side": "server",
+   "side": "both",
    "path": "mods/lithostitched-1.8.1-neoforge-21.1.jar",
    "sha256": "e0da669fa5facc61a09b9b7bae21b322993de1fcd1eb05787adffb7309598cca",
    "version": "1.8.1",
@@ -2403,7 +2403,7 @@
    }
   },
   {
-   "side": "server",
+   "side": "both",
    "path": "mods/lootintegrations-1.21.1-4.9.jar",
    "sha256": "1414d44d0406c0b68861f76a7e4b36809bd1ee46643ca7d3e98b28170da01d89",
    "version": "4.9",
@@ -2417,7 +2417,7 @@
    }
   },
   {
-   "side": "server",
+   "side": "both",
    "path": "mods/lootintegrations_hopo-1.7.jar",
    "sha256": "59157090ee3e58aec839b77c030cdea201014c050628582708342634b4856c38",
    "version": "1",
@@ -2557,7 +2557,7 @@
    }
   },
   {
-   "side": "server",
+   "side": "both",
    "path": "mods/MoogsEndStructures-universal-1.21-2.2.0.jar",
    "sha256": "aa25917f15bcdc529648cf21d0c13ca2acd02702142dd60e05d42759c1400ca9",
    "version": "2.2.0",
@@ -2575,7 +2575,7 @@
    }
   },
   {
-   "side": "server",
+   "side": "both",
    "path": "mods/MoogsNetherStructures-universal-1.21-3.1.1.jar",
    "sha256": "46e0506264bd66df1ec6fb031f75d6b7f4660ad5f874b5df446dc1a3beebe7f6",
    "version": "3.1.1",
@@ -2593,7 +2593,7 @@
    }
   },
   {
-   "side": "server",
+   "side": "both",
    "path": "mods/MoogsStructureLib-neoforge-1.21.1-4.1.0.jar",
    "sha256": "e7f51e35aaa58bbf8e2af0361dbddde0c84ea5df3715bb4339c1239ab7e9afad",
    "version": "4.1.0",
@@ -2629,7 +2629,7 @@
    }
   },
   {
-   "side": "server",
+   "side": "both",
    "path": "mods/more-fossils-3.0.1.jar",
    "sha256": "208fdcc68a6d00697f24c111c7c39f1500cbc247126c0de0dae2a9757cc1f0e8",
    "version": "3.0.1",
@@ -3658,7 +3658,7 @@
    }
   },
   {
-   "side": "server",
+   "side": "both",
    "path": "mods/villagespawnpoint-1.21.1-6.1.jar",
    "sha256": "c92a357b39814857463920446f30b4ced847d33e665c74a3778ebeacc79496d4",
    "version": "6.1",
@@ -3856,7 +3856,7 @@
    }
   },
   {
-   "side": "server",
+   "side": "both",
    "path": "mods/MoogsTemplesReimagined-universal-1.21-2.1.0.jar",
    "sha256": "007a45089f7d3fb2857bce2be575dda15a19692cc16cf908c5269503e2635b7f",
    "version": "2.1.0",
@@ -3874,7 +3874,7 @@
    }
   },
   {
-   "side": "server",
+   "side": "both",
    "path": "mods/MoogsMissingVillages-universal-1.21-2.3.0.jar",
    "sha256": "05efe84378f4701dc42c072ba9d03444513300c5a512a8a82991692388559d8e",
    "version": "2.3.0",
@@ -3892,7 +3892,7 @@
    }
   },
   {
-   "side": "server",
+   "side": "both",
    "path": "mods/MoogsOceanStructures-universal-1.21-1.2.0.jar",
    "sha256": "32227f6d50bfe972072da1d13174864143e05f4926fdcc6e6de2b25f4509e2b9",
    "version": "1.2.0",
@@ -4015,7 +4015,7 @@
    }
   },
   {
-   "side": "server",
+   "side": "both",
    "path": "mods/reterraforged-0.0.36-neoforge-1.21.1.jar",
    "sha256": "79bbb8b49d93b536aeb90cc0a78cb54bd445e3cf2f131f6689400a49638fe030",
    "version": "0.0.36",
@@ -4241,7 +4241,7 @@
    }
   },
   {
-   "side": "server",
+   "side": "both",
    "path": "mods/HopoBetterUnderwaterRuins-[1.21.1-1.21.3]-1.2.1b.jar",
    "sha256": "818206b8a031fa16169428681cbebafbd20270b7b34331b5b20e15af34664563",
    "version": "1.2.1b",
@@ -4258,7 +4258,7 @@
    }
   },
   {
-   "side": "server",
+   "side": "both",
    "path": "mods/better-chorus-trees-1.1.0.0.jar",
    "sha256": "87bf2b28de27212e5137e793808426b854eab3a2aa9bdfee34b12d0dbb5a44be",
    "version": "1.1.0.0+mod",
@@ -4339,6 +4339,108 @@
     "url": "https://cdn.modrinth.com/data/fUa6OtBG/versions/BQPhIZA4/create_ltab-4.1.1.jar",
     "release_url": "https://modrinth.com/mod/fUa6OtBG/version/BQPhIZA4",
     "sha512": "4cdf61c00401058517f617f7c18ead3f8f09ce94c2901163a277ce46e5a4fb4d40713c2018043c1d130838d72cb46806a58709596ecf8cf6a610ea84781a510a",
+    "official_hashes_verified": [
+     "sha512"
+    ]
+   }
+  },
+  {
+   "side": "client",
+   "path": "resourcepacks/HyperPunchy-v2.8.zip",
+   "sha256": "96f625f4dc908a95a46fde97cc4973966219b6170cd488cce12ce101857ef2a3",
+   "version": "2.8",
+   "source": {
+    "provider": "modrinth",
+    "project_id": "NVBMhec4",
+    "version_id": "kZtBCHN5",
+    "url": "https://cdn.modrinth.com/data/NVBMhec4/versions/kZtBCHN5/HyperPunchy-v2.8.zip",
+    "release_url": "https://modrinth.com/project/NVBMhec4/version/kZtBCHN5",
+    "sha512": "b7e20bd6a046b8db7b564315c33015825c990920b75640daddfe981fceeea0a2d8ee53c8ce96a3676bf50bf657a99b22da86f1b634c91ba51db31186619ee972",
+    "official_hashes_verified": [
+     "sha512"
+    ]
+   }
+  },
+  {
+   "side": "client",
+   "path": "resourcepacks/Punchy Fix Swimming.zip",
+   "sha256": "6323e16cd0e36c98ab77d608050193d50fd568c3ef7490fd9eee62b9943931f4",
+   "version": "0.1",
+   "source": {
+    "provider": "modrinth",
+    "project_id": "3gVQbJ6U",
+    "version_id": "MPapteuB",
+    "url": "https://cdn.modrinth.com/data/3gVQbJ6U/versions/MPapteuB/Punchy%20Fix%20Swimming.zip",
+    "release_url": "https://modrinth.com/project/3gVQbJ6U/version/MPapteuB",
+    "sha512": "4c91670b1e0f2c1c030320452c94614ebb72fe92e8c7d397bb38415f713ef8677265b8b291d8e39c79e75b17c7f4c80482722998cc357a9f831810742e6c5022",
+    "official_hashes_verified": [
+     "sha512"
+    ]
+   }
+  },
+  {
+   "side": "client",
+   "path": "resourcepacks/Drigo 3D Lantern's x Punchy.zip",
+   "sha256": "779af72745f9124fb91219fc0e03866cc1e8497b5457b5772f432b8b279487db",
+   "version": "1.1.0",
+   "source": {
+    "provider": "modrinth",
+    "project_id": "X4S78Ho4",
+    "version_id": "QOcINZ2E",
+    "url": "https://cdn.modrinth.com/data/X4S78Ho4/versions/QOcINZ2E/Drigo%203D%20Lantern%27s%20x%20Punchy.zip",
+    "release_url": "https://modrinth.com/project/X4S78Ho4/version/QOcINZ2E",
+    "sha512": "b8b9db7bf5d4bbdc9223f5e93dd73d61c0eca30b2b509e656dd2b57a2b7f42505c3cb1da7cf84d2935fd5affb786f2de85254c17cad9fe6ad883109e7bfd1791",
+    "official_hashes_verified": [
+     "sha512"
+    ]
+   }
+  },
+  {
+   "side": "client",
+   "path": "resourcepacks/Just 3D Potions 1.21 Backport.zip",
+   "sha256": "20de632b8d923dc1d39a63967fa2ef68ffe73fb61a0087918268cce58fae95ed",
+   "version": "1.0.0",
+   "source": {
+    "provider": "modrinth",
+    "project_id": "HJHc17pH",
+    "version_id": "GkDN5SwX",
+    "url": "https://cdn.modrinth.com/data/HJHc17pH/versions/GkDN5SwX/Just%203D%20Potions%201.21%20Backport.zip",
+    "release_url": "https://modrinth.com/project/HJHc17pH/version/GkDN5SwX",
+    "sha512": "0bec6de1a58a1cf3985b4a35f9dbdef1a49e5dc47d80b5207f765d5e7db88de7f3bc74f4026810632ca787304ef3b9267ef48d8dad2a14d57b09f79719ee0a6a",
+    "official_hashes_verified": [
+     "sha512"
+    ]
+   }
+  },
+  {
+   "side": "client",
+   "path": "resourcepacks/Animated 3D Wind Charge.zip",
+   "sha256": "4b717ab719c0c939831cc5e81716b14d3dfa4db7045d0bb03497e303c4695dfe",
+   "version": "v1.0",
+   "source": {
+    "provider": "modrinth",
+    "project_id": "EHP4vB6U",
+    "version_id": "1E4Djhpf",
+    "url": "https://cdn.modrinth.com/data/EHP4vB6U/versions/1E4Djhpf/Animated%203D%20Wind%20Charge.zip",
+    "release_url": "https://modrinth.com/project/EHP4vB6U/version/1E4Djhpf",
+    "sha512": "12538341f9f0897b31e343d3537f8bee66fc701245d6086c0bbc5fbc0876d220311b77f8bbae8a645cf72ba1f4ebbb204a883ae1b93610046ed3deeb66159e9c",
+    "official_hashes_verified": [
+     "sha512"
+    ]
+   }
+  },
+  {
+   "side": "client",
+   "path": "resourcepacks/Fresh End Crystal X Punchy.zip",
+   "sha256": "3098bb9f612feae83d1fd65d865aa0a55049910e548ee7134275983e0ac19b7c",
+   "version": "1.0",
+   "source": {
+    "provider": "modrinth",
+    "project_id": "rDe65SM5",
+    "version_id": "4UR0FQTn",
+    "url": "https://cdn.modrinth.com/data/rDe65SM5/versions/4UR0FQTn/Fresh%20End%20Crystal%20X%20Punchy.zip",
+    "release_url": "https://modrinth.com/project/rDe65SM5/version/4UR0FQTn",
+    "sha512": "d7e5ccc4d840c3829c3d984e385b3eb91f62eb9cbaff0aea69b15ce84e16c40111849aa53162f97c6ccbea70f859008cfa3ed7485c557dd2511f85b9d64499e6",
     "official_hashes_verified": [
      "sha512"
     ]
