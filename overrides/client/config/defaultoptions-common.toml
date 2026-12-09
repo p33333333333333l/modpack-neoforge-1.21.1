@@ -1,0 +1,7 @@
+#The default difficulty selected for newly created worlds.
+#Allowed Values: PEACEFUL, EASY, NORMAL, HARD
+defaultDifficulty = "NORMAL"
+#Set to true if the difficulty for new world's should be locked to the specific default. This cannot be unlocked by players without external tools! Probably a bad idea. I don't recommend. Why am I adding this option?
+lockDifficulty = false
+#Resource pack IDs to have enabled by default on the first run.
+defaultResourcePacks = ["mod/extractrooms:resourcepacks/lootr_models", "mod/punchy:resourcepacks/punchy", "vanilla", "generated/fragmentum_layer", "mod_resources", "file/Create Chinese Translation.zip", "file/Pixlli V58 [2D Foliage] 26.3-1.13 128x.zip", "file/Modded Swords x Punchy! 1.20.1 - 1.21.1 v1.5.2.zip", "file/itemed arrows.zip", "file/waystones_update_7.zip", "file/Minecraft-Mod-Language-Modpack-Converted-1.21.1.zip", "file/SodiumTranslations.zip", "file/探险者指南针结构汉化 v3.3.zip", "moonlight:merged_pack"]

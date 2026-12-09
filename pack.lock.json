@@ -4309,6 +4309,20 @@
      "sha512"
     ]
    }
+  },
+  {
+   "side": "client",
+   "path": "mods/defaultoptions-neoforge-1.21.1-21.1.8.jar",
+   "sha256": "d12790dc1f0857778d282c00ad5be56882ac6fce44769c1f012be09b5604874a",
+   "version": "21.1.8+neoforge-1.21.1",
+   "source": {
+    "provider": "modrinth",
+    "project_id": "WEg59z5b",
+    "version_id": "1zt17WsC",
+    "url": "https://cdn.modrinth.com/data/WEg59z5b/versions/1zt17WsC/defaultoptions-neoforge-1.21.1-21.1.8.jar",
+    "release_url": "https://modrinth.com/mod/WEg59z5b/version/1zt17WsC",
+    "sha512": "29f66777068d92b1e149630d569441e5176ac40ec5cb4ee6c63c565aa7d475587a5097f59c433d69a39fd238b64902e2ba742b30c26419de901c86a3300b848e"
+   }
   }
  ]
 }

@@ -6,7 +6,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格、�
 
 截至 2026-12-09：
 
-- **配装**：[锁定清单](pack.lock.json) 共 267 条：双端 185 条、仅客户端 59 条（含 7 个资源包、1 个光影包和 3 个数据包）、仅服务端 23 条。客户端 233 个 JAR 和 11 个包、内测服 208 个 JAR 都通过校验。
+- **配装**：[锁定清单](pack.lock.json) 共 268 条：双端 185 条、仅客户端 60 条（含 7 个资源包、1 个光影包和 3 个数据包）、仅服务端 23 条。客户端 234 个 JAR 和 11 个包、内测服 208 个 JAR 都通过校验。
 - **地形**：12-09 从 UltraTerraForged（UTG）换成 ReTerraForged: From the Ashes（FTA），新开了世界，见 [地形](#地形)。
 - **登录**：正版验证，另加 Vouch 0.4.1 的本服独立密码。
 - **未解决**：出生点半径 1,500 格已预生成，走出这片区域仍可能卡顿，见 [卡顿](#卡顿)。Infinite Railways 的铁路只铺好一小部分。还有一批功能没联机验收，见 [首测清单](#首测清单)。
@@ -19,7 +19,9 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格、�
 - **服务端**：解压 ZIP，运行 `python3 -B install_server.py /path/to/server`。脚本安装 NeoForge、下载服务端模组并校验 SHA-256，再复制配置和地形数据包。已有文件默认不覆盖，加 `--force` 才覆盖；加 `--accept-eula` 才写入 EULA。具体步骤见 Release 说明。
 - **Heracles 补丁版**：同一个 Release 里附有客户端用的 `heracles-neoforge-1.21.1-2.0.3-patch1.jar`，MIT 许可证全文写在 Release 说明里。导入 `.mrpack` 时会自动下载，不用手动放。原因见 [已知问题](#已知问题与补丁)。
 
-客户端 `.mrpack` 带 7 个资源包、1 个光影包和 3 个数据包。资源包和光影包导入后默认不启用，要在「选项 → 资源包」和「视频设置 → 光影包」里手动打开。机械动力附属汉化包要排在已启用列表的最下面，只补缺的译名；Explorer's Compass 结构汉化的格式号是旧版，游戏会提示不兼容，确认启用即可，它只含语言文件。
+客户端 `.mrpack` 带 7 个资源包、1 个光影包和 3 个数据包。首次启动时，Default Options 21.1.8 会启用全部资源包，并打开 Complementary Unbound 光影：资源包写在 `config/defaultoptions-common.toml` 的 `defaultResourcePacks`，光影来自 `config/defaultoptions/extra/config/iris.properties`。资源包只应用一次，记录写在实例根目录的 `defaultoptions.journal.json`；光影文件只在实例里还没有 `config/iris.properties` 时复制。之后玩家改的设置不会被更新覆盖。从旧版本更新的实例也会应用一次资源包，但已有的光影设置不变。
+
+默认启用顺序从下到上：模组自带的包、机械动力附属汉化（垫底，只补缺的译名）、Pixlli、Modded Swords x Punchy!、Itemed arrows、Waystones 材质、I18n 汉化包、钠汉化、Explorer's Compass 结构汉化。最后这个包的格式号是旧版，游戏会标为不兼容，但它只含语言文件，能正常用。
 
 | 包 | 版本 | 用途 |
 |---|---|---|
@@ -153,6 +155,7 @@ Create: Infinite Railways 0.3.1 和前置 Railways Untold 1.2.2 装在两端，�
 | Fresh Animations 1.11.2 + Extensions 1.10.2 | 12-09 不装 | 用户决定，已移出收藏。要加 EMF 3.3.16 和 ETF 7.2.9（仅客户端）。EMF 有两个和本包相关的未关闭问题：玩家站在 Sable 物理结构上进入视距时动作冻结（[#552](https://github.com/Traben-0/Entity_Model_Features/issues/552)，最新 Sable 仍复现，触发条件是 Player Extensions），Create 仓库管理员帽子错位（[#541](https://github.com/Traben-0/Entity_Model_Features/issues/541)）。 |
 | 3D Skin Layers 1.11.4（仅客户端） | 12-09 装上 | 替代 Fresh Animations，让玩家皮肤外层立体化，不需要 EMF。3D Skin Layers 有一个和 Sable 相关的未关闭问题：Sable Ragdolls 布娃娃状态下外层显示异常（[#330](https://github.com/tr7zw/3d-Skin-Layers/issues/330)），本包没装玩家布娃娃，只装了女仆布娃娃。Sable 的多个崩溃报告里出现 3D Skin Layers，但都不是它引起的。 |
 | Wavey Capes 1.11.3 | 12-09 移除 | 用户决定，已移出收藏。 |
+| Default Options 21.1.8（仅客户端） | 12-09 加装 | 用户要求默认启用资源包和光影。YOSBR 没有 NeoForge 1.21.1 版本。21.1.7 起新增独立的 `defaultResourcePacks`，不依赖实例里是否已有 `options.txt`；这是为了绕开 Modrinth App 会预先生成 `options.txt` 的问题（[#100](https://github.com/TwelveIterations/DefaultOptions/issues/100)、[#101](https://github.com/TwelveIterations/DefaultOptions/issues/101)）。前置 Balm 要求 21.0.39 以上，现有 21.0.68 满足。注意：`defaultResourcePacks` 会替换整个启用列表，所以列表里也写了模组自带的包（lootr、punchy、fragmentum、moonlight），以后增减带资源包的模组要同步改这里。已加入收藏的 Neoforge 1.21.1 分组。 |
 | Create: Advanced Frequency Network 2.0.2、Touhou Maid: Steward 2.1.0 | 12-09 移除 | 用户决定，双端都删了，已移出收藏。删除前备份了内测服世界，重启后日志只记录这两个模组缺失，没有报错。世界里已放下的 AFN 方块和物品会消失。 |
 | ItemPhysic 1.8.17（双端） | 12-09 装上 | 掉落物平躺在地上、按 3D 模型显示。1.8.17 的更新说明修了看 Sable 结构时的性能和日志问题，仓库只有 1 个未关闭 issue，与本包无关。前置 CreativeCore 2.13.57 已装（要求 2.13.48 以上）。默认配置会改掉落物在水里的漂流规则、让仙人掌不再销毁物品，会影响 Create 和农场的水流运物、仙人掌垃圾桶，所以服务端配置把 `vanillaFlowBehavior` 设为 `true`、`disableCactusDamage` 设为 `false`。拾取方式保持原版。 |
 | 3D 资源包（Better Lanterns、Ray's 3D Rails / Ladders、3D Crops、Better 3D Beds 等） | 12-09 不装 | 都自带 16x 贴图，盖掉 Pixlli 的 128x 贴图和光影用的法线、高光贴图；3D Crops 用的是 1.21.4 的格式，Better 3D Beds 要 EMF。 |
@@ -208,3 +211,4 @@ Create: Infinite Railways 0.3.1 和前置 Railways Untold 1.2.2 装在两端，�
 9. **村庄选址**：`/locate structure` 找出生点附近的村庄，确认没建在陡坡上、没被农田的水淹。
 10. **[已装但有风险](#已装但有风险)** 表里各项。
 11. **女仆和其他新装模组**：女仆在 Sable 物理结构上被推、坠落、死亡时布娃娃正常；用凿子做放大雕像，专服不报 invalid dist；Liubai 在 Create 机器和烟花附近画面不缺块；Stronger Farmland 的耕地被踩不退化；MoreMaidTask、Maid Function Extension 可用（后者要在 TLM 配置里开启函数调用）。
+12. **默认资源包和光影**：在启动器里把新包导入成新实例，首次进入主菜单后，资源包页显示上述顺序且全部启用，视频设置里光影是 Complementary Unbound；日志有 `Loaded default options for resource-packs`，没有 `Could not apply default resource pack`；手动关掉一个资源包后重启，不会被重新打开。
