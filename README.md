@@ -6,7 +6,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格、�
 
 截至 2026-12-09：
 
-- **配装**：[锁定清单](pack.lock.json) 共 255 条：双端 187 条、仅客户端 47 条、仅服务端 21 条。客户端 234 个 JAR、内测服 208 个 JAR 都通过校验。
+- **配装**：[锁定清单](pack.lock.json) 共 254 条：双端 186 条、仅客户端 47 条、仅服务端 21 条。客户端 233 个 JAR、内测服 207 个 JAR 都通过校验。
 - **地形**：12-09 从 UltraTerraForged（UTG）换成 ReTerraForged: From the Ashes（FTA），新开了世界，见 [地形](#地形)。
 - **登录**：正版验证，另加 Vouch 0.4.1 的本服独立密码。
 - **未解决**：出生点半径 1,500 格已预生成，走出这片区域仍可能卡顿，见 [卡顿](#卡顿)。Infinite Railways 的铁路只铺好一小部分。还有一批功能没联机验收，见 [首测清单](#首测清单)。
@@ -108,6 +108,7 @@ Create: Infinite Railways 0.3.1 和前置 Railways Untold 1.2.2 装在两端，�
 | 暮色森林、领地类模组 | 不装 | 用户决定。 |
 | Do a Barrel Roll 3.8.2 | 12-08 移除 | 试用后发现鞘翅飞行更难操作。 |
 | Slots Machine 1.1.8 | 12-08 移除 | 试玩后认为用处不大。 |
+| Touhou Little Maid：BetterGap 1.3.3 | 12-09 移除 | 在服务器上按 G 打开女仆终端必定掉线：`OpenTerminalPacket` 用 `StreamCodec.unit` 编码，客户端每次新建对象又没写 `equals`，报 `Failed to encode packet 'serverbound/minecraft:custom_payload'`。1.3.3 是最新版，上游没有相关 issue，实机复现。用户决定删除。 |
 | The Bumblezone 7.20.2 | 12-09 移除 | 用户决定。前置 Resourceful Lib 仍被 Enderman Overhaul、Golem Overhaul、Heracles 依赖，保留。 |
 | UltraTerraForged 1.0.4、Improved Village Placement 1.2.0 | 12-09 移除 | 地形换成 FTA。Lithostitched 仍被 Abridged 和 More Fossils 依赖，保留。 |
 | FTA 0.0.36（仅服务端） | 12-09 采用 | 见 [地形](#地形)。0.0.36 只改了河流水流（装 Streams Reflowing 才生效）和地形缓存内存上限，地形与 0.0.35 相同。 |
@@ -144,12 +145,12 @@ Create: Infinite Railways 0.3.1 和前置 Railways Untold 1.2.2 装在两端，�
 | Bigger Better Statue 1.0.0 | 引用客户端渲染类的 Mixin 放在通用段，专服放雕像时可能报 invalid dist。 |
 | Liubai 1.0.3（仅客户端） | 剔除实体、方块实体和粒子渲染，要和 Create、Sodium、Iris 一起看画面。 |
 | Punchy! 3.2b + Better Combat Punchy Fix 1.0.1（仅客户端） | 闭源，只在 Discord 收问题。待看与 Vintage Animations、Spyglass Improvements 同屏时手部动作是否冲突。 |
-| BetterGap 1.3.3 | 1.3.1 曾在专服加载客户端类，1.3.3 已修，看一次专服日志。 |
 
 ## 已知问题与补丁
 
 - **Heracles 2.0.3**（任务模组，平台上叫 Odyssey Quests）：官方版客户端同步任务时在 `Heracles.getRegistryAccess` 抛空指针，进服后立即断开（[#292](https://github.com/terrarium-earth/Heracles/issues/292)）。上游已修（[0f71ee8](https://github.com/terrarium-earth/Heracles/commit/0f71ee807a8e6fd1189a90085b0ff13995dc99bb)），但还没发新版。客户端用补丁版，服务端用官方版。补丁版只替换了 `HeraclesNeoForgeClient.class`，内容对应 0f71ee8，其余文件与官方 2.0.3 相同。上游发新版后换回官方版。
 - **Vouch 0.4.1**：在原版聊天框输入注册或登录命令时，客户端可能把含明文密码的命令存进本地历史。联测只用一次性密码，正式上线前再评估。
+- **Vouch 0.4.1 Tab 列表**：开着 `ui.effects.hide_from_tab_list` 时，玩家登录前会从其他在线玩家的 Tab 列表里移除，登录后只发 `ADD_PLAYER`，没有发 `UPDATE_LISTED`，所以已在线的人按 Tab 看不到他，但游戏里能看到人。12-09 实机复现，原因见上游 `PreAuthManager.showInTabList`。服务端已把这一项改成 `false`，登录前的玩家仍由 `hide_from_others` 隐身。
 - **IMBlocker 5.6.3**：5.6.2 在 NeoForge 1.21.1 上启动崩溃，5.6.3 已修（[#164](https://github.com/reserveword/IMBlocker/issues/164)）。Linux 下切换输入法的效果待确认。
 - **Linux 客户端输入法**：启动脚本设置 `GTK_IM_MODULE=xim` 和 `XMODIFIERS=@im=ibus` 才能用 IBus 拼音。启动器升级后要复测。
 - **客户端早期窗口卡住**：把 `earlyWindowControl` 设为 `false`，`.mrpack` 已预置。

@@ -3624,20 +3624,6 @@
   },
   {
    "side": "both",
-   "path": "mods/TouhouLittleMaid-BetterGap-1.21.1-1.3.3.jar",
-   "sha256": "fa4383a0067e5f18360a0279abf6c31136529bf0fb99702a9d0ced8371af51eb",
-   "version": "TouhouLittleMaid-BetterGap-1.21.1-1.3.3.jar",
-   "source": {
-    "provider": "curseforge",
-    "project_id": 1751467,
-    "project_slug": "touhoulittlemaid-bettergap",
-    "file_id": 9661456,
-    "url": "https://www.curseforge.com/minecraft/mc-mods/touhoulittlemaid-bettergap/files/9661456",
-    "download_url": "https://edge.forgecdn.net/files/9661/456/TouhouLittleMaid-BetterGap-1.21.1-1.3.3.jar"
-   }
-  },
-  {
-   "side": "both",
    "path": "mods/trade-cycling-neoforge-1.21.1-1.0.23.jar",
    "sha256": "c2a407326ccfeaa06f1f6424a48e1bca391754edc77dc76a0ba2c8ace5158c93",
    "version": "1.21.1-1.0.23",
