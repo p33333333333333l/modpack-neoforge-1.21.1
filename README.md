@@ -6,7 +6,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 
 截至 2026-12-10：
 
-- 当前锁定清单共 271 条，双端 203 条、仅客户端 65 条、仅服务端 3 条（BlueMap、Vouch、Heracles 官方版）。12-10 移除 FurniCraft、Blueprint、Buzzier Bees、High Noon 后，内测服 206 个 JAR 校验通过。客户端上次校验覆盖 232 个 JAR 和 10 个包，之后新增的 Configured Defaults、Distant Horizons、spark、Let The Adventure Begin、6 个 Punchy 资源包，以及 12-10 从仅服务端改为双端的 20 个模组待校验。[锁定清单](pack.lock.json)
+- 当前锁定清单共 271 条。203 个 JAR 为双端，49 个仅客户端，3 个仅服务端（BlueMap、Vouch、Heracles 官方版），另有 16 个客户端外置包。现有 Axolotl 客户端通过 252 个 JAR 和 16 个锁定包的校验，随包提供的 FTA 预设也与仓库一致。12-10 移除 FurniCraft、Blueprint、Buzzier Bees、High Noon 后，内测服 206 个 JAR 校验通过。游戏内项目见首测清单。[锁定清单](pack.lock.json)
 - 内测服已用 ReTerraForged: From the Ashes（FTA）新开世界，登录需要正版验证和 Vouch 0.4.1 的本服独立密码。
 - 出生点周围 1,500 格已预生成，范围外探索仍可能卡顿。铁路只铺好一小部分，预生成效果和其他联机功能待验收。见 [卡顿](#卡顿)和[首测清单](#首测清单)。
 
@@ -15,7 +15,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 在 [Releases](https://github.com/p33333333333333l/modpack-neoforge-1.21.1/releases/tag/latest) 下载最新构建：
 
 - **客户端**用 Axolotl Launcher 或 Prism Launcher 导入 `.mrpack`，启动器会下载模组及 Heracles 补丁。部分启动器可能限制 CurseForge 下载，含此类链接的包不能上传到 Modrinth 网站。
-- **服务端**用 Python 3.8+，解压 ZIP 后运行 `python3 -B install_server.py /path/to/server`。脚本安装 NeoForge、下载并校验模组，再复制配置和地形数据包。`--force` 会覆盖同名预置文件。接受 Minecraft EULA 后可加 `--accept-eula` 写入同意记录。详见 Release 说明。
+- **服务端**用 Python 3.8+，解压 ZIP 后运行 `python3 -B install_server.py /path/to/server`。脚本校验 NeoForge 安装器后执行，再下载并校验模组、复制配置和地形数据包。升级前先停服并备份，移出不在当前服务端清单中的 JAR。`--force` 会覆盖同名预置文件。接受 Minecraft EULA 后可加 `--accept-eula` 写入同意记录。详见 Release 说明。
 
 新实例预设启用资源包，语言为简体中文，最大帧率为无限制。为减轻帧率压力，渲染距离 10、模拟距离 8、粒子「减少」、生物群系过渡 1、关闭实体阴影、云为「快速」。视场角默认 90，界面尺寸默认 5（窗口放不下时游戏自动降到最大可用档）。Distant Horizons 默认不渲染（「Distant Horizons 设置 → 启用渲染」可打开）。光影在「视频设置 → 光影包」手动开启。多人游戏列表预置「丸子星（国内线路）」`mc.p3l.me` 和「丸子星（海外线路）」`mc-global.p3l.me`（`configureddefaults/servers.dat`）。这些预设由 Configured Defaults 在实例没有对应文件时写入，`options.txt` 缺的项会补上，更新整合包不会覆盖玩家改过的设置。
 
@@ -44,7 +44,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 
 ### 校验已有实例
 
-在仓库根目录运行，把参数换成实例目录。脚本只读核对 `mods/` 顶层 JAR 的文件名和 SHA-256，客户端也核对清单内的资源包、光影包和数据包。
+在仓库根目录运行，把参数换成实例目录。脚本只读核对 `mods/` 顶层 JAR 的文件名和 SHA-256，客户端也核对清单内的资源包、光影包和数据包。随包复制的 FTA 预设是预置文件，独立于锁定清单。
 
 ```sh
 python3 -B verify_pack.py pack.lock.json client "$CLIENT_INSTANCE"
@@ -55,9 +55,10 @@ python3 -B verify_pack.py pack.lock.json server "$SERVER_INSTANCE"
 
 - 推送到 `main` 且改了 `pack.lock.json`、`overrides/`、`licenses/`、`tools/`、`verify_pack.py` 或 `.github/workflows/release.yml` 时，GitHub Actions 重新构建并更新滚动的 `latest` Release。推送 `v*` 标签会生成对应版本的 Release，也可以手动触发。
 - 本地构建用 `python3 -B tools/build_release.py`，产物在 `dist/`。
+- 发布前运行 `python3 -B -m unittest discover -s tests`。当前服务端 ZIP 已在空目录用 Java 21 安装，成功下载并校验全部 206 个 JAR，FTA 预设与仓库一致。
 - Release 附带版本号的客户端 `.mrpack`、服务端 ZIP 和 Heracles 补丁 JAR，补丁的 MIT 许可证在 Release 正文。其余模组使用官方下载地址。Modrinth 条目核对官方 SHA-1 和 SHA-512，CurseForge 条目记录文件 ID、CDN 地址和下载样本的 SHA-512。
-- `main` 的 `latest` Release 额外提供固定文件名 `modpack-neoforge-1.21.1.mrpack`，内容与同次构建的带版本号附件完全相同。每次更新 Release 时清理不属于本次构建的附件。[下载最新发布的客户端整合包](https://github.com/p33333333333333l/modpack-neoforge-1.21.1/releases/download/latest/modpack-neoforge-1.21.1.mrpack)
-- 构建从 `latest` 下载并校验 Heracles 补丁，再上传回去。若误删 `latest`，先恢复 Release 及补丁 JAR，再触发构建。
+- `main` 的 `latest` Release 额外提供固定文件名 `modpack-neoforge-1.21.1.mrpack`，内容与同次构建的带版本号附件完全相同。更新 Release 时清理旧整合包附件，保留旧包引用的补丁 JAR。[下载最新发布的客户端整合包](https://github.com/p33333333333333l/modpack-neoforge-1.21.1/releases/download/latest/modpack-neoforge-1.21.1.mrpack)
+- 构建从 `latest` 下载并校验 Heracles 补丁。发布时保留摘要相同的补丁附件，补丁内容有变化时使用新文件名。若误删 `latest`，先恢复 Release 及补丁 JAR，再触发构建。
 - 两端预置文件按实例根目录的相对路径放入 `overrides/client/` 或 `overrides/server/`。
 - CurseForge CDN 优先用 `edge.forgecdn.net`。Spice of Life: Carrot Edition 的 `/files/7374/098/` 曾返回 403，改用 `edge.forgecdn.net/files/7374/98/` 可下载。
 
@@ -148,7 +149,7 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 | Separate Sable Render Distance 1.8.8 | 技术阻断 | 与 Immersive Aeronautics 1.1.4 的 `@Overwrite` 冲突，首次追踪实体时崩溃。 |
 | Goety 3.2.3、Goety Owned Fix | 技术阻断 | Goety 的 TOML 含未展开的 `${neo_version_range}`，加载器无法解析。 |
 | Better Combat Particle、Even Better Enchants | 技术阻断 | 只有 Fabric 版，或必需前置只有 Fabric 版。 |
-| Colorwheel | 技术阻断 | 与 Create Deep Seas 需要的 `irisflw` 冲突。 |
+| Create Deep Seas / `irisflw` | 不装 | 与包内的 Colorwheel 冲突。Colorwheel 1.3.3 和 Colorwheel Patcher 1.0.5 已锁定为仅客户端。 |
 | Better Trees 1.9.3 | 不装 | 与地形数据包有 14 个同名 `configured_feature`。 |
 | Keep Some Inventory 2.0.1 | 不装 | 加载时强制 `keepInventory=true` 并改写死亡掉落，已移出收藏。改为 Curios 服务端 `keepCurios = "ON"`：死亡时保留饰品栏物品，其余照原版掉落。 |
 | Mandala's GUI - Dark mode 2.1 | 12-09 不装 | 用户决定，已移出收藏。格式号 64 没写兼容范围，游戏标为不兼容；只改原版界面，模组界面仍是浅色。 |
@@ -197,6 +198,7 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 ## 已知问题与补丁
 
 - **Heracles 2.0.3**（Odyssey Quests）官方客户端在同步任务时因 `Heracles.getRegistryAccess` 空指针断开。上游修复尚未发布。客户端用补丁版，只把 `HeraclesNeoForgeClient.class` 换为上游修复，专服仍用官方版。新版发布后换回官方版。[#292](https://github.com/terrarium-earth/Heracles/issues/292) · [上游提交 0f71ee8](https://github.com/terrarium-earth/Heracles/commit/0f71ee807a8e6fd1189a90085b0ff13995dc99bb)
+- **Modded Swords x Punchy! 1.5.2**：包内 `vtaw_Longswords.json` 的大写字母不符合资源路径要求。客户端日志已确认这条兼容定义被跳过。保留锁定的原版 ZIP，其他剑的握持动作按首测清单确认。
 - **BluemapCreateEntityAddon 1.3.0-5.7** 把整段弯轨或坡轨画在起点高清瓦片，起点离开加载范围后整段消失，调高 `hires-slider-default` 无效。内测服用 `createentityaddon-1.3.0-5.7-tileclip2.jar` 按瓦片分画。本地 225 块瓦片渲染耗时 25.8 秒（原版 25.7 秒），近景和斜视角均能看到完整双线。换 JAR 后重启专服，再用 `bluemap force-update <地图 ID>` 重画瓦片。上游发布修复后换回官方版。[#15](https://github.com/BeneHenke/BluemapCreateEntityAddon/issues/15)
 - **Create Stuff 'N Additions 2.1.5a** 默认禁用踏云附魔效果。服务端预置 `config/create-stuff-additions.toml` 已设 `enableAboveCloudEnchant=true`，修改后要重启，服务器会同步配置。
 - **Touhou Little Maid Promaid 1.4.0** 默认开启内置日语语音（`jarPackEnabled`），在系统消息、排班和亲昵台词时播放，优先级高于车万女仆语音包，播放时还会静音原生语音包，玩家切换的语音包听起来像没生效。联机时由服务端决定是否播放，单人用实例自己的配置，所以两端都预置了 `config/promaid-common.toml`，其中 `jarPackEnabled=false`：专服在 `overrides/server/config/`，客户端在 `configureddefaults/config/`（实例没有这个文件时才写入）。关闭后，没装语音包的玩家听车万女仆自带的默认语音。改专服配置后要重启。
@@ -230,4 +232,4 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 11. **女仆和其他新装模组**：女仆在 Sable 物理结构上被推、坠落、死亡时布娃娃正常；用凿子做放大雕像，专服不报 invalid dist；Liubai 在 Create 机器和烟花附近画面不缺块；Stronger Farmland 的耕地被踩不退化；MoreMaidTask、Maid Function Extension 可用（后者要在 TLM 配置里开启函数调用）。
 12. **单人完整度**：新实例创建单人世界，拖入 4 个数据包（含 FTA 预设），确认能进入世界、地形与内测服一致（岛屿和 576 格高度）、Moog's 结构和水下遗迹能 `/locate`、退出重进不报错；同一客户端再进内测服无注册表不一致提示。
 13. **默认资源包**：用新构建的 `.mrpack` 新建一个实例，首次进主菜单时「选项 → 资源包」里已按预设顺序启用全部资源包，语言为简体中文，最大帧率为无限制，视场角为 90、界面尺寸为 5，多人游戏列表里有国内和海外两条丸子星线路，Explorer's Compass 结构汉化和 Punchy Swimming Fix 标为不兼容但仍启用；Punchy 资源包同开时游泳、末影水晶、灯笼、药水、风弹动作都正常；改几项视频设置和按键后用启动器更新同一实例，确认 `options.txt` 没有被预设覆盖。
-14. **Distant Horizons**：①客户端开 Complementary Unbound 进世界，开关光影 3 次并切换维度，不出现 `DhApi$Delayed.configs` 报错，远景连续无大洞，再加 Colorwheel 重测；②在 FTA 世界选 20 个点比较远景高度和走到该处的实际高度，90% 的点误差不超过 4 格；③专服两人进出后观察 30 分钟，DH 线程在全员退出 5 分钟后低于 1 核，否则改 `generation.plan DISABLED`；游玩 2 小时内存不持续上涨；④飞行器在 256 格外不被远景吞没，Chunky 预生成和 DH 生成先后运行都不崩，BlueMap 不缺块，经 FRP 首次进服远景能在合理时间内加载。
+14. **Distant Horizons**：①用当前客户端清单（含 Colorwheel）开 Complementary Unbound 进世界，开关光影 3 次并切换维度，不出现 `DhApi$Delayed.configs` 报错，远景连续无大洞；②在 FTA 世界选 20 个点比较远景高度和走到该处的实际高度，90% 的点误差不超过 4 格；③专服两人进出后观察 30 分钟，DH 线程在全员退出 5 分钟后低于 1 核，否则改 `generation.plan DISABLED`，游玩 2 小时内存不持续上涨；④飞行器在 256 格外不被远景吞没，Chunky 预生成和 DH 生成先后运行都不崩，BlueMap 不缺块，用公开线路首次进服时远景能在合理时间内加载。

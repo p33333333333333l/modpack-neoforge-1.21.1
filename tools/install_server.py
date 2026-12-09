@@ -4,9 +4,11 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 from http.client import HTTPException
+import os
 from pathlib import Path
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -18,6 +20,10 @@ from urllib.request import Request, urlopen
 
 BUNDLE = Path(__file__).resolve().parent
 CHUNK = 1024 * 1024
+# From the official NeoForge Maven .jar.sha256 sidecar for each installer.
+NEOFORGE_INSTALLER_SHA256 = {
+    "21.1.268": "6e9da1f350ab34b303ebdec2d446389bd176632d84b61f7ba52eb5a80086c8ff",
+}
 SOURCE_HOSTS = {
     "modrinth": {"cdn.modrinth.com"},
     "curseforge": {"edge.forgecdn.net", "mediafilez.forgecdn.net"},
@@ -89,6 +95,17 @@ def download(url, target, expected):
         time.sleep(2 ** attempt)
 
 
+def regular_file_mode(path):
+    """Return the mode of an existing regular file, or None for a missing path."""
+    try:
+        mode = path.lstat().st_mode
+    except FileNotFoundError:
+        return None
+    if not stat.S_ISREG(mode):
+        raise ValueError(f"expected a regular file at {path}")
+    return mode
+
+
 def fetch_mod(entry, target, *, strict_cache=False):
     url = source_url(entry)
     expected = {"sha256": entry["sha256"].lower()}
@@ -99,9 +116,7 @@ def fetch_mod(entry, target, *, strict_cache=False):
             raise ValueError(f"{entry['path']}: invalid source SHA-512")
         expected["sha512"] = digest.lower()
     try:
-        if target.is_symlink() or (target.exists() and not target.is_file()):
-            raise ValueError(f"refusing to replace non-regular file {target}")
-        if target.is_file():
+        if regular_file_mode(target) is not None:
             with target.open("rb") as stream:
                 hashes, size = hash_stream(stream)
             try:
@@ -138,31 +153,65 @@ def instance_path(instance, relative):
     return path
 
 
-def apply_overrides(instance, force):
+def plan_overrides(instance):
     overrides = BUNDLE / "overrides" / "server"
-    if not overrides.is_dir():
-        raise ValueError("bundle is missing overrides/server")
+    if overrides.is_symlink() or not overrides.is_dir():
+        raise ValueError("bundle must contain an overrides/server directory")
+    files = []
     for source in sorted(overrides.rglob("*")):
-        if source.is_symlink():
-            raise ValueError(f"unexpected symlink in overrides: {source}")
-        if source.is_dir():
+        if stat.S_ISDIR(source.lstat().st_mode):
             continue
-        target = instance_path(instance, source.relative_to(overrides))
-        if target.exists() and not force:
-            if not target.is_file():
-                raise ValueError(f"expected an override file at {target}")
+        regular_file_mode(source)
+        relative = source.relative_to(overrides)
+        target = instance_path(instance, relative)
+        for parent in relative.parents:
+            directory = instance / parent
+            if directory.exists() and not directory.is_dir():
+                raise ValueError(f"expected an override directory at {directory}")
+        regular_file_mode(target)
+        files.append((source, target))
+    return files
+
+
+def apply_overrides(instance, files, force):
+    for source, target in files:
+        target = instance_path(instance, target.relative_to(instance))
+        mode = regular_file_mode(target)
+        if mode is not None and not force:
             print(f"Kept existing {target.relative_to(instance)}")
             continue
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source, target)
+        with tempfile.TemporaryDirectory(dir=target.parent) as directory:
+            pending = Path(directory) / target.name
+            with source.open("rb") as stream, pending.open("wb") as output:
+                shutil.copyfileobj(stream, output)
+                if mode is not None and os.name == "posix":
+                    os.fchmod(output.fileno(), mode & 0o777)
+                output.flush()
+                os.fsync(output.fileno())
+            pending.replace(target)
+
+
+def check_mod_targets(instance, mods, expected):
+    if mods.exists():
+        for jar in sorted(mods.iterdir()):
+            relative = f"mods/{jar.name}"
+            if (jar.name.lower().endswith(".jar") and relative not in expected
+                    and not stat.S_ISDIR(jar.lstat().st_mode)):
+                raise ValueError(f"extra: {relative}")
+    for relative in expected:
+        regular_file_mode(instance / relative)
 
 
 def install_neoforge(instance, version):
+    digest = NEOFORGE_INSTALLER_SHA256.get(version)
+    if digest is None:
+        raise ValueError(f"no pinned NeoForge installer SHA-256 for {version}")
     filename = f"neoforge-{version}-installer.jar"
     url = f"https://maven.neoforged.net/releases/net/neoforged/neoforge/{version}/{filename}"
     with tempfile.TemporaryDirectory() as directory:
         installer = Path(directory) / filename
-        download(url, installer, {})
+        download(url, installer, {"sha256": digest})
         subprocess.run(["java", "-jar", str(installer), "--installServer"], cwd=instance, check=True)
 
 
@@ -172,12 +221,17 @@ def install(args):
     expected = load_lock(BUNDLE / "pack.lock.json")["server"]
     instance = args.target.resolve()
     mods = instance_path(instance, "mods")
+    check_mod_targets(instance, mods, expected)
+    overrides = plan_overrides(instance)
+    regular_file_mode(instance_path(instance, "server.properties"))
+    if args.accept_eula:
+        regular_file_mode(instance_path(instance, "eula.txt"))
     mods.mkdir(parents=True, exist_ok=True)
     if not args.skip_neoforge:
         install_neoforge(instance, BASELINE["neoforge"])
     fetched = fetch_mods(expected.values(), lambda entry: instance / entry["path"])
     print(f"Checked {len(fetched)} downloadable server JAR(s)")
-    apply_overrides(instance, args.force)
+    apply_overrides(instance, overrides, args.force)
     properties = instance_path(instance, "server.properties")
     if not properties.exists():
         with properties.open("x", encoding="utf-8") as stream:

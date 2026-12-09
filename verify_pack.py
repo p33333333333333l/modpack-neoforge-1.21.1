@@ -56,6 +56,9 @@ def load_lock(path):
             if target in targets:
                 raise ValueError(f"duplicate {applicable} target: {target}")
             targets[target] = entry
+    for side, targets in by_side.items():
+        if not any(JAR_PATH.fullmatch(target) for target in targets):
+            raise ValueError(f"lock has no {side} JARs")
     return by_side
 
 
@@ -124,7 +127,7 @@ def main():
 
     unresolved = sum(entry["source"] is None for entry in expected.values())
     if unresolved:
-        print(f"{args.side}: {unresolved} locked JAR(s) with source=null", file=sys.stderr)
+        print(f"{args.side}: {unresolved} locked file(s) with source=null", file=sys.stderr)
     for error in errors:
         print(error, file=sys.stderr)
     if errors:

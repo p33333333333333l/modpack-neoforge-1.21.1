@@ -30,6 +30,8 @@ jobs:
           persist-credentials: false
       - name: Build client pack and server bundle
         run: python3 -B tools/build_release.py
+      - name: Test pack tools
+        run: python3 -B -m unittest discover -s tests
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -65,15 +67,35 @@ jobs:
             exit
           fi
 
-          gh release upload "$tag" "${assets[@]}" --clobber
+          # A published patch JAR URL may be used by previously imported packs.
+          release_assets=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" --jq '.assets[] | [.name, (.digest // "unknown")] | @tsv')
+          declare -A published=()
+          while IFS=$'\t' read -r name digest; do
+            if [[ -n "$name" ]]; then published["$name"]="$digest"; fi
+          done <<< "$release_assets"
+          uploads=()
+          for asset in "${assets[@]}"; do
+            name=${asset##*/}
+            if [[ "$name" == *.jar && -n "${published[$name]:-}" ]]; then
+              digest=$(sha256sum "$asset")
+              if [[ "${published[$name]}" != "sha256:${digest%% *}" ]]; then
+                printf 'Published patch differs: %s. Use a new filename for new content.\n' "$name" >&2
+                exit 1
+              fi
+            else
+              uploads+=("$asset")
+            fi
+          done
+          gh release upload "$tag" "${uploads[@]}" --clobber
           if [[ "$tag" == latest ]]; then
             gh api --method PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/latest" -f sha="$commit" -F force=true > /dev/null
           fi
           gh release edit "$tag" --title "$title" --notes-file "$notes" "${edit_options[@]}"
 
-          # Drop every asset that is not part of this build (old builds, legacy files).
+          # Retain patch JAR URLs used by older packs.
           declare -A keep=()
           for asset in "${assets[@]}"; do keep["${asset##*/}"]=1; done
+          asset_names=$(gh release view "$tag" --json assets --jq '.assets[].name')
           while IFS= read -r name; do
-            [[ -z "$name" || -n "${keep[$name]:-}" ]] || gh release delete-asset "$tag" "$name" --yes
-          done < <(gh release view "$tag" --json assets --jq '.assets[].name')
+            [[ -z "$name" || "$name" == *.jar || -n "${keep[$name]:-}" ]] || gh release delete-asset "$tag" "$name" --yes
+          done <<< "$asset_names"

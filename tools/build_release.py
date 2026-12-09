@@ -92,7 +92,7 @@ def release_notes(entries, baseline, version, client_asset, server_asset):
     jars = [entry for entry in entries if entry["path"].startswith("mods/")]
     counts = Counter(entry["side"] for entry in jars)
     manual = [entry for entry in entries if entry["source"] is None]
-    manual_counts = Counter(entry["side"] for entry in manual)
+    manual_counts = Counter(entry["side"] for entry in jars if entry["source"] is None)
     lines = [
         f"# {NAME} {version}", "",
         f"Minecraft **{baseline['minecraft']}** · NeoForge **{baseline['neoforge']}** · Java **{baseline['java']}**", "",
@@ -102,17 +102,17 @@ def release_notes(entries, baseline, version, client_asset, server_asset):
         total = counts[side] + counts["both"]
         missing = manual_counts[side] + manual_counts["both"]
         lines.append(f"| {'客户端' if side == 'client' else '服务端'} | {total} | {total - missing} | {missing} |")
-    if packs:
-        lines += ["", "客户端另含资源包、光影包和数据包。新实例由 Configured Defaults 写入预设的 `options.txt` 来默认启用资源包，实例里已有 `options.txt` 时不会覆盖；光影包要在视频设置里手动打开；"
-                  "数据包在单人新建世界时从「更多 → 数据包」拖入，联机以服务器世界为准：", ""]
-        lines += [f"- `{entry['path']}`（{entry['version']}）" for entry in packs]
+    lines += ["", "客户端另含资源包、光影包和数据包。新实例由 Configured Defaults 写入预设的 `options.txt` 来默认启用资源包，实例里已有 `options.txt` 时不会覆盖；光影包要在视频设置里手动打开；"
+              "数据包在单人新建世界时从「更多 → 数据包」拖入，联机以服务器世界为准：", ""]
+    lines += [f"- `{entry['path']}`（{entry['version']}）" for entry in packs]
+    lines.append(f"- `datapacks/{Path(SERVER_PRESET).name}`（FTA 地形预设）")
     lines += ["", "## 手动安装", ""]
     if not manual:
-        lines.append("本版本无需手动安装模组。")
+        lines.append("本版本无需手动补装锁定文件。")
     for entry in manual:
         path = entry["path"]
         reason = MANUAL_REASONS.get(path, "锁定清单没有自动下载来源")
-        lines.append(f"- `{path}`（{SIDE_NAMES[entry['side']]}，{reason}）。取得匹配的 JAR 后放入实例对应路径。SHA-256 `{entry['sha256']}`。")
+        lines.append(f"- `{path}`（{SIDE_NAMES[entry['side']]}，{reason}）。取得匹配的文件后放入实例对应路径。SHA-256 `{entry['sha256']}`。")
     hosted = self_hosted(entries)
     if hosted:
         lines += ["", "## 随包发布的补丁版", ""]
@@ -130,7 +130,7 @@ def release_notes(entries, baseline, version, client_asset, server_asset):
         f"1. 安装 Python 3.8+ 和 Java 21，将 `{server_asset}` 解压到独立目录。",
         "2. 把服务端需要手动安装的 JAR 放进目标实例的 `mods/`。",
         "3. 在解压目录运行 `python3 -B install_server.py /path/to/server`。确认接受 Minecraft EULA 后可加 `--accept-eula`。已有对应版本 NeoForge 的实例可加 `--skip-neoforge`。",
-        f"4. 首次启动前确认 `server.properties` 使用 `level-type=minecraft:normal` 和 `level-name=world`，并且 `{SERVER_PRESET}` 已就位。安装时会保留已有的配置和世界文件，`--force` 会替换与预置文件同名的文件。",
+        f"4. 首次启动前确认 `server.properties` 使用 `level-type=minecraft:normal` 和 `level-name=world`，并且 `{SERVER_PRESET}` 已就位。若新世界使用其他目录名，首次启动前将数据包放到该目录的 `datapacks/`。升级已有实例前先停服并备份。`--force` 会替换同名预置配置或数据包。",
         "5. 进入目标实例目录运行 `./run.sh`（Linux）或 `run.bat`（Windows）。", "",
         "测试安装可以加 `--allow-missing`，它仅允许缺少手动安装项。实际开服前请补齐，并从解压目录运行 `python3 -B verify_pack.py pack.lock.json server /path/to/server`。", "",
     ]
