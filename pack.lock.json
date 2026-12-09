@@ -88,24 +88,6 @@
   },
   {
    "side": "both",
-   "path": "mods/Analog-Audio-0.1.6.jar",
-   "sha256": "5972ec6c2aa8bafc2119dc19adaab5a36c52aa8fbeb73674a4a2584985cf0020",
-   "version": "0.1.6",
-   "source": {
-    "provider": "modrinth",
-    "project_id": "iMAVG2nH",
-    "version_id": "DSp3lee6",
-    "url": "https://cdn.modrinth.com/data/iMAVG2nH/versions/DSp3lee6/Analog-Audio-0.1.6.jar",
-    "release_url": "https://modrinth.com/mod/iMAVG2nH/version/DSp3lee6",
-    "sha512": "990d8124afb5beb8b6542919d53c78ffb1e6f6fd966ece575621eaa0ea5632b7f6df4ded69f4d7635011cbcc881d5dcbf6bef5ffa7b2f92ac9a8ad5d89a894c0",
-    "official_hashes_verified": [
-     "sha1",
-     "sha512"
-    ]
-   }
-  },
-  {
-   "side": "both",
    "path": "mods/appleskin-neoforge-mc1.21-3.0.9.jar",
    "sha256": "38b48dd6231341c9f964ce6e42c57ec866c6cc8f72bec938390a59bafb3922df",
    "version": "3.0.9+mc1.21",

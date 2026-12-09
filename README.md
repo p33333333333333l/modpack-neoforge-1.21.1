@@ -6,7 +6,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格、�
 
 截至 2026-12-09：
 
-- **配装**：[锁定清单](pack.lock.json) 共 268 条：双端 185 条、仅客户端 60 条（含 7 个资源包、1 个光影包和 3 个数据包）、仅服务端 23 条。客户端 234 个 JAR 和 11 个包、内测服 208 个 JAR 都通过校验。
+- **配装**：[锁定清单](pack.lock.json) 共 267 条：双端 184 条、仅客户端 60 条（含 7 个资源包、1 个光影包和 3 个数据包）、仅服务端 23 条。客户端 233 个 JAR 和 11 个包、内测服 207 个 JAR 都通过校验。
 - **地形**：12-09 从 UltraTerraForged（UTG）换成 ReTerraForged: From the Ashes（FTA），新开了世界，见 [地形](#地形)。
 - **登录**：正版验证，另加 Vouch 0.4.1 的本服独立密码。
 - **未解决**：出生点半径 1,500 格已预生成，走出这片区域仍可能卡顿，见 [卡顿](#卡顿)。Infinite Railways 的铁路只铺好一小部分。还有一批功能没联机验收，见 [首测清单](#首测清单)。
@@ -21,7 +21,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格、�
 
 客户端 `.mrpack` 带 7 个资源包、1 个光影包和 3 个数据包。首次启动时，Default Options 21.1.8 会套用整合包的默认设置：启用全部资源包，打开 Complementary Unbound 光影，写入基础视频设置，并在多人游戏列表里预置国内和海外服务器。基础视频设置在 `config/defaultoptions/options.txt`：中文，视场角 90（`fov:0.5`，游戏按 70 + 40×值换算），渲染距离和模拟距离都是 10（与服务器一致），画质「高品质」，帧率上限 120，开垂直同步，Mipmap 4 级（Pixlli 是 128x 材质），关自动跳跃、强制 Unicode 字体、Realms 通知和首次进多人的提示。服务器列表在 `config/defaultoptions/servers.dat`，含「丸子星（国内线路）」`mc.p3l.me` 和「丸子星（海外线路）」`mc-global.p3l.me`。这两个文件只在实例里还没有 `options.txt`、`servers.dat` 时复制，启动器若抢先生成了这两个文件，这部分就不生效。资源包写在 `config/defaultoptions-common.toml` 的 `defaultResourcePacks`，光影来自 `config/defaultoptions/extra/config/iris.properties`。资源包只应用一次，记录写在实例根目录的 `defaultoptions.journal.json`；光影文件只在实例里还没有 `config/iris.properties` 时复制。之后玩家改的设置不会被更新覆盖。从旧版本更新的实例也会应用一次资源包，但已有的光影设置不变。
 
-默认启用顺序从下到上：模组自带的包（Collective 汉化、Critters and Companions、Lootr、Punchy、Analog Audio 磁带等）、机械动力附属汉化（垫底，只补缺的译名）、Pixlli、Modded Swords x Punchy!、Itemed arrows、Waystones 材质、I18n 汉化包、钠汉化、Explorer's Compass 结构汉化。最后这个包的格式号是旧版，游戏会标为不兼容，但它只含语言文件，能正常用。
+默认启用顺序从下到上：模组自带的包（Collective 汉化、Critters and Companions、Lootr、Punchy 等）、机械动力附属汉化（垫底，只补缺的译名）、Pixlli、Modded Swords x Punchy!、Itemed arrows、Waystones 材质、I18n 汉化包、钠汉化、Explorer's Compass 结构汉化。最后这个包的格式号是旧版，游戏会标为不兼容，但它只含语言文件，能正常用。
 
 | 包 | 版本 | 用途 |
 |---|---|---|
@@ -156,6 +156,7 @@ Create: Infinite Railways 0.3.1 和前置 Railways Untold 1.2.2 装在两端，�
 | 3D Skin Layers 1.11.4（仅客户端） | 12-09 装上 | 替代 Fresh Animations，让玩家皮肤外层立体化，不需要 EMF。3D Skin Layers 有一个和 Sable 相关的未关闭问题：Sable Ragdolls 布娃娃状态下外层显示异常（[#330](https://github.com/tr7zw/3d-Skin-Layers/issues/330)），本包没装玩家布娃娃，只装了女仆布娃娃。Sable 的多个崩溃报告里出现 3D Skin Layers，但都不是它引起的。 |
 | Wavey Capes 1.11.3 | 12-09 移除 | 用户决定，已移出收藏。 |
 | Default Options 21.1.8（仅客户端） | 12-09 加装 | 用户要求默认启用资源包和光影。YOSBR 没有 NeoForge 1.21.1 版本。21.1.7 起新增独立的 `defaultResourcePacks`，不依赖实例里是否已有 `options.txt`；这是为了绕开 Modrinth App 会预先生成 `options.txt` 的问题（[#100](https://github.com/TwelveIterations/DefaultOptions/issues/100)、[#101](https://github.com/TwelveIterations/DefaultOptions/issues/101)）。前置 Balm 要求 21.0.39 以上，现有 21.0.68 满足。注意：`defaultResourcePacks` 会替换整个启用列表，所以列表里也写了模组自带的包（lootr、punchy、fragmentum、moonlight），以后增减带资源包的模组要同步改这里。已加入收藏的 Neoforge 1.21.1 分组。 |
+| Analog Audio 0.1.6（内嵌 AnalogLib 0.1.1、LampLib 0.1.0） | 12-09 移除 | 用户决定，双端都删了，已移出收藏。两个库只内嵌在它里面，没有其他模组依赖。删除前备份了内测服世界，重启后日志只记录这三个模组缺失。世界里已放下的 Analog Audio 方块和物品会消失。 |
 | Create: Advanced Frequency Network 2.0.2、Touhou Maid: Steward 2.1.0 | 12-09 移除 | 用户决定，双端都删了，已移出收藏。删除前备份了内测服世界，重启后日志只记录这两个模组缺失，没有报错。世界里已放下的 AFN 方块和物品会消失。 |
 | ItemPhysic 1.8.17（双端） | 12-09 装上 | 掉落物平躺在地上、按 3D 模型显示。1.8.17 的更新说明修了看 Sable 结构时的性能和日志问题，仓库只有 1 个未关闭 issue，与本包无关。前置 CreativeCore 2.13.57 已装（要求 2.13.48 以上）。默认配置会改掉落物在水里的漂流规则、让仙人掌不再销毁物品，会影响 Create 和农场的水流运物、仙人掌垃圾桶，所以服务端配置把 `vanillaFlowBehavior` 设为 `true`、`disableCactusDamage` 设为 `false`。拾取方式保持原版。 |
 | 3D 资源包（Better Lanterns、Ray's 3D Rails / Ladders、3D Crops、Better 3D Beds 等） | 12-09 不装 | 都自带 16x 贴图，盖掉 Pixlli 的 128x 贴图和光影用的法线、高光贴图；3D Crops 用的是 1.21.4 的格式，Better 3D Beds 要 EMF。 |
