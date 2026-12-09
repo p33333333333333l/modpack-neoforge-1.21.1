@@ -55,6 +55,9 @@ jobs:
             title="Latest pack build"
             create_options=(--target "$commit" --latest)
             edit_options=(--latest)
+            client_alias=dist/modpack-neoforge-1.21.1.mrpack
+            cp -- "${client[0]}" "$client_alias"
+            assets+=("$client_alias")
           fi
 
           if ! gh release view "$tag" > /dev/null; then
