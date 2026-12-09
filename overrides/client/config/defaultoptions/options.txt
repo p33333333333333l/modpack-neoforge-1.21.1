@@ -1,6 +1,7 @@
 version:3955
 lang:zh_cn
 forceUnicodeFont:false
+fov:0.5
 renderDistance:10
 simulationDistance:10
 graphicsMode:1
