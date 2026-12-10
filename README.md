@@ -116,6 +116,8 @@ Create: Infinite Railways 0.3.1 和前置 Railways Untold 1.2.2 装在两端，�
 
 12-10 内测服反复卡顿的主因是 Ketket's FurniCraft 每 tick 序列化全部实体，已移除，见[选装取舍](#选装取舍)。
 
+12-10 移除 FurniCraft 后复查了 02:27–03:39 的日志，期间一名玩家在线约 65 分钟。日志里的 35 条 `SERVER_STALL` 都停在 `waitUntilNextTick`，每条前约 10 秒都有 Multiplayer Server Pause 的 `Saving and pausing game...`。这是唯一在线玩家打开暂停菜单后服务端按 `pauseWhenAllPlayersPaused = true` 暂停，不是卡顿。真正落后只有 03:32 一次 `Can't keep up`，落后 2.9 秒（58 tick）。之后无人在线的 10 小时里，服务端进程 CPU 约 0.3 核，DH 线程没有空转，符合首测 14③ 的空闲条件；有人在线时的内存增长还没观察。
+
 Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 
 ## 选型与排除
