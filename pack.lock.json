@@ -3265,16 +3265,16 @@
   },
   {
    "side": "client",
-   "path": "mods/sound_physics_perfected-1.17.5+1.21.1-neoforge.jar",
-   "sha256": "9cfecb5e851a98601dab3b3e5b2509de3d8b5e1cf519a2851131a97e59b20c77",
-   "version": "1.17.5",
+   "path": "mods/sound-physics-remastered-neoforge-1.21.1-1.5.5.jar",
+   "sha256": "b3c3e6b55b0783eb3f7adeabdc87c44454bf86b849fb9c0e2062952702c86b14",
+   "version": "neoforge-1.21.1-1.5.5",
    "source": {
     "provider": "modrinth",
-    "project_id": "KS6Hbu9Z",
-    "version_id": "ueESmGKc",
-    "url": "https://cdn.modrinth.com/data/KS6Hbu9Z/versions/ueESmGKc/sound_physics_perfected-1.17.5%2B1.21.1-neoforge.jar",
-    "release_url": "https://modrinth.com/mod/KS6Hbu9Z/version/ueESmGKc",
-    "sha512": "e0817814578e803f5b461ca0f889e8d2ddcd5b889774047187427d072dc72395081af4404e20e3b5632908b919561890ca259b2a45425fdf29434efb294b88c2",
+    "project_id": "qyVF9oeo",
+    "version_id": "FzWntP3D",
+    "url": "https://cdn.modrinth.com/data/qyVF9oeo/versions/FzWntP3D/sound-physics-remastered-neoforge-1.21.1-1.5.5.jar",
+    "release_url": "https://modrinth.com/mod/sound-physics-remastered/version/FzWntP3D",
+    "sha512": "970410d5b9eeaf2f821c5656a7ccd546c3bc8f84b914e8f502e7e71d4ee1ab4f527c12e13398508b75cdd78cf4ce457ff751651330c330e344d74c947bdf9567",
     "official_hashes_verified": [
      "sha1",
      "sha512"
