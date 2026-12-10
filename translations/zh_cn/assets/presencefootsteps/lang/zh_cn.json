@@ -1,0 +1,22 @@
+{
+  "key.category.presencefootsteps": "身临其境的脚步声",
+  "key.presencefootsteps.toggle": "切换模组开关",
+  "key.presencefootsteps.toggle.disabled": "已关闭音效",
+  "key.presencefootsteps.toggle.enabled": "已开启音效",
+  "menu.pf.disable_mod": "关闭所有音效",
+  "menu.pf.footwear.off": "鞋履音效：关",
+  "menu.pf.footwear.on": "鞋履音效：开",
+  "menu.pf.group.debugging": "调试",
+  "menu.pf.group.footsteps": "脚步声",
+  "menu.pf.group.sound_packs": "音效包",
+  "menu.pf.group.volume": "音量",
+  "menu.pf.report.acoustics": "导出音效数据",
+  "menu.pf.volume.foliage": "植被：%s%%",
+  "menu.pf.volume.foliage.tooltip": "调整穿过植物和高草丛时发出的声音的音量。",
+  "menu.pf.volume.hostile_entities": "敌对生物：%d%%",
+  "menu.pf.volume.hostile_entities.tooltip": "调整敌对生物的脚步声大小。",
+  "menu.pf.volume.passive_entities": "被动生物：%d%%",
+  "menu.pf.volume.passive_entities.tooltip": "调整动物的脚步声大小。",
+  "mod.presencefootsteps.name": "身临其境的脚步声",
+  "pf.default_sounds.missing": "未检测到音效包。请在资源包界面启用 %s。"
+}

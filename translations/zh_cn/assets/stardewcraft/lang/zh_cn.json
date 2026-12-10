@@ -1,0 +1,10 @@
+{
+  "_comment_events": "=== 过场事件对话（无 $q/$r） ===",
+  "_comment_tv": "========== 电视系统 ==========",
+  "_comment_tv_cooking_desc": "===== 烹饪介绍（来自 Tv_CookingChannel） =====",
+  "_comment_tv_tips": "===== 小贴士频道（来自 Tv_TipChannel，键 = daysPlayed % 224） =====",
+  "stardewcraft.casino.calico_jack.title": "卡利科二十一点",
+  "stardewcraft.casino.slots.title": "老虎机",
+  "stardewcraft.festival.summer11.dialogue.dwarf_y2": "你说上面在下雨？*倒吸一口气*#$e#雨啊……对我们来说，那简直是传说。有些矮人活了一辈子都没见过雨。",
+  "stardewcraft.festival.summer28.dialogue.dwarf_y2": "你说上面在下雨？*倒吸一口气*#$e#雨啊……对我们来说，那简直是传说。有些矮人活了一辈子都没见过雨。"
+}

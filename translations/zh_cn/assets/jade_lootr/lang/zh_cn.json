@@ -1,0 +1,7 @@
+{
+  "tooltip.jade_lootr.looted": "已搜刮",
+  "tooltip.jade_lootr.opened": "曾经打开过",
+  "tooltip.jade_lootr.restock": "%s 后补充战利品",
+  "tooltip.jade_lootr.restock_ready": "可补充战利品",
+  "tooltip.jade_lootr.unopened": "你尚未打开"
+}

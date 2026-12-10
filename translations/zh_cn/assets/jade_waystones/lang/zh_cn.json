@@ -1,0 +1,7 @@
+{
+  "tooltip.jade_waystones.discovered": "已发现",
+  "tooltip.jade_waystones.visibility.activation": "需要发现后才能使用",
+  "tooltip.jade_waystones.visibility.global": "全局",
+  "tooltip.jade_waystones.visibility.shard_only": "仅限同一分片",
+  "tooltip.jade_waystones.visibility.team": "队伍"
+}

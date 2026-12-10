@@ -22,6 +22,8 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 
 服务端安装脚本给新建的 `server.properties` 写入 `difficulty=normal`，已有实例需自行确认这一项；内测服已改为普通。移除 Moonlight 后，睡眠跳过夜晚的比例、Millager 野外戍民巡逻队和 Promaid 殉道坛生成沿用原版及各模组自身的默认值，已有世界保留这几项的存档值。
 
+进服时服务器会提示下载补充汉化包，接受后自动下载并启用，拒绝也能正常进服。这个包补上 144 个命名空间中 I18n 和其他汉化包都没有的 9,284 条简体中文，不覆盖已有译文。约 2,400 条合并自 CFPA 待合并 PR 和其他整合包的公开汉化，其余由本整合包自行翻译。包以 CC BY-NC-SA 4.0 发布，来源和许可见 [CREDITS](translations/zh_cn/CREDITS.md)。源文件在 `translations/zh_cn/`，单人游戏不会自动加载，需要时可从 Release 下载 `*-zh_cn-*.zip` 放进 `resourcepacks/`。
+
 单人和专服新世界默认开启命令成功提示。Super Powers 1.72.1 加载时会在没有启用其计分板开关的情况下关闭 `sendCommandFeedback`。双端预置会为尚未设置开关的世界启用提示一次，已有开关值继续生效。
 
 资源包从下到上依次为 Serilum Mod Translations（Collective 在非英文语言下联网下载的 Serilum 模组译文。原版读取启用列表时这个包还没下载，会把它从列表里删掉，所以整合包预置了它的 `data/serilum/translations/pack.mcmeta`，让它从首次启动起就处于启用状态。首次下载的译文要按 F3+T 或重启后才显示）、模组自带包、Stay True、机械动力附属汉化、Modded Swords x Punchy!、Hyper Punchy、Punchy Swimming Fix、Drigo 3D Lanterns、Just 3D Potions、Animated 3D Wind Charge、Fresh End Crystal、Itemed arrows、Waystones 材质、I18n 汉化、钠汉化、Explorer's Compass 结构汉化。Punchy Swimming Fix 只标了 1.21.9 以后的包格式，内容只有 Punchy 的动作文件；它和结构汉化一样预设为「不兼容仍启用」。
@@ -58,8 +60,9 @@ python3 -B verify_pack.py pack.lock.json server "$SERVER_INSTANCE"
 
 ## 构建与发布
 
-- 推送到 `main` 且改了 `pack.lock.json`、`overrides/`、`licenses/`、`tools/`、`verify_pack.py` 或 `.github/workflows/release.yml` 时，GitHub Actions 重新构建并更新滚动的 `latest` Release。推送 `v*` 标签会生成对应版本的 Release，也可以手动触发。
+- 推送到 `main` 且改了 `pack.lock.json`、`overrides/`、`translations/`、`licenses/`、`tools/`、`verify_pack.py` 或 `.github/workflows/release.yml` 时，GitHub Actions 重新构建并更新滚动的 `latest` Release。推送 `v*` 标签会生成对应版本的 Release，也可以手动触发。
 - 本地构建用 `python3 -B tools/build_release.py`，产物在 `dist/`。
+- 补充汉化包随 Release 单独发布，文件名为 `modpack-neoforge-1.21.1-zh_cn-<SHA-1 前 12 位>.zip`。发布更新时保留旧汉化包，已有服务器配置仍可下载原版本。
 - 发布前运行 `python3 -B -m unittest discover -s tests`。当前服务端 ZIP 已在空目录用 Java 21 安装，成功下载并校验全部 206 个 JAR，FTA 预设与仓库一致。
 - Release 附带版本号的客户端 `.mrpack`、服务端 ZIP 和 Heracles 补丁 JAR，补丁的 MIT 许可证在 Release 正文。其余模组使用官方下载地址。Modrinth 条目核对官方 SHA-1 和 SHA-512，CurseForge 条目记录文件 ID、CDN 地址和下载样本的 SHA-512。
 - `main` 的 `latest` Release 额外提供固定文件名 `modpack-neoforge-1.21.1.mrpack`，内容与同次构建的带版本号附件完全相同。更新 Release 时清理旧整合包附件，保留旧包引用的补丁 JAR。[下载最新发布的客户端整合包](https://github.com/p33333333333333l/modpack-neoforge-1.21.1/releases/download/latest/modpack-neoforge-1.21.1.mrpack)
@@ -70,6 +73,7 @@ python3 -B verify_pack.py pack.lock.json server "$SERVER_INSTANCE"
 ## 服务器维护
 
 - 改配装前先冷备世界和 Vouch 数据。
+- 汉化包更新发布后，用新版服务端 ZIP 重新运行 `install_server.py`，或手动更新 `server.properties` 中的 `resource-pack`、`resource-pack-sha1`、`require-resource-pack` 和 `resource-pack-prompt`，然后重启服务器。
 - rcon 平时关闭，需要时临时打开，用完关闭并重启。
 - 已有世界要恢复命令成功提示，由有命令权限的玩家先运行 `/scoreboard players set sendCommandFeedback svm_ep.gamerule 1`，再运行 `/gamerule sendCommandFeedback true`。这样 Super Powers 下次加载时也会保留提示。
 - 专服冒烟测试通过条件为到达 `Done`、进程存活、状态查询有响应，执行 `stop` 后各维度保存并正常退出，`level.dat` 非空，日志无新增 `ERROR` 或 `FATAL`。已有的 `Unknown registry key` 用作日志对照基线。
@@ -147,6 +151,7 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 
 | 项目 | 决定 | 依据 |
 |---|---|---|
+| YuelingsPack 1.1（汉化资源包） | 不装 | 59 MB 中大部分是所属整合包的菜单背景图，对本包有用的只有 Create: Things and Misc 的译文。这部分改为合并 Miracles-Journey-I18N 的译文并自行补译，放进补充汉化包。 |
 | Moonlight 3.9.3 | 移除 | 用户决定，接受游戏规则默认值失效。删除后用隔离服务端实测：训练假人可召唤、受伤和清除，Civillis 只在日志里提示地图联动未启用。 |
 | Create Compatible Storage 2.14.0 | 随 Moonlight 移除 | 声明里 Moonlight 是可选，但构造时直接调用 Moonlight 注册接口，缺少时服务端启动失败（`NoClassDefFoundError: net/mehvahdjukaar/moonlight/api/platform/RegHelper`）。 |
 | MmmMmmMmmMmm（训练假人）和 Target Dummy Dependency Fix | 保留 | 用户认为训练假人重要。Fix 提供 Moonlight 兼容桩，假人不装 Moonlight 也能运行。 |
@@ -263,3 +268,4 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 13. **默认资源包**：用新构建的 `.mrpack` 新建一个实例，首次进主菜单时「选项 → 资源包」里已按预设顺序启用全部资源包，语言为简体中文，最大帧率为无限制，视场角为 100、界面尺寸为 5，多人游戏列表里有国内和海外两条丸子星线路，Explorer's Compass 结构汉化和 Punchy Swimming Fix 标为不兼容但仍启用；Punchy 资源包同开时游泳、末影水晶、灯笼、药水、风弹动作都正常；改几项视频设置和按键后用启动器更新同一实例，确认 `options.txt` 没有被预设覆盖。
 14. **Distant Horizons**：①用当前客户端清单（含 Colorwheel）开 Complementary Unbound 进世界，开关光影 3 次并切换维度，不出现 `DhApi$Delayed.configs` 报错，远景连续无大洞；②在 FTA 世界选 20 个点比较远景高度和走到该处的实际高度，90% 的点误差不超过 4 格；③专服两人进出后观察 30 分钟，DH 线程在全员退出 5 分钟后低于 1 核，否则改 `generation.plan DISABLED`，游玩 2 小时内存不持续上涨；④飞行器在 256 格外不被远景吞没，Chunky 预生成和 DH 生成先后运行都不崩，BlueMap 不缺块，用公开线路首次进服时远景能在合理时间内加载。
 15. **女仆自定义语音**：更新客户端并进服后，为女仆选 `felyne_cat`，互动确认播放猫叫。2026-12-10 用户在 `034a0f3` 客户端确认已生效。
+16. **补充汉化包**：语言为简体中文时进内测服，接受资源包提示后，「选项 → 资源包」顶部出现「整合包补充汉化」；Archeological、Hexalia、Punchy、Create: Things and Misc 的物品名和提示显示中文，原有 I18n 译文不变；拒绝提示也能进服。

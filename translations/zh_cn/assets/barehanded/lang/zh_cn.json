@@ -1,0 +1,5 @@
+{
+  "config.barehanded.option.rotationRebuildThreshold.tooltip": "旋转达到此角度（弧度）时重建约束枢轴，防止扭转。",
+  "config.barehanded.title": "Sable 徒手搬运",
+  "key.categories.barehanded": "徒手搬运"
+}

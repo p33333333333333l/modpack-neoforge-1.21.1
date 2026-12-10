@@ -1,0 +1,21 @@
+{
+  "biolith.command.describe.biome.moderner_beta": "Moderner Beta 生物群系： ",
+  "biolith.command.describe.biome.nearest": "最近： ",
+  "biolith.command.describe.biome.none": "（无）",
+  "biolith.command.describe.biome.replacement": "替换生物群系： ",
+  "biolith.command.describe.biome.scale": "尺度",
+  "biolith.command.describe.biome.sub": "选中的子生物群系： ",
+  "biolith.command.describe.biome.terrablender": "TerraBlender 生物群系： ",
+  "biolith.command.describe.biome.vanilla": "原版/数据包生物群系： ",
+  "biolith.command.describe.header": "生物群系参数",
+  "biolith.command.describe.nonPlayer": "命令执行者不是玩家，请提供实体或坐标。",
+  "biolith.command.describe.notOurs": "目标维度未受 Biolith 修改。",
+  "biolith.command.help": "命令选项：\n  §9/biolith help§r - Biolith 命令帮助\n  §9/biolith describe§r - 生物群系和噪声信息",
+  "biolith.command.help.describe": "§9/biolith describe [at (<entity>|<position>)]§r - 查看噪声及生物群系选择信息",
+  "biolith.command.help.missing": "§e指定的命令没有帮助信息。",
+  "biolith.command.hint": "§6（输入“§9/biolith help§6”查看命令帮助……）",
+  "biolith.world.minecraft.overworld": "主世界",
+  "biolith.world.minecraft.the_end": "末地",
+  "biolith.world.minecraft.the_nether": "下界",
+  "modmenu.descriptionTranslation.biolith": "Terraformers 的世界生成工具"
+}

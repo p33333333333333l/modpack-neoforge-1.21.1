@@ -1,0 +1,12 @@
+{
+  "creativetab.clockwork.title": "发条",
+  "entity.clockwork.clockwork_drill": "发条钻头",
+  "item.clockwork.broken_dragonfly_spawn_egg": "损坏的蜻蜓刷怪蛋",
+  "item.clockwork.clockwork_drill": "发条钻头",
+  "item.clockwork.clockwork_flamethrower": "火焰喷射器",
+  "item.clockwork.dragonfly_spawn_egg": "蜻蜓刷怪蛋",
+  "key.categories.clockwork": "发条",
+  "message.clockwork.broken_dragonfly": "需要消耗发条齿轮来修理损坏的蜻蜓。",
+  "message.clockwork.broken_drill": "需要消耗 %1$d 个发条齿轮%2$s 来修理发条钻头。",
+  "message.clockwork.broken_drill_repaired": "发条钻头修好了！"
+}

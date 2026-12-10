@@ -1,0 +1,6 @@
+{
+  "reterraforged.gui.enum.edgetype.perlin": "柏林噪声",
+  "reterraforged.gui.enum.edgetype.perlin2": "柏林噪声 2",
+  "reterraforged.gui.enum.edgetype.simplex": "单纯形噪声",
+  "reterraforged.gui.enum.edgetype.simplex2": "单纯形噪声 2"
+}

@@ -1,0 +1,4 @@
+{
+  "config.jade.plugin_jadeenchantmentinfo.enabled": "显示附魔信息",
+  "jadeenchantmentinfo.power": "附魔强度：%s"
+}

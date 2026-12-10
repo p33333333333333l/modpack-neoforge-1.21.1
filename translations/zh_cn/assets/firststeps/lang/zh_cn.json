@@ -1,0 +1,11 @@
+{
+  "firststeps.config.category.dungeons": "地牢与地下结构",
+  "firststeps.config.category.mod": "模组结构（%s）",
+  "firststeps.config.category.nature": "自然地标",
+  "firststeps.config.category.other": "其他结构",
+  "firststeps.config.category.ruins": "遗址与残迹",
+  "firststeps.config.category.settlements": "聚落与大型建筑",
+  "firststeps.config.category.temples": "神庙与纪念建筑",
+  "firststeps.config.category.towers": "塔楼与高耸建筑",
+  "firststeps.config.category.vanilla": "原版结构（Minecraft）"
+}

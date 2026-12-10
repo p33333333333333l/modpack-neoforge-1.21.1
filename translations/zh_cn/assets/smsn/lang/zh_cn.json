@@ -1,0 +1,13 @@
+{
+  "config.smsn.mixins": "Mixin 注入",
+  "config.smsn.qol": "体验优化",
+  "smsn.mod.ad_astra": "星际拓荒",
+  "smsn.mod.blueprint": "蓝图",
+  "smsn.mod.citadel": "堡垒",
+  "smsn.mod.immersivecaves": "沉浸洞穴",
+  "smsn.mod.iris": "Iris 光影",
+  "smsn.mod.kiwi": "Kiwi 库",
+  "smsn.mod.placebo": "安慰剂",
+  "smsn.mod.ribbits": "蛙鸣小镇",
+  "smsn.mod.tram_additions": "电车增补"
+}

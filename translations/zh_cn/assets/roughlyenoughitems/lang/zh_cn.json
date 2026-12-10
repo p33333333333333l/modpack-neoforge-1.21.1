@@ -1,0 +1,15 @@
+{
+  "config.rei.options.accessibility.inventory_search_darken_opacity": "暗色遮罩不透明度",
+  "config.rei.options.accessibility.inventory_search_darken_opacity.desc": "为不符合搜索条件的物品覆盖的暗色遮罩，其不透明度由此设置。",
+  "config.rei.options.accessibility.inventory_search_mode": "模式",
+  "config.rei.options.accessibility.inventory_search_mode.desc": "物品栏搜索可帮助你快速找到物品栏中的物品。\n双击搜索栏即可开关此功能。",
+  "config.rei.options.accessibility.inventory_search_opacity": "高亮不透明度",
+  "config.rei.options.accessibility.inventory_search_opacity.desc": "为符合搜索条件的物品覆盖的绿色遮罩，其不透明度由此设置。",
+  "config.rei.options.debug.display_registry_analysis": "显示注册情况分析",
+  "config.rei.options.debug.display_registry_analysis.desc": "按类别列出已注册的展示项。",
+  "config.rei.options.groups.accessibility.inventory_search": "物品栏搜索",
+  "text.auto_craft.move_items.yog": "引发 NullPointerException！！",
+  "text.rei.display_registry_analysis": "显示注册情况分析",
+  "text.rei.display_registry_analysis.displays": "%d 个展示项",
+  "text.rei.jei_compat.sub.stability": "§c§l（早期测试）"
+}

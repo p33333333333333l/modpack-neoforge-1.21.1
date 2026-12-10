@@ -1,0 +1,12 @@
+{
+  "createaerophysicsgantry.belt_wheel.axes_not_parallel": "带轮必须朝向同一方向",
+  "createaerophysicsgantry.belt_wheel.not_coplanar": "带轮必须处于同一平面",
+  "createaerophysicsgantry.belt_wheel.preview_ok": "点击连接（%s 格）",
+  "createaerophysicsgantry.ponder.belt_wheel_connecting.text_7": "带轮也可以跨动态模拟结构连接。",
+  "createaerophysicsgantry.ponder.belt_wheel_strain.header": "传送带的拉伸",
+  "createaerophysicsgantry.ponder.belt_wheel_strain.text_1": "传送带会记住连接时两个带轮的间距，并允许稍微拉长一点。",
+  "createaerophysicsgantry.ponder.belt_wheel_strain.text_2": "拉得越长，传送带就越红，直到即将断裂。",
+  "createaerophysicsgantry.ponder.belt_wheel_strain.text_3": "拉得太远，传送带就会断裂。",
+  "createaerophysicsgantry.ponder.belt_wheel_strain.text_4": "把带轮推近不会拉紧传送带。",
+  "createaerophysicsgantry.ponder.belt_wheel_strain.text_5": "在动态模拟结构上，拉长的传送带会把带轮往回拉。越接近断裂，拉力越大。"
+}

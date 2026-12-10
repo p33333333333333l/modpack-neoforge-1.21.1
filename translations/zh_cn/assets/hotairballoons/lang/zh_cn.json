@@ -1,0 +1,12 @@
+{
+  "advancements.hotairballoons.up_up_and_away.description": "驾驶热气球飞到高度 200 以上",
+  "advancements.hotairballoons.up_up_and_away.title": "扶摇直上",
+  "entity.hotairballoons.hot_air_balloon": "热气球",
+  "hotairballoons.hint.blocked": "吊篮上方有障碍物。",
+  "hotairballoons.hint.controls": "Space 点火上升，Ctrl 放气下降。燃烧器消耗物品栏里的煤炭或木材。",
+  "hotairballoons.hint.no_fuel": "燃料耗尽。请在物品栏中放入煤炭或木材，或手持燃料点击热气球。",
+  "hotairballoons.hint.no_room": "空间不足，热气球四周需要约三格空位。",
+  "item.hotairballoons.hot_air_balloon": "热气球",
+  "item.hotairballoons.hot_air_balloon.emblem": "徽饰：%s旗帜，%s种图案",
+  "item.hotairballoons.hot_air_balloon.look": "%s，带%s条纹"
+}

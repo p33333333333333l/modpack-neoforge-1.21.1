@@ -1,0 +1,22 @@
+{
+  "emojiful.midnightconfig.emojiAutocomplete": "自动补全表情",
+  "emojiful.midnightconfig.emojiReplacement": "替换简写表情",
+  "emojiful.midnightconfig.emojiSelector": "表情选择器",
+  "emojiful.midnightconfig.emojiTypes": "表情类型",
+  "emojiful.midnightconfig.enableLoadCustom": "加载 Emojiful 提供的自定义表情",
+  "emojiful.midnightconfig.enableLoadDatapack": "加载所加入服务器提供的数据包表情",
+  "emojiful.midnightconfig.enableLoadTwemoji": "加载 Twemoji",
+  "emojiful.midnightconfig.enableProfanityFilter": "启用后，粗俗用词会被替换为表情",
+  "emojiful.midnightconfig.enableRenderEmoji": "启用表情渲染",
+  "emojiful.midnightconfig.gifEmojis": "GIF 表情",
+  "emojiful.midnightconfig.loadCustom": "加载自定义表情",
+  "emojiful.midnightconfig.loadDatapack": "加载服务器数据包",
+  "emojiful.midnightconfig.loadGifEmojis": "加载动态表情。禁用后仅显示静态图像",
+  "emojiful.midnightconfig.loadTwemoji": "加载 Twitter、Discord 等平台使用的 Twemoji 表情",
+  "emojiful.midnightconfig.profanityFilter": "粗俗用词过滤",
+  "emojiful.midnightconfig.profanityFilterReplacement": "替换词",
+  "emojiful.midnightconfig.profanityFilterString": "用于替换过滤词的文本",
+  "emojiful.midnightconfig.renderEmoji": "表情渲染",
+  "emojiful.midnightconfig.shortEmojiReplacement": "将 :) 之类的简写替换为 :smile:，以便显示为表情",
+  "emojiful.midnightconfig.showEmojiSelector": "在聊天输入栏启用表情选择器"
+}

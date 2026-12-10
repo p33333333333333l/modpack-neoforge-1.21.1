@@ -1,0 +1,6 @@
+{
+  "fishermens_trap.configuration.chance": "概率",
+  "fishermens_trap.configuration.enable_full_stack_catch": "捕鱼笼一次捕获一整组",
+  "fishermens_trap.configuration.max_ticks": "最少刻数",
+  "fishermens_trap.configuration.min_ticks": "最多刻数"
+}

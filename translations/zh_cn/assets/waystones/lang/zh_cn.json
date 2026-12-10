@@ -1,0 +1,20 @@
+{
+  "block.waystones.mud_bricks_waystone": "泥泞传送石碑",
+  "block.waystones.prismarine_waystone": "海晶传送石碑",
+  "block.waystones.purpur_waystone": "紫珀传送石碑",
+  "block.waystones.red_nether_bricks_waystone": "下界传送石碑",
+  "chat.waystones.destination_out_of_bounds": "目的地在世界边界之外。",
+  "commands.waystones.cooldown.add.success.multiple": "已将冷却时间延长 %d 秒（冷却项：%s，涉及 %d 名玩家）",
+  "commands.waystones.cooldown.add.success.single": "已将冷却时间延长 %d 秒（冷却项：%s，玩家：%s）",
+  "commands.waystones.cooldown.set.success.multiple": "已将冷却项 %s 的冷却时间设为 %d 秒，涉及 %d 名玩家",
+  "commands.waystones.cooldown.set.success.single": "已将冷却项 %s 的冷却时间设为 %d 秒，玩家：%s",
+  "gui.waystones.manage_groups.limit_reached": "已达到分组上限",
+  "gui.waystones.manage_waystones.hide_waystone": "隐藏传送石碑",
+  "gui.waystones.manage_waystones.show_waystone": "显示传送石碑",
+  "waystones.configuration.general.allowEveryoneToManageGlobalWaystones": "允许所有人管理全局路径点",
+  "waystones.configuration.general.allowEveryoneToManageGlobalWaystones.tooltip": "设为 true 后，所有人都可以管理全局路径点。",
+  "waystones.configuration.general.warpPlateCooldownTime": "传送石盘冷却时间",
+  "waystones.configuration.general.warpPlateCooldownTime.tooltip": "实体离开目标传送石盘后，必须经过多少刻才能再次从同一传送石盘传送。",
+  "waystones.configuration.teleports.enableDurability": "启用耐久损耗",
+  "waystones.configuration.teleports.enableDurability.tooltip": "设为 false 时，传送石不再损失耐久度。"
+}

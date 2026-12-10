@@ -1,0 +1,12 @@
+{
+  "block.linearbearingsfix.example_block": "示例方块",
+  "item.linearbearingsfix.example_item": "示例物品",
+  "itemGroup.linearbearingsfix": "示例模组标签页",
+  "linearbearingsfix.configuration.items": "物品列表",
+  "linearbearingsfix.configuration.logDirtBlock": "将泥土方块写入日志",
+  "linearbearingsfix.configuration.magicNumber": "魔法数",
+  "linearbearingsfix.configuration.magicNumberIntroduction": "魔法数说明",
+  "linearbearingsfix.configuration.section.linearbearingsfix.common.toml": "线性轴承修复配置",
+  "linearbearingsfix.configuration.section.linearbearingsfix.common.toml.title": "线性轴承修复配置",
+  "linearbearingsfix.configuration.title": "线性轴承修复配置"
+}

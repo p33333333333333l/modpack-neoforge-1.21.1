@@ -1,0 +1,23 @@
+{
+  "creeperfireworks.configuration.colors.description": "烟花使用的颜色。请使用十六进制颜色值。",
+  "creeperfireworks.configuration.colors.name": "烟花颜色",
+  "creeperfireworks.configuration.disableblockdamage.description": "设为 true/on 后，苦力怕爆炸不会破坏方块。",
+  "creeperfireworks.configuration.disableblockdamage.name": "禁止破坏方块",
+  "creeperfireworks.configuration.disableitemdamage.description": "设为 true/on 后，苦力怕爆炸不会摧毁掉落物。",
+  "creeperfireworks.configuration.disableitemdamage.name": "保护掉落物",
+  "creeperfireworks.configuration.fireworkschance.description": "苦力怕爆炸后触发烟花的概率。",
+  "creeperfireworks.configuration.fireworkschance.name": "烟花触发概率",
+  "creeperfireworks.configuration.fireworksflicker.description": "设置烟花是否显示原版烟花的闪烁效果。",
+  "creeperfireworks.configuration.fireworksflicker.name": "烟花闪烁",
+  "creeperfireworks.configuration.fireworksheight.description": "烟花在苦力怕上方爆炸的高度。",
+  "creeperfireworks.configuration.fireworksheight.name": "烟花爆炸高度",
+  "creeperfireworks.configuration.fireworksshape.description": "设置烟花爆炸时使用的原版形状。",
+  "creeperfireworks.configuration.fireworksshape.name": "烟花形状",
+  "creeperfireworks.configuration.fireworkstrail.description": "设置烟花是否显示原版烟花的踪迹效果。",
+  "creeperfireworks.configuration.fireworkstrail.name": "烟花踪迹",
+  "creeperfireworks.configuration.general.description": "设置苦力怕与世界交互的各项功能。",
+  "creeperfireworks.configuration.general.name": "常规设置",
+  "creeperfireworks.configuration.title": "苦力怕烟花",
+  "creeperfireworks.configuration.visuals.description": "设置苦力怕爆炸时烟花的渲染效果。",
+  "creeperfireworks.configuration.visuals.name": "渲染设置"
+}

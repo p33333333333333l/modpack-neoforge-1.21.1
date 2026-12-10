@@ -1,0 +1,8 @@
+{
+  "key.categories.ponderer": "思索编辑器",
+  "ponderer.ui.ai_config.api_key": "API 密钥",
+  "ponderer.ui.ai_config.wire_api.anthropic": "Anthropic 消息",
+  "ponderer.ui.ai_config.wire_api.chat": "聊天补全",
+  "ponderer.ui.ai_config.wire_api.responses": "响应",
+  "ponderer.ui.mod_name": "思索编辑器"
+}

@@ -1,0 +1,8 @@
+{
+  "config.fragmentum.anyReloadWrapper": "%s\n\n§6⚠ 此选项需要重新加载世界或执行 /reload 命令才能生效！",
+  "config.fragmentum.format.blocks": "%s 个方块",
+  "config.fragmentum.format.chunks": "%s 个区块",
+  "config.fragmentum.format.minutes": "%s 分钟",
+  "config.fragmentum.format.seconds": "%s 秒",
+  "config.fragmentum.worldReloadWrapper": "%s\n\n§6⚠ 此选项需要重新加载世界才能生效！"
+}

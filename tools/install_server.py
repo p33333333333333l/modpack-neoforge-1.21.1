@@ -2,8 +2,10 @@
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 import hashlib
 from http.client import HTTPException
+import json
 import os
 from pathlib import Path
 import re
@@ -173,6 +175,19 @@ def plan_overrides(instance):
     return files
 
 
+@contextmanager
+def atomic_output(target, mode):
+    with tempfile.TemporaryDirectory(dir=target.parent) as directory:
+        pending = Path(directory) / target.name
+        with pending.open("wb") as output:
+            yield output
+            if mode is not None and os.name == "posix":
+                os.fchmod(output.fileno(), mode & 0o777)
+            output.flush()
+            os.fsync(output.fileno())
+        pending.replace(target)
+
+
 def apply_overrides(instance, files, force):
     for source, target in files:
         target = instance_path(instance, target.relative_to(instance))
@@ -181,15 +196,110 @@ def apply_overrides(instance, files, force):
             print(f"Kept existing {target.relative_to(instance)}")
             continue
         target.parent.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory(dir=target.parent) as directory:
-            pending = Path(directory) / target.name
-            with source.open("rb") as stream, pending.open("wb") as output:
-                shutil.copyfileobj(stream, output)
-                if mode is not None and os.name == "posix":
-                    os.fchmod(output.fileno(), mode & 0o777)
-                output.flush()
-                os.fsync(output.fileno())
-            pending.replace(target)
+        with source.open("rb") as stream, atomic_output(target, mode) as output:
+            shutil.copyfileobj(stream, output)
+
+
+DEFAULT_SERVER_PROPERTIES = b"level-type=minecraft:normal\nlevel-name=world\ndifficulty=normal\n"
+RESOURCE_PACK_PROMPT = {"text": "整合包补充汉化，接受后显示中文"}
+
+
+def resource_pack_properties():
+    path = BUNDLE / "server-resource-pack.json"
+    if regular_file_mode(path) is None:
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if (not isinstance(data, dict) or not isinstance(data.get("url"), str) or not data["url"]
+            or not isinstance(data.get("sha1"), str) or not re.fullmatch(r"[0-9a-f]{40}", data["sha1"])):
+        raise ValueError(f"invalid resource pack URL or SHA-1 in {path.name}")
+    return {
+        "resource-pack": data["url"],
+        "resource-pack-sha1": data["sha1"],
+        "require-resource-pack": "false",
+        "resource-pack-prompt": json.dumps(RESOURCE_PACK_PROMPT, ensure_ascii=False, separators=(",", ":")),
+    }
+
+
+def escape_property(value):
+    # Java's Unicode escapes represent UTF-16 code units, including surrogate pairs.
+    encoded = value.encode("utf-16-be")
+    result = []
+    for index in range(0, len(encoded), 2):
+        code = (encoded[index] << 8) | encoded[index + 1]
+        char = chr(code)
+        if not 32 <= code <= 126:
+            result.append(f"\\u{code:04x}")
+        elif char in "\\:=#!" or (index == 0 and char == " "):
+            result.append("\\" + char)
+        else:
+            result.append(char)
+    return "".join(result).encode("ascii")
+
+
+def property_records(text):
+    """Yield raw bytes, logical key, last line ending and unfinished continuation."""
+    lines = iter(re.findall(rb"([^\r\n]*)(\r\n|\r|\n)|([^\r\n]+)\Z", text))
+    for body, ending, tail in lines:
+        body = body or tail
+        raw = [body + ending]
+        logical = body.lstrip(b" \t\f")
+        if not logical or logical.startswith((b"#", b"!")):
+            yield raw[0], None, ending, False
+            continue
+        continued = (len(body) - len(body.rstrip(b"\\"))) % 2
+        while continued:
+            logical = logical[:-1]
+            next_line = next(lines, None)
+            if next_line is None:
+                break
+            body, ending, tail = next_line
+            body = body or tail
+            raw.append(body + ending)
+            logical += body.lstrip(b" \t\f")
+            continued = (len(body) - len(body.rstrip(b"\\"))) % 2
+        match = re.match(rb"(?:\\.|[^\\ \t\f:=])+", logical)
+        key = None
+        if match:
+            escapes = {"t": "\t", "n": "\n", "r": "\r", "f": "\f", "u": "\0"}
+            key = re.sub(r"\\(?:u([0-9a-fA-F]{4})|(.))",
+                         lambda item: chr(int(item[1], 16)) if item[1] else escapes.get(item[2], item[2]),
+                         match[0].decode("latin-1"))
+        yield b"".join(raw), key, ending, bool(continued)
+
+
+def update_server_properties(path, values):
+    mode = regular_file_mode(path)
+    if mode is not None and not values:
+        return
+    text = path.read_bytes() if mode is not None else DEFAULT_SERVER_PROPERTIES
+    entries = {key: key.encode("ascii") + b"=" + escape_property(value) for key, value in values.items()}
+    parts, seen, updated = [], set(), set()
+    continued = False
+    for raw, key, ending, continued in property_records(text):
+        if key in entries:
+            seen.add(key)
+            replacement = entries[key] + ending
+            if replacement != raw:
+                updated.add(key)
+            raw = replacement
+            continued = False
+        parts.append(raw)
+    missing = [key for key in entries if key not in seen]
+    if missing:
+        first_newline = re.search(rb"\r\n|\r|\n", text)
+        newline = first_newline[0] if first_newline else b"\n"
+        if parts and not parts[-1].endswith((b"\n", b"\r")):
+            parts.append(newline)
+        if continued:
+            parts.append(ending or newline)
+        parts.extend(entries[key] + newline for key in missing)
+    if mode is None or missing or updated:
+        with atomic_output(path, mode) as output:
+            output.write(b"".join(parts))
+        if updated:
+            print(f"Updated {', '.join(key for key in entries if key in updated)} in {path.name}")
+        if missing:
+            print(f"Added {', '.join(missing)} to {path.name}")
 
 
 def check_mod_targets(instance, mods, expected):
@@ -221,14 +331,18 @@ JVM_ARGS = ("-Dcountryroads.scanThreads=3", "-Dcountryroads.deferAll=true")
 
 
 def ensure_jvm_args(path):
-    regular_file_mode(path)
-    text = path.read_text(encoding="utf-8") if path.exists() else ""
+    mode = regular_file_mode(path)
+    text = path.read_bytes() if mode is not None else b""
     present = {line.strip() for line in text.splitlines()}
-    missing = [arg for arg in JVM_ARGS if arg not in present]
+    missing = [arg for arg in JVM_ARGS if arg.encode("ascii") not in present]
     if missing:
-        if text and not text.endswith("\n"):
-            text += "\n"
-        path.write_text(text + "".join(f"{arg}\n" for arg in missing), encoding="utf-8")
+        newline = b"\r\n" if b"\r\n" in text else b"\n"
+        with atomic_output(path, mode) as output:
+            output.write(text)
+            if text and not text.endswith((b"\n", b"\r")):
+                output.write(newline)
+            for arg in missing:
+                output.write(arg.encode("ascii") + newline)
         print(f"Added {' '.join(missing)} to {path.name}")
 
 
@@ -241,6 +355,8 @@ def install(args):
     check_mod_targets(instance, mods, expected)
     overrides = plan_overrides(instance)
     regular_file_mode(instance_path(instance, "server.properties"))
+    pack_properties = resource_pack_properties()
+    regular_file_mode(instance_path(instance, "user_jvm_args.txt"))
     if args.accept_eula:
         regular_file_mode(instance_path(instance, "eula.txt"))
     mods.mkdir(parents=True, exist_ok=True)
@@ -250,10 +366,7 @@ def install(args):
     print(f"Checked {len(fetched)} downloadable server JAR(s)")
     apply_overrides(instance, overrides, args.force)
     ensure_jvm_args(instance_path(instance, "user_jvm_args.txt"))
-    properties = instance_path(instance, "server.properties")
-    if not properties.exists():
-        with properties.open("x", encoding="utf-8") as stream:
-            stream.write("level-type=minecraft:normal\nlevel-name=world\ndifficulty=normal\n")
+    update_server_properties(instance_path(instance, "server.properties"), pack_properties)
 
     manual = {path for path, entry in expected.items() if entry["source"] is None}
     errors = verify(instance, expected)

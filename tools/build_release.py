@@ -1,6 +1,7 @@
 """Build client and server release assets without bundling mod JARs."""
 
 from collections import Counter
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -10,9 +11,12 @@ import sys
 import tempfile
 import shutil
 from urllib.parse import urlsplit
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from install_server import fetch_mods
+if __package__:
+    from .install_server import GITHUB_PREFIX, fetch_mods
+else:
+    from install_server import GITHUB_PREFIX, fetch_mods
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -56,6 +60,42 @@ def add_overrides(archive, side, prefix):
             archive.write(path, f"{prefix}/{path.relative_to(root).as_posix()}")
 
 
+def build_translation_pack(root, staging):
+    if not root.is_dir() or root.resolve() != root.absolute():
+        raise ValueError(f"missing or symlinked translation directory: {root}")
+    if not (root / "pack.mcmeta").is_file():
+        raise ValueError(f"missing pack.mcmeta in {root}")
+    paths = sorted(root.rglob("*"), key=lambda path: path.relative_to(root).as_posix())
+    pending = staging / "zh_cn.zip"
+    with ZipFile(pending, "w", ZIP_DEFLATED) as archive:
+        for path in paths:
+            relative = path.relative_to(root)
+            if path.is_symlink():
+                raise ValueError(f"symlink in translation pack: {relative}")
+            if any(part.startswith(".") for part in relative.parts) or path.is_dir():
+                continue
+            if not path.is_file():
+                raise ValueError(f"not a regular file in translation pack: {relative}")
+            is_lang = path.parent.name == "lang" and path.suffix == ".json"
+            if is_lang or relative.as_posix() == "pack.mcmeta":
+                data = json.loads(path.read_text(encoding="utf-8"))
+                if is_lang and (not isinstance(data, dict)
+                                or any(not isinstance(value, str) for value in data.values())):
+                    raise ValueError(f"{relative}: expected a JSON object of string values")
+                content = json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+            else:
+                content = path.read_bytes()
+            info = ZipInfo(relative.as_posix(), (1980, 1, 1, 0, 0, 0))
+            info.create_system = 3  # Unix, even on Windows
+            info.external_attr = 0o100644 << 16
+            archive.writestr(info, content, compress_type=ZIP_DEFLATED)
+    sha1 = hashlib.sha1(pending.read_bytes()).hexdigest()
+    asset = f"{SLUG}-zh_cn-{sha1[:12]}.zip"
+    pending.replace(staging / asset)
+    tag = os.environ["GITHUB_REF_NAME"] if os.environ.get("GITHUB_REF_TYPE") == "tag" else "latest"
+    return {"url": f"https://github.com{GITHUB_PREFIX}{tag}/{asset}", "sha1": sha1, "asset": asset}
+
+
 def make_index(entries, downloads, baseline, version):
     index = {
         "formatVersion": 1,
@@ -87,7 +127,7 @@ def self_hosted(entries):
             if entry["source"] is not None and entry["source"].get("provider") == "github"]
 
 
-def release_notes(entries, baseline, version, client_asset, server_asset):
+def release_notes(entries, baseline, version, client_asset, server_asset, translation_pack):
     packs = [entry for entry in entries if not entry["path"].startswith("mods/")]
     jars = [entry for entry in entries if entry["path"].startswith("mods/")]
     counts = Counter(entry["side"] for entry in jars)
@@ -102,10 +142,12 @@ def release_notes(entries, baseline, version, client_asset, server_asset):
         total = counts[side] + counts["both"]
         missing = manual_counts[side] + manual_counts["both"]
         lines.append(f"| {'客户端' if side == 'client' else '服务端'} | {total} | {total - missing} | {missing} |")
-    lines += ["", "客户端另含资源包、光影包和数据包。新实例由 Configured Defaults 写入预设的 `options.txt` 来默认启用资源包，实例里已有 `options.txt` 时不会覆盖；光影包要在视频设置里手动打开；"
-              "数据包在单人新建世界时从「更多 → 数据包」拖入，联机以服务器世界为准：", ""]
+    lines += ["", "新实例默认启用预设的资源包和 Complementary Unbound 光影。光影可在「视频设置 → 光影包」关闭。"
+              "单人新建世界时，从「更多 → 数据包」拖入数据包。联机以服务器世界为准。", ""]
     lines += [f"- `{entry['path']}`（{entry['version']}）" for entry in packs]
     lines.append(f"- `datapacks/{Path(SERVER_PRESET).name}`（FTA 地形预设）")
+    lines.append(f"- `{translation_pack['asset']}`（SHA-1 `{translation_pack['sha1']}`）。"
+                 "服务端会推送此补充汉化包，玩家可选择接受。")
     lines += ["", "## 手动安装", ""]
     if not manual:
         lines.append("本版本无需手动补装锁定文件。")
@@ -163,6 +205,7 @@ def build():
     DIST.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=DIST) as directory:
         staging = Path(directory)
+        translation_pack = build_translation_pack(ROOT / "translations" / "zh_cn", staging)
         with ZipFile(staging / client_asset, "w", ZIP_DEFLATED) as archive:
             archive.writestr("modrinth.index.json", json.dumps(index, indent=2, ensure_ascii=False) + "\n")
             add_overrides(archive, "client", "overrides")
@@ -174,13 +217,14 @@ def build():
             archive.write(lock, "pack.lock.json")
             archive.write(ROOT / "verify_pack.py", "verify_pack.py")
             add_overrides(archive, "server", "overrides/server")
+            archive.writestr("server-resource-pack.json", json.dumps(translation_pack, indent=2) + "\n")
         (staging / notes_asset).write_text(
-            release_notes(entries, BASELINE, version, client_asset, server_asset), encoding="utf-8")
+            release_notes(entries, BASELINE, version, client_asset, server_asset, translation_pack), encoding="utf-8")
         extra = []
         for entry, asset in self_hosted(entries):
             shutil.copyfile(CACHE / entry["sha256"].lower(), staging / asset)
             extra.append(asset)
-        for name in (client_asset, server_asset, notes_asset, *dict.fromkeys(extra)):
+        for name in (client_asset, server_asset, notes_asset, translation_pack["asset"], *dict.fromkeys(extra)):
             (staging / name).replace(DIST / name)
             print(f"dist/{name}")
     return 0

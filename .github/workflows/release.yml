@@ -7,6 +7,7 @@ name: Build and publish pack releases
     paths:
       - pack.lock.json
       - 'overrides/**'
+      - 'translations/**'
       - 'licenses/**'
       - 'tools/**'
       - verify_pack.py
@@ -40,11 +41,12 @@ jobs:
           shopt -s nullglob
           client=(dist/*.mrpack)
           server=(dist/*-server-*.zip)
-          [[ ${#client[@]} -eq 1 && ${#server[@]} -eq 1 ]]
+          translation=(dist/*-zh_cn-*.zip)
+          [[ ${#client[@]} -eq 1 && ${#server[@]} -eq 1 && ${#translation[@]} -eq 1 ]]
           notes=dist/RELEASE_NOTES.md
           # RELEASE_NOTES.md becomes the release body, not an asset.
           extras=(dist/*.jar)
-          assets=("${client[0]}" "${server[0]}" "${extras[@]}")
+          assets=("${client[0]}" "${server[0]}" "${translation[0]}" "${extras[@]}")
           commit=$(git rev-parse HEAD)
 
           if [[ "$GITHUB_REF_TYPE" == tag ]]; then
@@ -92,10 +94,10 @@ jobs:
           fi
           gh release edit "$tag" --title "$title" --notes-file "$notes" "${edit_options[@]}"
 
-          # Retain patch JAR URLs used by older packs.
+          # Retain URLs used by older packs and server configurations.
           declare -A keep=()
           for asset in "${assets[@]}"; do keep["${asset##*/}"]=1; done
           asset_names=$(gh release view "$tag" --json assets --jq '.assets[].name')
           while IFS= read -r name; do
-            [[ -z "$name" || "$name" == *.jar || -n "${keep[$name]:-}" ]] || gh release delete-asset "$tag" "$name" --yes
+            [[ -z "$name" || "$name" == *.jar || "$name" == *-zh_cn-*.zip || -n "${keep[$name]:-}" ]] || gh release delete-asset "$tag" "$name" --yes
           done <<< "$asset_names"

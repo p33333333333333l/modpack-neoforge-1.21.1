@@ -1,0 +1,10 @@
+{
+  "entity.create_sa.lifted_block": "抬起的方块",
+  "item.create_sa.chains.description_0": "同性恋",
+  "item.create_sa.curios_jetpack": "背部喷气背包",
+  "item.create_sa.incomplete_curios_jetpack": "未完成的背部喷气背包",
+  "item_desc.curios_jetpack.desc": "更轻便的§d蒸汽§5喷气背包，装备在§dCurios 的背部饰品栏§5，腾出胸甲栏。使用§d水§5和§d燃料§5。可用§d储罐§5补给，也可将背包放在副手，丢出煤炭、木材或水桶来补给。",
+  "item_desc.curios_jetpack.slot": "§8装备在 Curios 的背部饰品栏",
+  "message.create_sa.only_one_jetpack": "只能装备一个喷气背包",
+  "tooltip.create_sa.enchantment_disabled": "[已禁用]"
+}

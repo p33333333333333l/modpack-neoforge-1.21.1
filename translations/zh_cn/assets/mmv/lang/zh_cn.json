@@ -1,0 +1,21 @@
+{
+  "advancements.mmv.all_villages.description": "发现全部三个失落村庄",
+  "advancements.mmv.all_villages.title": "终于找齐了",
+  "advancements.mmv.church.description": "打开黑森林村庄教堂里的箱子",
+  "advancements.mmv.church.title": "教堂长椅，咻咻！",
+  "advancements.mmv.dark_forest_village.description": "发现一座黑森林村庄",
+  "advancements.mmv.dark_forest_village.title": "不见天日",
+  "advancements.mmv.jungle_village.description": "发现一座丛林村庄",
+  "advancements.mmv.jungle_village.title": "丛林叮当响",
+  "advancements.mmv.root.description": "发现一座穆格的失落村庄",
+  "advancements.mmv.root.title": "穆格的失落村庄",
+  "advancements.mmv.swamp_village.description": "发现一座沼泽村庄",
+  "advancements.mmv.swamp_village.title": "沼泽寻常事",
+  "filled_map.mmv.dark_forest_village_map": "黑森林村庄地图",
+  "filled_map.mmv.jungle_village_map": "丛林村庄地图",
+  "filled_map.mmv.swamp_village_map": "沼泽村庄地图",
+  "mmv.releases": "GitHub 发布页",
+  "modmenu.descriptionTranslation.mmv": "穆格的失落村庄为丛林和沼泽生物群系添加了原版风格的村庄。我们尽量还原 Mojang 若亲手制作这些村庄时可能采用的设计。",
+  "modmenu.nameTranslation.mmv": "MMV - 穆格的失落村庄",
+  "modmenu.summaryTranslation.mmv": "为丛林和沼泽添加贴近原版风格的村庄。"
+}

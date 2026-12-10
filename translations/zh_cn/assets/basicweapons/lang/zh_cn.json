@@ -1,0 +1,13 @@
+{
+  "config.basicweapons.enable_loot_table_population": "将武器加入原版战利品表",
+  "config.basicweapons.enable_mob_weapon_equipment": "允许生物装备武器",
+  "item.basicweapons.bronze_pike": "青铜长矛",
+  "item.basicweapons.copper_pike": "铜长矛",
+  "item.basicweapons.diamond_pike": "钻石长矛",
+  "item.basicweapons.golden_pike": "金长矛",
+  "item.basicweapons.iron_pike": "铁长矛",
+  "item.basicweapons.netherite_pike": "下界合金长矛",
+  "item.basicweapons.stone_pike": "石长矛",
+  "item.basicweapons.tin_pike": "锡长矛",
+  "item.basicweapons.wooden_pike": "木长矛"
+}

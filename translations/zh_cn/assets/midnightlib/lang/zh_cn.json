@@ -1,0 +1,6 @@
+{
+  "midnightconfig.action.color_chooser": "打开颜色选择器",
+  "midnightconfig.action.file_chooser": "打开文件选择器",
+  "midnightconfig.action.list_index": "正在编辑列表中索引为 %s 的条目",
+  "midnightlib.wiki": "维基"
+}

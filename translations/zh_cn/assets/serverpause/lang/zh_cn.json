@@ -1,0 +1,6 @@
+{
+  "config.serverpause.prop.commandPermissionLevel.desc": "使用多人服务器暂停模组的管理员命令所需的权限等级",
+  "config.serverpause.prop.commandPermissionLevel.name": "命令权限等级",
+  "config.serverpause.prop.disabledCompatibilities.desc": "若开启下列模组的兼容功能后出现错误，可在此禁用相应功能。可填写：valkyrienSkies",
+  "config.serverpause.prop.disabledCompatibilities.name": "已禁用的模组兼容功能"
+}

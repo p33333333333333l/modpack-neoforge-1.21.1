@@ -1,0 +1,6 @@
+{
+  "ssrd.warning.both": "%1$s 和 %2$s",
+  "ssrd.warning.dh_hooks_off": "SSRD：Distant Horizons %1$s 与 SSRD %2$s 不兼容（错误：%3$s 已禁用）。渲染可能异常，远处的子世界可能逐渐消失，或穿过 LOD 地形显示。请检查 SSRD 和 Distant Horizons 是否有更新。",
+  "ssrd.warning.hook.fade": "淡出修复",
+  "ssrd.warning.hook.projection": "LOD 深度修复"
+}

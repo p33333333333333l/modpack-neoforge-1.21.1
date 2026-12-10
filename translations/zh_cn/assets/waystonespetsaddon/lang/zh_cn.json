@@ -1,0 +1,17 @@
+{
+  "gui.waystonespetsaddon.block_away": "相距 %s 格",
+  "gui.waystonespetsaddon.blocks_away": "相距 %s 格",
+  "gui.waystonespetsaddon.follows": "跟随",
+  "gui.waystonespetsaddon.follows.tooltip": "使用传送石碑时会随你传送。",
+  "gui.waystonespetsaddon.loading": "正在寻找你的宠物……",
+  "gui.waystonespetsaddon.no_pets": "附近没有能随你传送的宠物。",
+  "gui.waystonespetsaddon.no_response": "服务器没有响应。服务器上安装了传送石碑宠物扩展吗？",
+  "gui.waystonespetsaddon.pet_selection": "宠物",
+  "gui.waystonespetsaddon.pet_selection.subtitle": "显示 %s 格内的宠物，最多可带 %s 只一起传送。",
+  "gui.waystonespetsaddon.pets_button": "宠物",
+  "gui.waystonespetsaddon.pets_button.tooltip": "选择要随你传送的宠物",
+  "gui.waystonespetsaddon.sitting": "坐下",
+  "gui.waystonespetsaddon.sitting_stays": "已坐下，不会传送",
+  "gui.waystonespetsaddon.stays": "留在原地",
+  "gui.waystonespetsaddon.stays.tooltip": "使用传送石碑时会坐下留在原地。"
+}

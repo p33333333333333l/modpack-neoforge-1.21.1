@@ -1,0 +1,10 @@
+{
+  "argument.sable.cannot_find_sub_level": "找不到子世界",
+  "argument.sable.invalid_selector": "无效的子世界选择器",
+  "argument.sable.invalid_uuid": "无效的 UUID",
+  "commands.sable.forceload.add.count": "已为 %s 个子世界添加强制加载票据",
+  "commands.sable.forceload.query.count": "共找到 %s 张强制加载票据，涉及 %s 个子世界，所在维度为 %s：",
+  "commands.sable.forceload.query.none": "在 %s 中未找到强制加载票据",
+  "commands.sable.forceload.remove.count": "已移除 %s 个子世界的强制加载票据",
+  "commands.sable.forceload.sub_level_name": "%s："
+}

@@ -1,0 +1,7 @@
+{
+  "config.abridged.option.directly_sample_heightmap": "直接采样高度图",
+  "config.abridged.option.directly_sample_heightmap.tooltip": "检查桥梁能否生成时，直接从高度图采样。\n\n默认关闭，改用噪声路由器的 `depth` 字段估算地表高度。\n\n估算速度快得多，也更容易找到能生成桥梁的位置，但在特殊情况下可能失效，例如使用 Tectonic 或选择放大化世界类型时。",
+  "config.abridged.option.frequency": "生成频率",
+  "config.abridged.option.frequency.tooltip": "找到有效位置后生成桥梁的概率。",
+  "config.abridged.title": "Abridged 配置"
+}

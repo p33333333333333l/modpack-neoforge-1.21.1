@@ -1,0 +1,10 @@
+{
+  "distanthorizons.config.client.advanced.graphics.model": "LOD 模型",
+  "distanthorizons.config.client.advanced.graphics.model.blocksDontRenderModelCsv": "不渲染模型的方块",
+  "distanthorizons.config.client.advanced.graphics.model.blocksDontRenderModelCsv.@tooltip": "用逗号分隔的方块资源 ID 列表。 \nDH 不会渲染这些方块的模型。 \n部分匹配或不完整的资源 ID 也会生效。 \n\n示例：“minecraft:oak_fence,stairs” \n\n更改后需要重启。",
+  "distanthorizons.config.client.advanced.graphics.model.enableBlockModels": "启用 LOD 模型",
+  "distanthorizons.config.client.advanced.graphics.model.enableBlockModels.@tooltip": "开启后，近处的 LOD 会按方块实际形状渲染， \n而非统一显示为完整立方体。 \n关闭后，所有 LOD 均渲染为完整立方体。 \n\n仅适用于细节级别最高的 LOD。",
+  "distanthorizons.config.client.advanced.graphics.model.enableNonCollidingBlockModels": "渲染无碰撞体积的方块模型",
+  "distanthorizons.config.client.advanced.graphics.model.enableNonCollidingBlockModels.@tooltip": "开启后，无碰撞体积的方块（如植物、花） \n也会按自身的方块模型渲染。 \n\n关闭 LOD 方块模型后，此项也会停用。",
+  "distanthorizons.config.enum.EDhApiGrassSideRendering.GRASS_TOP_BLOCK": "草方块顶部"
+}

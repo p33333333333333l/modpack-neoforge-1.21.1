@@ -1,0 +1,9 @@
+{
+  "config.deeper_oceans.option.depth_multiplier": "深度倍率",
+  "config.deeper_oceans.option.depth_multiplier.tooltip": "海洋深度相对于原版的倍率。",
+  "config.deeper_oceans.option.disable_deep_ocean_trial_chambers": "禁用深海中的试炼密室",
+  "config.deeper_oceans.option.disable_deep_ocean_trial_chambers.tooltip": "禁止在深海类生物群系中生成试炼密室。",
+  "config.deeper_oceans.option.monument_offset": "海底神殿偏移量",
+  "config.deeper_oceans.option.monument_offset.tooltip": "调整原版海底神殿的生成高度，以适应更深的海洋。",
+  "config.deeper_oceans.title": "深邃海洋配置"
+}
