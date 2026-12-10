@@ -11,3 +11,4 @@ entityShadows:false
 renderClouds:"fast"
 fov:0.5
 guiScale:5
+advancedItemTooltips:true

@@ -17,7 +17,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 - **客户端**用 Axolotl Launcher 或 Prism Launcher 导入 `.mrpack`，启动器会下载模组及 Heracles 补丁。部分启动器可能限制 CurseForge 下载，含此类链接的包不能上传到 Modrinth 网站。
 - **服务端**用 Python 3.8+，解压 ZIP 后运行 `python3 -B install_server.py /path/to/server`。脚本校验 NeoForge 安装器后执行，再下载并校验模组、复制配置和地形数据包。升级前先停服并备份，移出不在当前服务端清单中的 JAR。`--force` 会覆盖同名预置文件。接受 Minecraft EULA 后可加 `--accept-eula` 写入同意记录。详见 Release 说明。
 
-新实例预设启用资源包，语言为简体中文，最大帧率为无限制。为减轻帧率压力，渲染距离 10、模拟距离 8、粒子「减少」、生物群系过渡 1、关闭实体阴影、云为「快速」。视场角默认 90，界面尺寸默认 5（窗口放不下时游戏自动降到最大可用档）。Distant Horizons 默认不渲染（「Distant Horizons 设置 → 启用渲染」可打开）。光影在「视频设置 → 光影包」手动开启。Complementary Unbound 自带的语言文件只有英文，许可也不允许整合包改动光影包内容，所以光影设置的中文放在 `kubejs/assets/minecraft/lang/zh_cn.json`。这份译文是本整合包自己翻译的，KubeJS 会把它作为常驻资源加载，Iris 查找选项名时会优先用游戏语言表里的条目，所以不用改光影包，玩家也不用做任何操作。光影更新后运行 `python3 tools/shader_lang.py <光影包 zip>` 检查有没有缺漏或多余的键。Diorama 地图按维护者当前设置预置（`configureddefaults/diorama/config.json`）：左上角 96 像素方形小地图、锁定北向，显示指南针、坐标和生物群系，雷达显示玩家、生物和掉落物头像，死亡点、床位置和路点都会标出。多人游戏列表预置「丸子星（国内线路）」`mc.p3l.me` 和「丸子星（海外线路）」`mc-global.p3l.me`（`configureddefaults/servers.dat`）。这些预设由 Configured Defaults 在实例没有对应文件时写入，`options.txt` 缺的项会补上，更新整合包不会覆盖玩家改过的设置。
+新实例预设启用资源包，语言为简体中文，最大帧率为无限制。为减轻帧率压力，渲染距离 10、模拟距离 8、粒子「减少」、生物群系过渡 1、关闭实体阴影、云为「快速」。视场角默认 90，界面尺寸默认 5（窗口放不下时游戏自动降到最大可用档）。默认开启高级提示框（物品提示显示物品 ID 和耐久，等同按 F3+H）。原版会把 `advancedItemTooltips` 写进每个实例的 `options.txt`，所以这项只对新实例生效，已有实例按一次 F3+H 即可。Distant Horizons 默认不渲染（「Distant Horizons 设置 → 启用渲染」可打开）。光影在「视频设置 → 光影包」手动开启。Complementary Unbound 自带的语言文件只有英文，许可也不允许整合包改动光影包内容，所以光影设置的中文放在 `kubejs/assets/minecraft/lang/zh_cn.json`。这份译文是本整合包自己翻译的，KubeJS 会把它作为常驻资源加载，Iris 查找选项名时会优先用游戏语言表里的条目，所以不用改光影包，玩家也不用做任何操作。光影更新后运行 `python3 tools/shader_lang.py <光影包 zip>` 检查有没有缺漏或多余的键。Diorama 地图按维护者当前设置预置（`configureddefaults/diorama/config.json`）：左上角 96 像素方形小地图、锁定北向，显示指南针、坐标和生物群系，雷达显示玩家、生物和掉落物头像，死亡点、床位置和路点都会标出。多人游戏列表预置「丸子星（国内线路）」`mc.p3l.me` 和「丸子星（海外线路）」`mc-global.p3l.me`（`configureddefaults/servers.dat`）。这些预设由 Configured Defaults 在实例没有对应文件时写入，`options.txt` 缺的项会补上，更新整合包不会覆盖玩家改过的设置。
 
 新世界和内测服默认：一半在线玩家睡觉即可跳过夜晚（`playersSleepingPercentage 50`），开启 Millager 野外戍民巡逻队（`millager:enable_wild_patrols`）和 Promaid 殉道坛生成（`promaidAltar`）。这些由两端的 Moonlight 全局数据包 `moonlight-global-datapacks/gamerule-defaults` 在每个世界首次加载时设置一次，之后用 `/gamerule` 改过的值不会被覆盖。内测服已用 RCON 确认三项生效。
 
@@ -120,6 +120,18 @@ Create: Infinite Railways 0.3.1 和前置 Railways Untold 1.2.2 装在两端，�
 
 Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 
+12-10 线程转储显示，玩家进服后 Country Roads 的 `CountryRoads-scan` 线程会长时间占满 CPU。它为规划道路反复计算村庄和结构位置，每次都调用 FTA 的地形计算，结果不跨会话保存，每次进服都重算。扫描线程数默认是 CPU 核心数的一半，可用 `-Dcountryroads.scanThreads` 调整。
+
+| 场景 | 扫描线程 | 结果 |
+|---|---|---|
+| 内测服 12 核，玩家 14:14 进服 60 秒后下线 | 6 | 6 核跑满约 20 分钟，玩家下线后不停 |
+| 本机单人存档副本，24 核，`roadsInOldChunks=true` | 12 | 进入后 5 分钟内每分钟耗 476–595 CPU 秒，未停 |
+| 同上，`roadsInOldChunks=false` | 12 | 每分钟 537、455、215 CPU 秒，第 4 分钟停 |
+
+按作者的更新日志，`roadsInOldChunks` 也负责补画生成时来不及等规划的区块的道路，关掉可能留下断路，所以保持开启。内测服从 12-10 14:53 起在启动参数加 `-Dcountryroads.scanThreads=3`，把 CPU 让给主线程和区块生成，代价是新地形的道路晚一些画出来。新装专服的做法写在 Release 的服务端安装步骤里。12-10 15:05–15:24 两人在线时实测：3 个扫描线程一直满载，每 30 秒约 90 秒 CPU，相当于 3 个核心。整个进程平时每 30 秒 120–140 秒 CPU，没有出现 "Can't keep up"。
+
+15:21 起整个进程升到每 30 秒约 280 秒 CPU（12 核里的 9 核）。两次线程转储间隔约 22 秒，差值显示 Distant Horizons 的 6 个 `DH-World Gen Thread` 各用约 11 秒，合计约 66 秒，比 Country Roads 的 19.5 秒还多，其余是 G1 回收（10.4 秒）和主线程（9.4 秒）。原因是有玩家打开了客户端远景，服务端按 DH 默认值用 6 个线程、在 4096 区块半径内真实生成区块。服务端预置 `config/DistantHorizons.toml`，把 `numberOfThreads` 降为 2、`maxGenerationRequestDistance` 降为 512 区块（8192 格），远景生成变慢，但最多只占 2 个核心。内测服 15:25 起改用这份配置。这份文件只在服务端安装时随包写入，已有专服要手动改这两项后重启。降配后两人在线的实测待补。
+
 ## 选型与排除
 
 - 沿用已定方案：地形 FTA，地图 Diorama 0.13.0，配方查看 REI 16.0.799，机械 Create 6.0.10，航空 Sable 2.0.6 及其附属。渲染用 Sodium 0.8.13、Iris 1.8.14-beta.1 和 Sodium Extra 0.9.5，三者的版本要求只在 Sodium 0.8.13 上重合。
@@ -210,6 +222,7 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 - **BluemapCreateEntityAddon 1.3.0-5.7** 把整段弯轨或坡轨画在起点高清瓦片，起点离开加载范围后整段消失，调高 `hires-slider-default` 无效。内测服用 `createentityaddon-1.3.0-5.7-tileclip2.jar` 按瓦片分画。本地 225 块瓦片渲染耗时 25.8 秒（原版 25.7 秒），近景和斜视角均能看到完整双线。换 JAR 后重启专服，再用 `bluemap force-update <地图 ID>` 重画瓦片。修复已提交上游 [PR #16](https://github.com/BeneHenke/BluemapCreateEntityAddon/pull/16)（基于 1.4.0 分支重写，待合并），上游发布后换回官方版。[#15](https://github.com/BeneHenke/BluemapCreateEntityAddon/issues/15)
 - **Create Stuff 'N Additions 2.1.5a** 默认禁用踏云附魔效果。服务端预置 `config/create-stuff-additions.toml` 已设 `enableAboveCloudEnchant=true`，修改后要重启，服务器会同步配置。
 - **Touhou Little Maid Promaid 1.4.0** 默认开启内置日语语音（`jarPackEnabled`），在系统消息、排班和亲昵台词时播放，优先级高于车万女仆语音包，播放时还会静音原生语音包，玩家切换的语音包听起来像没生效。联机时由服务端决定是否播放，单人用实例自己的配置，所以两端都预置了 `config/promaid-common.toml`，其中 `jarPackEnabled=false`：专服在 `overrides/server/config/`，客户端在 `configureddefaults/config/`（实例没有这个文件时才写入）。关闭后，没装语音包的玩家听车万女仆自带的默认语音。改专服配置后要重启。
+- **Sound Physics Perfected 1.17.5** 会拦下所有带位置的声音，换成自己的包装实例再播放。车万女仆的语音包靠声音实例实现 `ICustomSoundBuffer`，在 `PlaySoundSourceEvent` 里换上语音包的音频，包装后这个接口丢失，所以无论选哪个语音包，听到的都是车万女仆自带的默认语音（12-10 反编译两个模组确认，客户端日志显示下载的 `felyne_cat` 语音包已正常加载）。客户端预置 `configureddefaults/config/SoundPhysicsPerfected.json5`，`soundBlacklist` 设为 `["touhou_little_maid:maid"]`，女仆语音不再经过声音物理处理，也就没有混响。黑名单按声音实例的文字（`SoundInstance[touhou_little_maid:maid.mode.idle]` 这样）做包含匹配。Configured Defaults 只在实例没有这个文件时写入，已经玩过的实例要自己在该文件的 `soundBlacklist` 里加上这一项，改完重启客户端。
 - **Vouch 0.4.1** 的注册或登录命令可能把明文密码留在客户端聊天历史。联测只用一次性密码，正式上线前再评估。
 - **Vouch 0.4.1 的 Tab 列表**已实机复现新玩家登录后仍不显示。`PreAuthManager.showInTabList` 只发 `ADD_PLAYER`，缺少 `UPDATE_LISTED`。专服已设 `ui.effects.hide_from_tab_list=false`，登录前仍由 `hide_from_others` 隐身。
 - **IMBlocker 5.6.3**：5.6.2 在 NeoForge 1.21.1 上启动崩溃，5.6.3 已修（[#164](https://github.com/reserveword/IMBlocker/issues/164)）。Linux 下切换输入法的效果待确认。
