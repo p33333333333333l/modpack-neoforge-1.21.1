@@ -9,6 +9,6 @@ particles:1
 biomeBlendRadius:1
 entityShadows:false
 renderClouds:"fast"
-fov:0.5
+fov:0.75
 guiScale:5
 advancedItemTooltips:true
