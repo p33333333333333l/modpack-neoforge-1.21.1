@@ -8,6 +8,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 
 - 当前锁定清单共 268 条。200 个 JAR 为双端，48 个仅客户端，3 个仅服务端（BlueMap、Vouch、Heracles 官方版），另有 17 个客户端外置包。客户端应有 248 个 JAR 和 17 个锁定包，重新导入后用校验脚本核对。12-10 再移除 Moonlight 和 Create Compatible Storage 后，内测服应有 203 个 JAR。游戏内项目见首测清单。[锁定清单](pack.lock.json)
 - 内测服已用 ReTerraForged: From the Ashes（FTA）新开世界，登录需要正版验证和 Vouch 0.4.1 的本服独立密码。
+- 内测服已开启游戏内命令成功提示，当前世界存档已保存 `sendCommandFeedback=true`。
 - 出生点周围 1,500 格已预生成，范围外探索仍可能卡顿。铁路只铺好一小部分，预生成效果和其他联机功能待验收。见 [卡顿](#卡顿)和[首测清单](#首测清单)。
 
 ## 安装
@@ -19,7 +20,9 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 
 新实例预设启用资源包，语言为简体中文，最大帧率为无限制。为减轻帧率压力，渲染距离 10、模拟距离 8、粒子「减少」、生物群系过渡 1、关闭实体阴影、云为「快速」。视场角默认 100，界面尺寸默认 5（窗口放不下时游戏自动降到最大可用档）。默认开启高级提示框（物品提示显示物品 ID 和耐久，等同按 F3+H）。原版会把 `advancedItemTooltips` 写进每个实例的 `options.txt`，所以这项只对新实例生效，已有实例按一次 F3+H 即可。Distant Horizons 默认不渲染（「Distant Horizons 设置 → 启用渲染」可打开）。光影默认开启 Complementary Unbound，设置按维护者当前配置预置（`configureddefaults/config/iris.properties` 和 `configureddefaults/shaderpacks/ComplementaryUnbound_r5.10.1.zip.txt`）：阴影渲染距离 32，日月样式 `SUN_MOON_STYLE_DEFINE=1`，其余为光影默认值。显卡吃力时可在「视频设置 → 光影包」关闭。Complementary Unbound 自带的语言文件只有英文，许可也不允许整合包改动光影包内容，所以光影设置的中文放在 `kubejs/assets/minecraft/lang/zh_cn.json`。这份译文是本整合包自己翻译的，KubeJS 会把它作为常驻资源加载，Iris 查找选项名时会优先用游戏语言表里的条目，所以不用改光影包，玩家也不用做任何操作。光影更新后运行 `python3 tools/shader_lang.py <光影包 zip>` 检查有没有缺漏或多余的键。Diorama 地图按维护者当前设置预置（`configureddefaults/diorama/config.json`）：左上角 96 像素方形小地图、锁定北向，显示指南针、坐标和生物群系，雷达显示玩家、生物和掉落物头像，死亡点、床位置和路点都会标出。Tidy Pockets 的工具保护默认只保护附魔工具（`configureddefaults/config/tidypockets.json` 中 `protect` 为 `ENCHANTED`），其余项与维护者当前设置一致。多人游戏列表预置「丸子星（国内线路）」`mc.p3l.me` 和「丸子星（海外线路）」`mc-global.p3l.me`（`configureddefaults/servers.dat`）。这些预设由 Configured Defaults 在实例没有对应文件时写入，`options.txt` 缺的项会补上，更新整合包不会覆盖玩家改过的设置。
 
-服务端安装脚本给新建的 `server.properties` 写入 `difficulty=normal`，已有实例需自行确认这一项；内测服已改为普通。整合包不再改游戏规则默认值：移除 Moonlight 后，睡眠跳过夜晚的比例、Millager 野外戍民巡逻队和 Promaid 殉道坛生成回到原版及各模组自身的默认值，已有世界保留存档里的值。
+服务端安装脚本给新建的 `server.properties` 写入 `difficulty=normal`，已有实例需自行确认这一项；内测服已改为普通。移除 Moonlight 后，睡眠跳过夜晚的比例、Millager 野外戍民巡逻队和 Promaid 殉道坛生成沿用原版及各模组自身的默认值，已有世界保留这几项的存档值。
+
+单人和专服新世界默认开启命令成功提示。Super Powers 1.72.1 加载时会在没有启用其计分板开关的情况下关闭 `sendCommandFeedback`。双端预置会为尚未设置开关的世界启用提示一次，已有开关值继续生效。
 
 资源包从下到上依次为 Serilum Mod Translations（Collective 在非英文语言下联网下载的 Serilum 模组译文。原版读取启用列表时这个包还没下载，会把它从列表里删掉，所以整合包预置了它的 `data/serilum/translations/pack.mcmeta`，让它从首次启动起就处于启用状态。首次下载的译文要按 F3+T 或重启后才显示）、模组自带包、Stay True、机械动力附属汉化、Modded Swords x Punchy!、Hyper Punchy、Punchy Swimming Fix、Drigo 3D Lanterns、Just 3D Potions、Animated 3D Wind Charge、Fresh End Crystal、Itemed arrows、Waystones 材质、I18n 汉化、钠汉化、Explorer's Compass 结构汉化。Punchy Swimming Fix 只标了 1.21.9 以后的包格式，内容只有 Punchy 的动作文件；它和结构汉化一样预设为「不兼容仍启用」。
 
@@ -68,6 +71,7 @@ python3 -B verify_pack.py pack.lock.json server "$SERVER_INSTANCE"
 
 - 改配装前先冷备世界和 Vouch 数据。
 - rcon 平时关闭，需要时临时打开，用完关闭并重启。
+- 已有世界要恢复命令成功提示，由有命令权限的玩家先运行 `/scoreboard players set sendCommandFeedback svm_ep.gamerule 1`，再运行 `/gamerule sendCommandFeedback true`。这样 Super Powers 下次加载时也会保留提示。
 - 专服冒烟测试通过条件为到达 `Done`、进程存活、状态查询有响应，执行 `stop` 后各维度保存并正常退出，`level.dat` 非空，日志无新增 `ERROR` 或 `FATAL`。已有的 `Unknown registry key` 用作日志对照基线。
 
 ## 地形
