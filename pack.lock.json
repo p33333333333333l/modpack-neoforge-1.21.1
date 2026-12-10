@@ -4363,6 +4363,20 @@
      "sha512"
     ]
    }
+  },
+  {
+   "side": "client",
+   "path": "resourcepacks/Stay_True_1.21.zip",
+   "sha256": "4ba60e5e757d90386f94a37964fef50b1d02bc4987d8cbeb77f47c0f1eeadf4c",
+   "version": "1.21",
+   "source": {
+    "provider": "curseforge",
+    "project_id": 353554,
+    "file_id": 5493450,
+    "download_url": "https://edge.forgecdn.net/files/5493/450/Stay_True_1.21.zip",
+    "sha512": "bfb70d2c05ed1021801a168de3abbe271c4af391e2aef7c59936569b448eb004027b12fd595c69ca50547c76bcf6ca7246e73fa97c0ac20f5b9cb09e644b4503",
+    "official_hashes_verified": []
+   }
   }
  ]
 }
