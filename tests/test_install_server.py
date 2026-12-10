@@ -112,6 +112,16 @@ class InstallServerTests(unittest.TestCase):
                                                        force=False, accept_eula=accept_eula)
                 target.rmdir()
 
+    def test_jvm_args_appended_once_and_user_lines_kept(self):
+        path = self.instance / "user_jvm_args.txt"
+        path.parent.mkdir(parents=True)
+        path.write_text("# comment\n-Xmx8G\n-Dcountryroads.scanThreads=3", encoding="utf-8")
+        with patch("sys.stdout", io.StringIO()):
+            install_server.ensure_jvm_args(path)
+            install_server.ensure_jvm_args(path)
+        self.assertEqual(path.read_text(encoding="utf-8"),
+                         "# comment\n-Xmx8G\n-Dcountryroads.scanThreads=3\n-Dcountryroads.deferAll=true\n")
+
 
 if __name__ == "__main__":
     unittest.main()

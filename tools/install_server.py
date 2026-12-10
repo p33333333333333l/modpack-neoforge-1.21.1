@@ -215,6 +215,23 @@ def install_neoforge(instance, version):
         subprocess.run(["java", "-jar", str(installer), "--installServer"], cwd=instance, check=True)
 
 
+# Country Roads: cap scan threads; deferAll lets chunks loaded by tickets (Infinite Railways)
+# generate without waiting for road plans, the roads are painted in afterwards.
+JVM_ARGS = ("-Dcountryroads.scanThreads=3", "-Dcountryroads.deferAll=true")
+
+
+def ensure_jvm_args(path):
+    regular_file_mode(path)
+    text = path.read_text(encoding="utf-8") if path.exists() else ""
+    present = {line.strip() for line in text.splitlines()}
+    missing = [arg for arg in JVM_ARGS if arg not in present]
+    if missing:
+        if text and not text.endswith("\n"):
+            text += "\n"
+        path.write_text(text + "".join(f"{arg}\n" for arg in missing), encoding="utf-8")
+        print(f"Added {' '.join(missing)} to {path.name}")
+
+
 def install(args):
     from verify_pack import BASELINE, load_lock, verify
 
@@ -232,6 +249,7 @@ def install(args):
     fetched = fetch_mods(expected.values(), lambda entry: instance / entry["path"])
     print(f"Checked {len(fetched)} downloadable server JAR(s)")
     apply_overrides(instance, overrides, args.force)
+    ensure_jvm_args(instance_path(instance, "user_jvm_args.txt"))
     properties = instance_path(instance, "server.properties")
     if not properties.exists():
         with properties.open("x", encoding="utf-8") as stream:
