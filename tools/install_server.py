@@ -235,7 +235,7 @@ def install(args):
     properties = instance_path(instance, "server.properties")
     if not properties.exists():
         with properties.open("x", encoding="utf-8") as stream:
-            stream.write("level-type=minecraft:normal\nlevel-name=world\n")
+            stream.write("level-type=minecraft:normal\nlevel-name=world\ndifficulty=normal\n")
 
     manual = {path for path, entry in expected.items() if entry["source"] is None}
     errors = verify(instance, expected)

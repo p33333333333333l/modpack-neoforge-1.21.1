@@ -130,7 +130,7 @@ def release_notes(entries, baseline, version, client_asset, server_asset):
         f"1. 安装 Python 3.8+ 和 Java 21，将 `{server_asset}` 解压到独立目录。",
         "2. 把服务端需要手动安装的 JAR 放进目标实例的 `mods/`。",
         "3. 在解压目录运行 `python3 -B install_server.py /path/to/server`。确认接受 Minecraft EULA 后可加 `--accept-eula`。已有对应版本 NeoForge 的实例可加 `--skip-neoforge`。",
-        f"4. 首次启动前确认 `server.properties` 使用 `level-type=minecraft:normal` 和 `level-name=world`，并且 `{SERVER_PRESET}` 已就位。若新世界使用其他目录名，首次启动前将数据包放到该目录的 `datapacks/`。升级已有实例前先停服并备份。`--force` 会替换同名预置配置或数据包。",
+        f"4. 首次启动前确认 `server.properties` 使用 `level-type=minecraft:normal`、`level-name=world` 和 `difficulty=normal`，并且 `{SERVER_PRESET}` 已就位。若新世界使用其他目录名，首次启动前将数据包放到该目录的 `datapacks/`。升级已有实例前先停服并备份。`--force` 会替换同名预置配置或数据包。",
         "5. 在目标实例的 `user_jvm_args.txt` 加一行 `-Dcountryroads.scanThreads=3`，限制 Country Roads 的扫描线程数。不加时它占用一半 CPU 核心。",
         "6. 进入目标实例目录运行 `./run.sh`（Linux）或 `run.bat`（Windows）。", "",
         "测试安装可以加 `--allow-missing`，它仅允许缺少手动安装项。实际开服前请补齐，并从解压目录运行 `python3 -B verify_pack.py pack.lock.json server /path/to/server`。", "",

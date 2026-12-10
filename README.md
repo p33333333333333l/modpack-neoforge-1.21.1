@@ -6,7 +6,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 
 截至 2026-12-10：
 
-- 当前锁定清单共 271 条。202 个 JAR 为双端，49 个仅客户端，3 个仅服务端（BlueMap、Vouch、Heracles 官方版），另有 17 个客户端外置包。客户端应有 251 个 JAR 和 17 个锁定包，重新导入后用校验脚本核对。12-10 移除 FurniCraft、Blueprint、Buzzier Bees、High Noon、Crop Critters 后，内测服 205 个 JAR 校验通过。游戏内项目见首测清单。[锁定清单](pack.lock.json)
+- 当前锁定清单共 268 条。200 个 JAR 为双端，48 个仅客户端，3 个仅服务端（BlueMap、Vouch、Heracles 官方版），另有 17 个客户端外置包。客户端应有 248 个 JAR 和 17 个锁定包，重新导入后用校验脚本核对。12-10 再移除 Moonlight 和 Create Compatible Storage 后，内测服应有 203 个 JAR。游戏内项目见首测清单。[锁定清单](pack.lock.json)
 - 内测服已用 ReTerraForged: From the Ashes（FTA）新开世界，登录需要正版验证和 Vouch 0.4.1 的本服独立密码。
 - 出生点周围 1,500 格已预生成，范围外探索仍可能卡顿。铁路只铺好一小部分，预生成效果和其他联机功能待验收。见 [卡顿](#卡顿)和[首测清单](#首测清单)。
 
@@ -19,9 +19,9 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 
 新实例预设启用资源包，语言为简体中文，最大帧率为无限制。为减轻帧率压力，渲染距离 10、模拟距离 8、粒子「减少」、生物群系过渡 1、关闭实体阴影、云为「快速」。视场角默认 90，界面尺寸默认 5（窗口放不下时游戏自动降到最大可用档）。默认开启高级提示框（物品提示显示物品 ID 和耐久，等同按 F3+H）。原版会把 `advancedItemTooltips` 写进每个实例的 `options.txt`，所以这项只对新实例生效，已有实例按一次 F3+H 即可。Distant Horizons 默认不渲染（「Distant Horizons 设置 → 启用渲染」可打开）。光影在「视频设置 → 光影包」手动开启。Complementary Unbound 自带的语言文件只有英文，许可也不允许整合包改动光影包内容，所以光影设置的中文放在 `kubejs/assets/minecraft/lang/zh_cn.json`。这份译文是本整合包自己翻译的，KubeJS 会把它作为常驻资源加载，Iris 查找选项名时会优先用游戏语言表里的条目，所以不用改光影包，玩家也不用做任何操作。光影更新后运行 `python3 tools/shader_lang.py <光影包 zip>` 检查有没有缺漏或多余的键。Diorama 地图按维护者当前设置预置（`configureddefaults/diorama/config.json`）：左上角 96 像素方形小地图、锁定北向，显示指南针、坐标和生物群系，雷达显示玩家、生物和掉落物头像，死亡点、床位置和路点都会标出。多人游戏列表预置「丸子星（国内线路）」`mc.p3l.me` 和「丸子星（海外线路）」`mc-global.p3l.me`（`configureddefaults/servers.dat`）。这些预设由 Configured Defaults 在实例没有对应文件时写入，`options.txt` 缺的项会补上，更新整合包不会覆盖玩家改过的设置。
 
-新世界和内测服默认：一半在线玩家睡觉即可跳过夜晚（`playersSleepingPercentage 50`），开启 Millager 野外戍民巡逻队（`millager:enable_wild_patrols`）和 Promaid 殉道坛生成（`promaidAltar`）。这些由两端的 Moonlight 全局数据包 `moonlight-global-datapacks/gamerule-defaults` 在每个世界首次加载时设置一次，之后用 `/gamerule` 改过的值不会被覆盖。内测服已用 RCON 确认三项生效。
+服务端安装脚本给新建的 `server.properties` 写入 `difficulty=normal`，已有实例需自行确认这一项；内测服已改为普通。整合包不再改游戏规则默认值：移除 Moonlight 后，睡眠跳过夜晚的比例、Millager 野外戍民巡逻队和 Promaid 殉道坛生成回到原版及各模组自身的默认值，已有世界保留存档里的值。
 
-资源包从下到上依次为模组自带包、Stay True、机械动力附属汉化、Modded Swords x Punchy!、Hyper Punchy、Punchy Swimming Fix、Drigo 3D Lanterns、Just 3D Potions、Animated 3D Wind Charge、Fresh End Crystal、Itemed arrows、Waystones 材质、I18n 汉化、钠汉化、Explorer's Compass 结构汉化。Punchy Swimming Fix 只标了 1.21.9 以后的包格式，内容只有 Punchy 的动作文件；它和结构汉化一样预设为「不兼容仍启用」。
+资源包从下到上依次为 Serilum Mod Translations（Collective 在非英文语言下首次启动时联网下载的 Serilum 模组译文，下载失败时不加载）、模组自带包、Stay True、机械动力附属汉化、Modded Swords x Punchy!、Hyper Punchy、Punchy Swimming Fix、Drigo 3D Lanterns、Just 3D Potions、Animated 3D Wind Charge、Fresh End Crystal、Itemed arrows、Waystones 材质、I18n 汉化、钠汉化、Explorer's Compass 结构汉化。Punchy Swimming Fix 只标了 1.21.9 以后的包格式，内容只有 Punchy 的动作文件；它和结构汉化一样预设为「不兼容仍启用」。
 
 | 包 | 版本 | 用途 |
 |---|---|---|
@@ -142,6 +142,9 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 
 | 项目 | 决定 | 依据 |
 |---|---|---|
+| Moonlight 3.9.3 | 移除 | 用户决定，接受游戏规则默认值失效。删除后用隔离服务端实测：训练假人可召唤、受伤和清除，Civillis 只在日志里提示地图联动未启用。 |
+| Create Compatible Storage 2.14.0 | 随 Moonlight 移除 | 声明里 Moonlight 是可选，但构造时直接调用 Moonlight 注册接口，缺少时服务端启动失败（`NoClassDefFoundError: net/mehvahdjukaar/moonlight/api/platform/RegHelper`）。 |
+| MmmMmmMmmMmm（训练假人）和 Target Dummy Dependency Fix | 保留 | 用户认为训练假人重要。Fix 提供 Moonlight 兼容桩，假人不装 Moonlight 也能运行。 |
 | 暮色森林、领地类模组 | 不装 | 用户决定。 |
 | Do a Barrel Roll 3.8.2 | 移除 | 实测鞘翅更难操作。 |
 | Slots Machine 1.1.8 | 移除 | 试玩后认为用处不大。 |

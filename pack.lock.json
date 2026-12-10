@@ -887,24 +887,6 @@
   },
   {
    "side": "both",
-   "path": "mods/create_compatible_storage-2.14.0-mc1.21.1-neoforge.jar",
-   "sha256": "0147bcc50286f900e87254cc6471ef268dc0f1b9e286cc4e2d8e8e4cf44ebbad",
-   "version": "2.14.0",
-   "source": {
-    "provider": "modrinth",
-    "project_id": "5ofroZ5W",
-    "version_id": "EJPTNOry",
-    "url": "https://cdn.modrinth.com/data/5ofroZ5W/versions/EJPTNOry/create_compatible_storage-2.14.0-mc1.21.1-neoforge.jar",
-    "release_url": "https://modrinth.com/mod/5ofroZ5W/version/EJPTNOry",
-    "sha512": "ac77f62083c577766e22f034462063ab063aa766604479b3f07b2b707bf599782601e75bbc0d2d979c356eb9eb4cc61cb035d4da11fab0dc3cdb630b3137697f",
-    "official_hashes_verified": [
-     "sha1",
-     "sha512"
-    ]
-   }
-  },
-  {
-   "side": "both",
    "path": "mods/create_factory-0.7b-1.21.1.jar",
    "sha256": "a2dc0e9dd3c894e1373512035a6483701827a42e1f3da334da9457c124639f6e",
    "version": "0.7b-1.21.1",
@@ -2522,24 +2504,6 @@
     "url": "https://cdn.modrinth.com/data/1oUDhxuy/versions/yjcoNVeN/MoogsStructureLib-neoforge-1.21.1-4.1.0.jar",
     "release_url": "https://modrinth.com/mod/1oUDhxuy/version/yjcoNVeN",
     "sha512": "88c2f5bbb154af495d852cf6d733d5ce56cbf2bbef64e29bdf140d9c9177714f80ea643964c1b7148fc237c21f887d6d05ed50bc18f69c9b190d73131fd4314e",
-    "official_hashes_verified": [
-     "sha1",
-     "sha512"
-    ]
-   }
-  },
-  {
-   "side": "both",
-   "path": "mods/moonlight-1.21.1-3.9.3-neoforge.jar",
-   "sha256": "609c5878615bdba643207944596d80caa5350038ed9d7f28d0ba58e5b3ad6dd4",
-   "version": "1.21.1-3.9.3",
-   "source": {
-    "provider": "modrinth",
-    "project_id": "twkfQtEc",
-    "version_id": "QApXKOnl",
-    "url": "https://cdn.modrinth.com/data/twkfQtEc/versions/QApXKOnl/moonlight-1.21.1-3.9.3-neoforge.jar",
-    "release_url": "https://modrinth.com/mod/twkfQtEc/version/QApXKOnl",
-    "sha512": "913510c30b29ebde574e87ebfd8a280b60458c108d4d79498cddf96797585c53b664cdf39f70c9d97054c51f5401fed57afba1fde376e8cc5c568303713e8187",
     "official_hashes_verified": [
      "sha1",
      "sha512"
