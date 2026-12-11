@@ -25,10 +25,13 @@ CACHE = ROOT / ".release-cache"
 SLUG = "modpack-neoforge-1.21.1"
 NAME = "NeoForge 1.21.1 休闲生活服"
 SERVER_PRESET = "world/datapacks/reterraforged-preset-1.21.1.zip"
+# Shared files kept once under overrides/server/ and copied into the client .mrpack at build time.
+CLIENT_SHARED_FROM_SERVER = (
+    (SERVER_PRESET, f"datapacks/{Path(SERVER_PRESET).name}"),
+    ("config/promaid-common.toml", "configureddefaults/config/promaid-common.toml"),
+    ("kubejs/data", "kubejs/data"),
+)
 SIDE_NAMES = {"client": "仅客户端", "server": "仅服务端", "both": "双端"}
-MANUAL_REASONS = {
-    "mods/solcarrot-1.21.1-1.16.6.jar": "锁定版本的官方下载地址返回 HTTP 403",
-}
 
 
 def git(*args):
@@ -39,28 +42,40 @@ def release_version():
     ref_type = os.environ.get("GITHUB_REF_TYPE")
     tags = [] if ref_type else git("tag", "--points-at", "HEAD", "--list", "v*").splitlines()
     if ref_type == "tag":
-        version = os.environ["GITHUB_REF_NAME"]
+        version = tag = os.environ["GITHUB_REF_NAME"]
     elif tags:
-        version = tags[0]
+        version = tag = tags[0]
     else:
         version = git("show", "-s", "--format=%cd-%h", "--date=format:%Y%m%d", "HEAD")
+        tag = "latest"
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", version):
         raise ValueError(f"Git version is not usable in an asset filename: {version!r}")
-    return version
+    return version, tag
+
+
+def add_override_tree(archive, source, prefix):
+    if not source.exists() or source.is_symlink() or source.resolve() != source:
+        raise ValueError(f"missing or symlinked override: {source.relative_to(ROOT)}")
+    if source.is_file():
+        if source.suffix.lower() == ".jar":
+            raise ValueError(f"cannot include override {source.relative_to(ROOT)}")
+        archive.write(source, prefix)
+        return
+    for path in sorted(source.rglob("*")):
+        if path.is_symlink() or path.suffix.lower() == ".jar":
+            raise ValueError(f"cannot include override {path.relative_to(ROOT)}")
+        if path.is_file():
+            archive.write(path, f"{prefix}/{path.relative_to(source).as_posix()}")
 
 
 def add_overrides(archive, side, prefix):
     root = ROOT / "overrides" / side
     if not root.is_dir() or root.resolve() != root:
         raise ValueError(f"missing or symlinked overrides/{side}")
-    for path in sorted(root.rglob("*")):
-        if path.is_symlink() or path.suffix.lower() == ".jar":
-            raise ValueError(f"cannot include override {path.relative_to(ROOT)}")
-        if path.is_file():
-            archive.write(path, f"{prefix}/{path.relative_to(root).as_posix()}")
+    add_override_tree(archive, root, prefix)
 
 
-def build_translation_pack(root, staging):
+def build_translation_pack(root, staging, tag=None):
     if not root.is_dir() or root.resolve() != root.absolute():
         raise ValueError(f"missing or symlinked translation directory: {root}")
     if not (root / "pack.mcmeta").is_file():
@@ -92,7 +107,8 @@ def build_translation_pack(root, staging):
     sha1 = hashlib.sha1(pending.read_bytes()).hexdigest()
     asset = f"{SLUG}-zh_cn-{sha1[:12]}.zip"
     pending.replace(staging / asset)
-    tag = os.environ["GITHUB_REF_NAME"] if os.environ.get("GITHUB_REF_TYPE") == "tag" else "latest"
+    if tag is None:
+        _, tag = release_version()
     return {"url": f"https://github.com{GITHUB_PREFIX}{tag}/{asset}", "sha1": sha1, "asset": asset}
 
 
@@ -153,8 +169,7 @@ def release_notes(entries, baseline, version, client_asset, server_asset, transl
         lines.append("本版本无需手动补装锁定文件。")
     for entry in manual:
         path = entry["path"]
-        reason = MANUAL_REASONS.get(path, "锁定清单没有自动下载来源")
-        lines.append(f"- `{path}`（{SIDE_NAMES[entry['side']]}，{reason}）。取得匹配的文件后放入实例对应路径。SHA-256 `{entry['sha256']}`。")
+        lines.append(f"- `{path}`（{SIDE_NAMES[entry['side']]}，锁定清单没有自动下载来源）。取得匹配的文件后放入实例对应路径。SHA-256 `{entry['sha256']}`。")
     hosted = self_hosted(entries)
     if hosted:
         lines += ["", "## 随包发布的补丁版", ""]
@@ -162,8 +177,9 @@ def release_notes(entries, baseline, version, client_asset, server_asset, transl
             upstream = entry["source"].get("upstream", {})
             lines.append(f"- `{asset}`（{SIDE_NAMES[entry['side']]}）：上游补丁提交 `{upstream.get('patch_commit', '?')}`，"
                          "导入 `.mrpack` 时启动器会自动下载，不用手动放。上游许可证全文：")
-            license_text = (ROOT / entry["source"]["license"]).read_text(encoding="utf-8").strip()
-            lines += ["", "<details><summary>MIT License（Heracles）</summary>", "", "```text", license_text, "```", "", "</details>", ""]
+            license_path = ROOT / entry["source"]["license"]
+            license_text = license_path.read_text(encoding="utf-8").strip()
+            lines += ["", f"<details><summary>{license_path.stem}</summary>", "", "```text", license_text, "```", "", "</details>", ""]
     lines += [
         "", "## 安装客户端", "",
         f"1. 下载 `{client_asset}`，用支持 NeoForge 和 `.mrpack` 的启动器（如 Axolotl Launcher 或 Prism Launcher）导入。",
@@ -189,12 +205,14 @@ def build():
     entries = sorted({(entry["side"], entry["path"]): entry
                       for side in by_side.values() for entry in side.values()}.values(),
                      key=lambda entry: (entry["path"], entry["side"]))
-    version = release_version()
+    version, tag = release_version()
     client_asset = f"{SLUG}-{version}.mrpack"
     server_asset = f"{SLUG}-server-{version}.zip"
     notes_asset = "RELEASE_NOTES.md"
-    if not (ROOT / "overrides" / "server" / SERVER_PRESET).is_file():
-        raise ValueError(f"missing required server override: overrides/server/{SERVER_PRESET}")
+    for source_rel, _ in CLIENT_SHARED_FROM_SERVER:
+        source = ROOT / "overrides" / "server" / source_rel
+        if not source.exists() or source.is_symlink():
+            raise ValueError(f"missing required server override: overrides/server/{source_rel}")
     CACHE.mkdir(exist_ok=True)
     downloads = fetch_mods(entries, lambda entry: CACHE / entry["sha256"].lower(), strict_cache=True)
     computed = sum(entry["source"] is not None and "sha512" not in entry["source"] for entry in entries)
@@ -205,13 +223,12 @@ def build():
     DIST.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=DIST) as directory:
         staging = Path(directory)
-        translation_pack = build_translation_pack(ROOT / "translations" / "zh_cn", staging)
+        translation_pack = build_translation_pack(ROOT / "translations" / "zh_cn", staging, tag=tag)
         with ZipFile(staging / client_asset, "w", ZIP_DEFLATED) as archive:
             archive.writestr("modrinth.index.json", json.dumps(index, indent=2, ensure_ascii=False) + "\n")
             add_overrides(archive, "client", "overrides")
-            # Singleplayer players drag the same terrain preset in when creating a world.
-            archive.write(ROOT / "overrides" / "server" / SERVER_PRESET,
-                          f"overrides/datapacks/{Path(SERVER_PRESET).name}")
+            for source_rel, target_rel in CLIENT_SHARED_FROM_SERVER:
+                add_override_tree(archive, ROOT / "overrides" / "server" / source_rel, f"overrides/{target_rel}")
         with ZipFile(staging / server_asset, "w", ZIP_DEFLATED) as archive:
             archive.write(ROOT / "tools" / "install_server.py", "install_server.py")
             archive.write(lock, "pack.lock.json")

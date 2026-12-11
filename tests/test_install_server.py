@@ -1,3 +1,4 @@
+import hashlib
 import io
 import json
 import tempfile
@@ -124,6 +125,16 @@ class InstallServerTests(unittest.TestCase):
             install_server.ensure_jvm_args(path)
         self.assertEqual(path.read_bytes(), original + b"\r\n-Dcountryroads.deferAll=true\r\n")
 
+    def test_jvm_args_preserves_custom_value_and_ignores_comments(self):
+        path = self.instance / "user_jvm_args.txt"
+        path.parent.mkdir(parents=True)
+        original = b"# -Dcountryroads.deferAll=true\n-Xmx8G -Dcountryroads.scanThreads=6 # tuned\n"
+        path.write_bytes(original)
+        with patch("sys.stdout", io.StringIO()):
+            install_server.ensure_jvm_args(path)
+            install_server.ensure_jvm_args(path)
+        self.assertEqual(path.read_bytes(), original + b"-Dcountryroads.deferAll=true\n")
+
     def test_failed_jvm_args_write_keeps_original(self):
         path = self.instance / "user_jvm_args.txt"
         path.parent.mkdir(parents=True)
@@ -182,6 +193,65 @@ class InstallServerTests(unittest.TestCase):
         path.write_bytes(b"motd=existing")
         install_server.update_server_properties(path, values)
         self.assertEqual(path.read_bytes(), b"motd=existing")
+
+    def test_source_url_validates_host_scheme_and_quotes_spaces(self):
+        entry = {
+            "path": "mods/a.jar",
+            "source": {"provider": "modrinth", "url": "https://cdn.modrinth.com/data/a b.jar"},
+        }
+        self.assertEqual(install_server.source_url(entry), "https://cdn.modrinth.com/data/a%20b.jar")
+        for bad_source in (
+            {"provider": "modrinth", "url": "http://cdn.modrinth.com/data/a.jar"},
+            {"provider": "modrinth", "url": "https://evil.example/a.jar"},
+            {"provider": "github", "url": "https://github.com/other/repo/releases/download/latest/a.jar"},
+            {"provider": "curseforge", "download_url": "https://example.com/a.jar"},
+        ):
+            with self.subTest(bad_source=bad_source):
+                with self.assertRaisesRegex(ValueError, "unsupported download URL"):
+                    install_server.source_url({"path": "mods/a.jar", "source": bad_source})
+
+    def test_download_rejects_http_redirect(self):
+        class HttpRedirectResponse(io.BytesIO):
+            def geturl(self):
+                return "http://cdn.modrinth.com/downgraded.jar"
+
+        self.instance.mkdir()
+        target = self.instance / "mod.jar"
+        with patch.object(install_server, "urlopen", return_value=HttpRedirectResponse(b"data")):
+            with self.assertRaisesRegex(ValueError, "redirected away from HTTPS"):
+                install_server.download("https://cdn.modrinth.com/mod.jar", target, {})
+        self.assertFalse(target.exists())
+        self.assertEqual(list(self.instance.iterdir()), [])
+
+    def test_fetch_mod_redownloads_corrupt_file_unless_strict_cache(self):
+        good = b"valid-mod"
+        sha256 = hashlib.sha256(good).hexdigest()
+        sha512 = hashlib.sha512(good).hexdigest()
+        entry = {
+            "path": "mods/a.jar",
+            "sha256": sha256,
+            "source": {
+                "provider": "modrinth",
+                "url": "https://cdn.modrinth.com/data/a.jar",
+                "sha512": sha512,
+            },
+        }
+        self.instance.mkdir()
+        target = self.instance / "a.jar"
+        target.write_bytes(b"corrupt")
+
+        with patch.object(install_server, "download") as dl:
+            with self.assertRaisesRegex(ValueError, "SHA256 mismatch"):
+                install_server.fetch_mod(entry, target, strict_cache=True)
+            dl.assert_not_called()
+
+        expected_hashes = {"sha1": hashlib.sha1(good).hexdigest(), "sha256": sha256, "sha512": sha512}
+        with patch.object(install_server, "download", return_value=(expected_hashes, len(good))) as dl:
+            url, hashes, size = install_server.fetch_mod(entry, target, strict_cache=False)
+        dl.assert_called_once()
+        self.assertEqual(url, "https://cdn.modrinth.com/data/a.jar")
+        self.assertEqual(hashes, expected_hashes)
+        self.assertEqual(size, len(good))
 
 
 if __name__ == "__main__":

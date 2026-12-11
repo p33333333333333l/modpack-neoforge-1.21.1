@@ -333,8 +333,18 @@ JVM_ARGS = ("-Dcountryroads.scanThreads=3", "-Dcountryroads.deferAll=true")
 def ensure_jvm_args(path):
     mode = regular_file_mode(path)
     text = path.read_bytes() if mode is not None else b""
-    present = {line.strip() for line in text.splitlines()}
-    missing = [arg for arg in JVM_ARGS if arg.encode("ascii") not in present]
+    tokens = []
+    for line in text.splitlines():
+        for token in line.split():
+            if token.startswith(b"#"): 
+                break
+            tokens.append(token)
+    missing = []
+    for arg in JVM_ARGS:
+        key = (arg.split("=", 1)[0] + "=").encode("ascii") if "=" in arg else None
+        exact = arg.encode("ascii")
+        if not any(token.startswith(key) if key else token == exact for token in tokens):
+            missing.append(arg)
     if missing:
         newline = b"\r\n" if b"\r\n" in text else b"\n"
         with atomic_output(path, mode) as output:

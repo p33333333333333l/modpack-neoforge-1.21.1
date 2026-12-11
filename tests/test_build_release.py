@@ -64,6 +64,90 @@ class TranslationPackTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "symlink in translation pack"):
             build_release.build_translation_pack(self.source, self.staging)
 
+    def test_translation_pack_uses_local_git_tag_when_env_unset(self):
+        self.lang.write_text('{"a":"测试"}', encoding="utf-8")
+        env = {k: v for k, v in os.environ.items() if k not in ("GITHUB_REF_TYPE", "GITHUB_REF_NAME")}
+        with patch.dict(os.environ, env, clear=True), \
+                patch.object(build_release, "git", return_value="v1.2.3"):
+            version, tag = build_release.release_version()
+            pack = build_release.build_translation_pack(self.source, self.staging)
+        self.assertEqual((version, tag), ("v1.2.3", "v1.2.3"))
+        self.assertIn("/releases/download/v1.2.3/", pack["url"])
+
+
+class BuildReleaseTests(unittest.TestCase):
+    def test_make_index_sets_env_and_skips_null_source(self):
+        entries = [
+            {"side": "both", "path": "mods/both.jar", "source": {"provider": "modrinth"}},
+            {"side": "client", "path": "mods/client.jar", "source": {"provider": "modrinth"}},
+            {"side": "client", "path": "mods/manual.jar", "source": None},
+        ]
+        downloads = {
+            ("both", "mods/both.jar"): ("https://cdn.modrinth.com/both.jar", {"sha1": "a" * 40, "sha512": "b" * 128}, 10),
+            ("client", "mods/client.jar"): ("https://cdn.modrinth.com/client.jar", {"sha1": "c" * 40, "sha512": "d" * 128}, 20),
+        }
+        index = build_release.make_index(entries, downloads, {"minecraft": "1.21.1", "neoforge": "21.1.268"}, "v1")
+        self.assertEqual([f["path"] for f in index["files"]], ["mods/both.jar", "mods/client.jar"])
+        self.assertEqual(index["files"][0]["env"], {"client": "required", "server": "required"})
+        self.assertEqual(index["files"][1]["env"], {"client": "required", "server": "unsupported"})
+        self.assertEqual(index["files"][0]["fileSize"], 10)
+
+    def test_add_override_tree_packages_files_and_rejects_jars_and_symlinks(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            overrides = root / "overrides" / "server"
+            (overrides / "config").mkdir(parents=True)
+            cfg = overrides / "config" / "a.toml"
+            cfg.write_text("k = 1\n", encoding="utf-8")
+            archive_path = root / "out.zip"
+            with patch.object(build_release, "ROOT", root):
+                with ZipFile(archive_path, "w", ZIP_DEFLATED) as archive:
+                    build_release.add_override_tree(archive, cfg, "overrides/configureddefaults/config/a.toml")
+                    build_release.add_override_tree(archive, overrides / "config", "overrides/config")
+                with ZipFile(archive_path) as archive:
+                    self.assertEqual(sorted(archive.namelist()), [
+                        "overrides/config/a.toml",
+                        "overrides/configureddefaults/config/a.toml",
+                    ])
+
+                jar = overrides / "config" / "bad.jar"
+                jar.write_bytes(b"jar")
+                with ZipFile(archive_path, "w", ZIP_DEFLATED) as archive:
+                    with self.assertRaisesRegex(ValueError, "cannot include override"):
+                        build_release.add_override_tree(archive, overrides / "config", "overrides/config")
+                jar.unlink()
+
+                link = overrides / "config" / "link.toml"
+                link.symlink_to(cfg)
+                with ZipFile(archive_path, "w", ZIP_DEFLATED) as archive:
+                    with self.assertRaisesRegex(ValueError, "cannot include override"):
+                        build_release.add_override_tree(archive, overrides / "config", "overrides/config")
+
+    def test_release_notes_uses_license_filename_stem(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            lic = root / "licenses" / "Custom-Apache-2.0.txt"
+            lic.parent.mkdir(parents=True)
+            lic.write_text("Apache License", encoding="utf-8")
+            entries = [{
+                "side": "client",
+                "path": "mods/patched.jar",
+                "version": "1.0",
+                "sha256": "0" * 64,
+                "source": {
+                    "provider": "github",
+                    "url": "https://github.com/p33333333333333l/modpack-neoforge-1.21.1/releases/download/latest/patched-1.jar",
+                    "upstream": {"patch_commit": "deadbeef"},
+                    "license": "licenses/Custom-Apache-2.0.txt",
+                },
+            }]
+            baseline = {"minecraft": "1.21.1", "neoforge": "21.1.268", "java": 21}
+            pack = {"asset": "zh_cn.zip", "sha1": "a" * 40, "url": "https://example.com/zh_cn.zip"}
+            with patch.object(build_release, "ROOT", root):
+                notes = build_release.release_notes(entries, baseline, "v1", "c.mrpack", "s.zip", pack)
+            self.assertIn("<summary>Custom-Apache-2.0</summary>", notes)
+            self.assertIn("Apache License", notes)
+
 
 if __name__ == "__main__":
     unittest.main()
