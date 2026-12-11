@@ -83,6 +83,7 @@ python3 -B verify_pack.py pack.lock.json server "$SERVER_INSTANCE"
 主世界用 ReTerraForged: From the Ashes（FTA）0.0.36，双端安装。客户端装它是为了单人世界也用同一套地形，联机时不依赖客户端这一份。预设是 [fta-isles-v2](presets/reterraforged/fta-isles-v2.json)，世界高度 576（Y-64 到 Y511）。
 
 - **预设只在世界第一次启动前生效**：专服把数据包 [reterraforged-preset-1.21.1.zip](overrides/server/world/datapacks/reterraforged-preset-1.21.1.zip) 放进世界的 `datapacks/`，`level-type` 保持 `minecraft:normal`。单人用实例 `datapacks/` 里的同一个文件（构建时从服务端这份复制进 `.mrpack`，仓库不另存），在创建世界时拖入。
+- **地表裂隙收紧**：为减少平地走两步掉裂隙并照顾建筑体验，数据包在 6 个平坦群系（平原、向日葵平原、积雪平原、草甸、热带草原、热带草原高原）用 `neoforge:remove_carvers` 移除峡谷雕刻器（`minecraft:canyon`），全局峡谷概率降至 `0.005`、传统洞穴雕刻器降至 `0.07`，面条洞穴（`noodle.json`）封顶在 `Y < 48` 不破地表，地下矿洞与山地峡谷保留。仅改雕刻器和洞穴噪声，已有世界替换数据包后对未生成的新区块生效，新旧区块无断崖。
 - **首次启动慢**：新世界第一次启动到 `Done` 用了 494 秒，主要是 Country Roads 扫描道路时调用 FTA 的地形计算。之后重启约 6 秒。
 - **Millager**：`command_post_scan_radius` 从 6 改为 2。它在主线程同步取区块，FTA 测试服上触发过 60 秒看门狗崩溃。
 
@@ -99,7 +100,7 @@ python3 -B verify_pack.py pack.lock.json server "$SERVER_INSTANCE"
 
 这组耗时反映两套方案的整体表现，FTA 默认预设也更平缓。现用的岛屿预设让玩家从大陆中心平地出生，周边保留群岛和高山。同一范围内陆地占 71%，最高 Y351，7 个村庄中有 1 个疑似在海边低地被淹，待进游戏确认。具体参数见上方预设文件。
 
-改世界高度要同步改生成好的文件：`dimension_type/overworld.json` 和 `noise_settings/overworld.json` 的高度，`density_function/overworld/depth.json` 的梯度终点，以及洞穴 `noodle.json`、`spaghetti_2d.json` 的上限。专服不能导出预设，要用客户端预设界面的 Export As Datapack。
+改世界高度要同步改生成好的文件：`dimension_type/overworld.json` 和 `noise_settings/overworld.json` 的高度，`density_function/overworld/depth.json` 的梯度终点，以及洞穴 `spaghetti_2d.json` 的上限（`noodle.json` 已封顶在 `Y < 48`）。专服不能导出预设，要用客户端预设界面的 Export As Datapack。
 
 ## Infinite Railways
 

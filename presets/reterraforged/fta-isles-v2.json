@@ -1,6 +1,6 @@
 {
   "caves": {
-    "caveCarverProbability": 0.14285715,
+    "caveCarverProbability": 0.07,
     "cheeseCaveDepthOffset": 1.5625,
     "cheeseCaveProbability": 1.0,
     "deepCaveCarverProbability": 0.07,
@@ -8,7 +8,7 @@
     "largeOreVeins": true,
     "legacyCarverDistribution": false,
     "noodleCaveProbability": 1.0,
-    "ravineCarverProbability": 0.02,
+    "ravineCarverProbability": 0.005,
     "spaghettiCaveProbability": 1.0
   },
   "climate": {
