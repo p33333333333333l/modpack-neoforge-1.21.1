@@ -162,7 +162,7 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 | 项目 | 决定 | 依据 |
 |---|---|---|
 | Create Ultra 2.8 | 客户端默认启用 | 发行支持 1.21.1，已有的 Create、Iris 与 Colorwheel 满足渲染要求。2.8 修正工业铁窗和飞行器贴图错位。采用 LabPBR，飞行器和机械材质待实测。[发行说明](https://modrinth.com/resourcepack/create-ultra-pbr/version/JYLtWbwN) |
-| UltimaCraft PBR 1.9 | 保留收藏 | 贴图按 UltimaCraft 主包绘制。和 Stay True 叠加时，多处法线或高光会套在不同的底图上。1.9 支持 1.21.1，附带的 OptiFine 专用材质不会由 Iris 加载。[项目说明](https://modrinth.com/resourcepack/ultimacraft-pbr) |
+| UltimaCraft PBR 1.9 | 暂不装 | 贴图按 UltimaCraft 主包绘制。和 Stay True 叠加时，多处法线或高光会套在不同的底图上。1.9 支持 1.21.1，附带的 OptiFine 专用材质不会由 Iris 加载。[项目说明](https://modrinth.com/resourcepack/ultimacraft-pbr) |
 | Super Powers 1.72.1 | 12-11 移除 | 用户决定，已移出双端清单、内测服和收藏，并删除配套的 `kubejs/data` 命令回显规避脚本。 |
 | Raise Sound Limit Simplified 1.1.18（客户端） | 按需联测 | NeoForge 1.21.1 无外置硬前置。提高并发声源上限，并把部分声音处理移出渲染线程。1.1.17 修过声音重载线程问题，1.1.18 调整了并发数据结构。社区曾报告 NeoForge 1.21.1 正常退出时崩溃（[#29](https://github.com/RelativityMC/raise-sound-limit-simplified/issues/29)）。只有密集音效下出现掉音或帧时间尖峰时再单独测，检查连续重载资源、退出游戏和女仆自定义语音。 |
 | Dynamic Surroundings 0.4.9（OreCruncher，客户端） | 可选氛围模组 | 有 NeoForge 1.21.1 构建，无外置硬前置。环境音与 Ambient Environment 有重叠，脚步与 Presence Footsteps 有重叠。社区曾报告与本包同版本 Sable 2.0.6 的机械结构碰撞时卡顿（[#185](https://github.com/OreCruncher/DynamicSurroundingsFabric/issues/185)），作者称修复已随 0.4.7 发布，0.4.9 又限制了密集声源的空间计算。若试装，先用 Low 预设，关闭重复的环境音和脚步模块，并关闭 Enhanced Sound Processing 来隔离女仆语音测试，再以 Sable 碰撞场景比较帧时间。尚未在本包实测。 |
