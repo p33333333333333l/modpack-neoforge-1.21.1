@@ -29,7 +29,6 @@ SERVER_PRESET = "world/datapacks/reterraforged-preset-1.21.1.zip"
 CLIENT_SHARED_FROM_SERVER = (
     (SERVER_PRESET, f"datapacks/{Path(SERVER_PRESET).name}"),
     ("config/promaid-common.toml", "configureddefaults/config/promaid-common.toml"),
-    ("kubejs/data", "kubejs/data"),
 )
 SIDE_NAMES = {"client": "仅客户端", "server": "仅服务端", "both": "双端"}
 

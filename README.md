@@ -4,11 +4,10 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 
 ## 当前状态
 
-截至 2026-12-10：
+截至 2026-12-11：
 
-- 当前锁定清单共 266 条。200 个 JAR 为双端，47 个仅客户端，2 个仅服务端（Vouch、Heracles 官方版），另有 17 个客户端外置包。客户端应有 247 个 JAR 和 17 个锁定包，标准服务端应有 202 个 JAR。游戏内项目见首测清单。[锁定清单](pack.lock.json)
+- 当前锁定清单共 265 条。199 个 JAR 为双端，47 个仅客户端，2 个仅服务端（Vouch、Heracles 官方版），另有 17 个客户端外置包。客户端应有 246 个 JAR 和 17 个锁定包，标准服务端应有 201 个 JAR。游戏内项目见首测清单。[锁定清单](pack.lock.json)
 - 内测服已用 ReTerraForged: From the Ashes（FTA）新开世界，登录需要正版验证和 Vouch 0.4.1 的本服独立密码。
-- 内测服已开启游戏内命令成功提示，当前世界存档已保存 `sendCommandFeedback=true`。
 - BlueMap 移出标准服务端配装。隔离环境用同一 FTA 世界副本重启，状态查询返回 Minecraft 1.21.1，停服保存所有维度，进程正常退出。见[已知问题与补丁](#已知问题与补丁)。
 - 出生点周围 1,500 格已预生成，范围外探索仍可能卡顿。铁路只铺好一小部分，预生成效果和其他联机功能待验收。见 [卡顿](#卡顿)和[首测清单](#首测清单)。
 
@@ -24,8 +23,6 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 服务端安装脚本给新建的 `server.properties` 写入 `difficulty=normal`，已有实例需自行确认这一项；内测服已改为普通。移除 Moonlight 后，睡眠跳过夜晚的比例、Millager 野外戍民巡逻队和 Promaid 殉道坛生成沿用原版及各模组自身的默认值，已有世界保留这几项的存档值。
 
 进服时服务器会提示下载补充汉化包，接受后自动下载并启用，拒绝也能正常进服。这个包补上 144 个命名空间中 I18n 和其他汉化包都没有的 9,284 条简体中文，不覆盖已有译文。约 2,400 条合并自 CFPA 待合并 PR 和其他整合包的公开汉化，其余由本整合包自行翻译。包以 CC BY-NC-SA 4.0 发布，来源和许可见 [CREDITS](translations/zh_cn/CREDITS.md)。源文件在 `translations/zh_cn/`，单人游戏不会自动加载，需要时可从 Release 下载 `*-zh_cn-*.zip` 放进 `resourcepacks/`。
-
-单人和专服新世界默认开启命令成功提示。Super Powers 1.72.1 加载时会在没有启用其计分板开关的情况下关闭 `sendCommandFeedback`。双端预置会为尚未设置开关的世界启用提示一次，已有开关值继续生效。
 
 资源包从下到上依次为 Serilum Mod Translations（Collective 在非英文语言下联网下载的 Serilum 模组译文。原版读取启用列表时这个包还没下载，会把它从列表里删掉，所以整合包预置了它的 `data/serilum/translations/pack.mcmeta`，让它从首次启动起就处于启用状态。首次下载的译文要按 F3+T 或重启后才显示）、模组自带包、Stay True、机械动力附属汉化、Modded Swords x Punchy!、Hyper Punchy、Punchy Swimming Fix、Drigo 3D Lanterns、Just 3D Potions、Animated 3D Wind Charge、Fresh End Crystal、Itemed arrows、Waystones 材质、I18n 汉化、钠汉化、Explorer's Compass 结构汉化。Punchy Swimming Fix 只标了 1.21.9 以后的包格式，内容只有 Punchy 的动作文件；它和结构汉化一样预设为「不兼容仍启用」。
 
@@ -79,7 +76,6 @@ python3 -B verify_pack.py pack.lock.json server "$SERVER_INSTANCE"
 - 改配装前先冷备世界和 Vouch 数据。
 - 汉化包更新发布后，用新版服务端 ZIP 重新运行 `install_server.py`，或手动更新 `server.properties` 中的 `resource-pack`、`resource-pack-sha1`、`require-resource-pack` 和 `resource-pack-prompt`，然后重启服务器。
 - rcon 平时关闭，需要时临时打开，用完关闭并重启。
-- 已有世界要恢复命令成功提示，由有命令权限的玩家先运行 `/scoreboard players set sendCommandFeedback svm_ep.gamerule 1`，再运行 `/gamerule sendCommandFeedback true`。这样 Super Powers 下次加载时也会保留提示。
 - 专服冒烟测试要求到达 `Done` 后进程持续存活，游戏列表状态查询有响应。执行 `stop` 后各维度保存、进程以 `0` 退出、`level.dat` 非空。检查日志中是否有新增 `ERROR` 或 `FATAL`，已知启动和停服报错见[已知问题与补丁](#已知问题与补丁)。
 
 ## 地形
@@ -155,6 +151,7 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 
 | 项目 | 决定 | 依据 |
 |---|---|---|
+| Super Powers 1.72.1 | 12-11 移除 | 用户决定，已移出双端清单、内测服和收藏，并删除配套的 `kubejs/data` 命令回显规避脚本。 |
 | Raise Sound Limit Simplified 1.1.18（客户端） | 按需联测 | NeoForge 1.21.1 无外置硬前置。提高并发声源上限，并把部分声音处理移出渲染线程。1.1.17 修过声音重载线程问题，1.1.18 调整了并发数据结构。社区曾报告 NeoForge 1.21.1 正常退出时崩溃（[#29](https://github.com/RelativityMC/raise-sound-limit-simplified/issues/29)）。只有密集音效下出现掉音或帧时间尖峰时再单独测，检查连续重载资源、退出游戏和女仆自定义语音。 |
 | Dynamic Surroundings 0.4.9（OreCruncher，客户端） | 可选氛围模组 | 有 NeoForge 1.21.1 构建，无外置硬前置。环境音与 Ambient Environment 有重叠，脚步与 Presence Footsteps 有重叠。社区曾报告与本包同版本 Sable 2.0.6 的机械结构碰撞时卡顿（[#185](https://github.com/OreCruncher/DynamicSurroundingsFabric/issues/185)），作者称修复已随 0.4.7 发布，0.4.9 又限制了密集声源的空间计算。若试装，先用 Low 预设，关闭重复的环境音和脚步模块，并关闭 Enhanced Sound Processing 来隔离女仆语音测试，再以 Sable 碰撞场景比较帧时间。尚未在本包实测。 |
 | YuelingsPack 1.1（汉化资源包） | 不装 | 59 MB 中大部分是所属整合包的菜单背景图，对本包有用的只有 Create: Things and Misc 的译文。这部分改为合并 Miracles-Journey-I18N 的译文并自行补译，放进补充汉化包。 |
@@ -206,7 +203,7 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 | Modefite 1.0.1+1.21.1（仅客户端） | 12-10 待定 | 把 1.21.4 的物品模型定义移植到 1.21.1，上面一半 3D 包靠它。NeoForge 原生，无前置，GPL-3.0；NeoForge 1.21.1 只有 2026-05-12 这一版，5 个客户端 Mixin，其中一个改手持物品渲染，和 Punchy 改同一处。公开问题里没有 NeoForge 1.21.1 的崩溃；作者提示部分包自带的核心着色器会让资源重载失败。 |
 | Don't Punch My TACZ 0.5.3-beta.1 | 不装 | 自动把 Create 土豆加农炮、伸缩手、建造之杖等加进 Punchy 黑名单，beta 版。先实测这几样物品，出问题再在 Punchy（F8）里手动拉黑。 |
 | Immersive Interfaces 0.8（[Modrinth](https://modrinth.com/resourcepack/3sV1gvyJ)，仅客户端） | 12-10 不装 | 用户决定，已移出收藏。0.8 是最后一个标 1.21.1 的版本，格式 15–97。重绘原版界面，模组界面不变，和 Mandala's GUI 不装的理由相同。它改写 `rendertype_text` 等核心着色器，并用 `zh_cn.json` 把箱子等容器标题换成私用区字形来画插图。GitHub 有 50 多个未关闭问题，其中 1.21.1 NeoForge 上容器里堆叠数字被物品图标挡住（[#95](https://github.com/Shrimpsnail/Immersive-Interfaces/issues/95)），箱子界面和其他模组冲突时错乱（[#96](https://github.com/Shrimpsnail/Immersive-Interfaces/issues/96)），开光影时文字出现条纹（[#85](https://github.com/Shrimpsnail/Immersive-Interfaces/issues/85)）。与现有包只有 Hyper Punchy 的外语文件和图集文件重叠，图集会合并。都是社区反馈，未实机复现。 |
-| Stay True（[CurseForge](https://www.curseforge.com/minecraft/texture-packs/stay-true)，仅客户端） | 12-10 装 `Stay_True_1.21.zip` | 用户决定，排在模组自带包之上、其他资源包之下，Punchy 和 3D 包可覆盖它。还替换了草和树叶的群系颜色图（`colormap/grass.png`、`foliage.png`）。原版风格的方块材质，作者未出 1.21.1 专版，`Stay_True_1.21.zip` 的格式 34 适用于 1.21.1。改 141 个原版方块状态（随机朝向和变体），与现有资源包无重叠，只与 svm-powers 的石按钮模型重叠。包里 1,422 个连接纹理文件需要 OptiFine 或 Continuity，本包没有这两者，会被忽略，基础材质不受影响。CurseForge 没有公开 issue 区。 |
+| Stay True（[CurseForge](https://www.curseforge.com/minecraft/texture-packs/stay-true)，仅客户端） | 12-10 装 `Stay_True_1.21.zip` | 用户决定，排在模组自带包之上、其他资源包之下，Punchy 和 3D 包可覆盖它。还替换了草和树叶的群系颜色图（`colormap/grass.png`、`foliage.png`）。原版风格的方块材质，作者未出 1.21.1 专版，`Stay_True_1.21.zip` 的格式 34 适用于 1.21.1。改 141 个原版方块状态（随机朝向和变体），与现有资源包无重叠。包里 1,422 个连接纹理文件需要 OptiFine 或 Continuity，本包没有这两者，会被忽略，基础材质不受影响。CurseForge 没有公开 issue 区。 |
 | Slightly Improved Font 1.1.6（[CurseForge](https://www.curseforge.com/minecraft/texture-packs/slightly-improved-font)，仅客户端） | 12-10 不装 | 用户决定，已移出收藏。latvian.dev 制作。只替换 5 张字体贴图（英文、带重音字母、非拉丁欧洲文字、灾厄村民字母、附魔文字），格式 15–9999。中文字形不变，中英混排时英文会换成新字形。与现有资源包和模组无文件重叠。 |
 | Better Lanterns、Ray's 3D Rails / Ladders 等 3D 资源包 | 未装 | Pixlli 已移除，可重新评估这些包。3D Crops 仍使用 1.21.4 格式，Better 3D Beds 仍需要 EMF。 |
 | Fancy Block Particles Renewed 21.1.6.0 | 12-09 暂缓 | NeoForge 上有方块变黑（[#54](https://github.com/Hantonik/FancyBlockParticles/issues/54)）和渲染不安全导致崩溃（[#74](https://github.com/Hantonik/FancyBlockParticles/issues/74)）的未关闭报告，Sable 本身也改粒子。 |

@@ -3308,20 +3308,6 @@
   },
   {
    "side": "both",
-   "path": "mods/svm-powers-1.72.1.jar",
-   "sha256": "ea5837415123d2d03cb74acd9adc1857a4b9a206f845551ab55573a4e0e392ad",
-   "version": "1.72.1",
-   "source": {
-    "provider": "modrinth",
-    "project_id": "34GeP0Mj",
-    "version_id": "708q3a35",
-    "url": "https://cdn.modrinth.com/data/34GeP0Mj/versions/708q3a35/svm-powers-1.72.1.jar",
-    "release_url": "https://modrinth.com/mod/34GeP0Mj/version/708q3a35",
-    "sha512": "03aef47e60c2f502331f41ffa9d62fee7f143f8c700b13ca36cd7fd125c1f1e6d263e8d4c8c009f857d29c0141fc6579aceb5e87940018a68cb3eab4d5cb68f8"
-   }
-  },
-  {
-   "side": "both",
    "path": "mods/target_dummy_dependency_fix-1.21.1-neoforge-1.5.jar",
    "sha256": "6f11c924d2589beb80fc55b8064e70311dfa77ecbe8e58411adfe8ef43a6a3be",
    "version": "1.21.1-neoforge-1.5",
