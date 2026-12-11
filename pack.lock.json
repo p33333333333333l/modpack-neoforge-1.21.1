@@ -4249,6 +4249,24 @@
     "sha512": "bfb70d2c05ed1021801a168de3abbe271c4af391e2aef7c59936569b448eb004027b12fd595c69ca50547c76bcf6ca7246e73fa97c0ac20f5b9cb09e644b4503",
     "official_hashes_verified": []
    }
+  },
+  {
+   "side": "client",
+   "path": "resourcepacks/Create_Ultra_2.8.zip",
+   "sha256": "a04cf7e89482c49121387ce08676b079a9fd6ed598a4927c1b84e6ab51120cd5",
+   "version": "2.8",
+   "source": {
+    "provider": "modrinth",
+    "project_id": "9wrMXul2",
+    "version_id": "JYLtWbwN",
+    "url": "https://cdn.modrinth.com/data/9wrMXul2/versions/JYLtWbwN/Create_Ultra_2.8.zip",
+    "release_url": "https://modrinth.com/resourcepack/create-ultra-pbr/version/JYLtWbwN",
+    "sha512": "46300d94f201a53a6385f93690a088bc77d28940d77700f724be47ac72d0f9a2596eeab25c6a73e4ad31a5651b292c84d93905ed549ec790b51e80e5288d3953",
+    "official_hashes_verified": [
+     "sha1",
+     "sha512"
+    ]
+   }
   }
  ]
 }

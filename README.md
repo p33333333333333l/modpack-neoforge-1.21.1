@@ -6,7 +6,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 
 截至 2026-12-12：
 
-- 当前锁定清单共 263 条。197 个 JAR 为双端，47 个仅客户端，2 个仅服务端（Vouch、Heracles 官方版），另有 17 个客户端外置包。客户端应有 244 个 JAR 和 17 个锁定包，标准服务端应有 199 个 JAR。游戏内项目见首测清单。[锁定清单](pack.lock.json)
+- 当前锁定清单共 264 条。197 个 JAR 为双端，47 个仅客户端，2 个仅服务端（Vouch、Heracles 官方版），另有 18 个客户端外置包。客户端应有 244 个 JAR 和 18 个锁定包，标准服务端应有 199 个 JAR。游戏内项目见首测清单。[锁定清单](pack.lock.json)
 - 内测服已于 12-11 用 ReTerraForged: From the Ashes（FTA）重新开世界，全程使用收紧地表裂隙后的预设，旧世界已归档。登录需要正版验证和 Vouch 0.4.1 的本服独立密码。
 - BlueMap 移出标准服务端配装，内测服在清单之外单独保留一份，网页地图 `map.p3l.me` 已恢复。BlueMap 只在区域文件保存后更新，已保存的区块才会上地图，预生成的区块和玩家新走到的区域要等保存后才陆续上地图。带 BlueMap 的这次启动没有再触发看门狗。见[已知问题与补丁](#已知问题与补丁)。
 - 保留当前世界。12-12 已把出生点周围的预生成方块扩大到 2,000 格半径，63,001 个区块全部完整。扩圈后的游玩表现待验收。见[地形](#地形)、[卡顿](#卡顿)和[首测清单](#首测清单)。
@@ -19,13 +19,15 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 - **客户端**用 Axolotl Launcher 或 Prism Launcher 导入 `.mrpack`，启动器会下载模组及 Heracles 补丁。部分启动器可能限制 CurseForge 下载，含此类链接的包不能上传到 Modrinth 网站。
 - **服务端**用 Python 3.8+，解压 ZIP 后运行 `python3 -B install_server.py /path/to/server`。脚本校验 NeoForge 安装器后执行，再下载并校验模组、复制配置和地形数据包。升级前先停服并备份，移出不在当前服务端清单中的 JAR。`--force` 会覆盖同名预置文件。接受 Minecraft EULA 后可加 `--accept-eula` 写入同意记录。详见 Release 说明。
 
-新实例预设启用资源包，语言为简体中文，最大帧率为无限制。为减轻帧率压力，渲染距离 10、模拟距离 8、粒子「减少」、生物群系过渡 1、关闭实体阴影、云为「快速」。视场角默认 100，界面尺寸默认 5（窗口放不下时游戏自动降到最大可用档）。默认开启高级提示框（物品提示显示物品 ID 和耐久，等同按 F3+H）。原版会把 `advancedItemTooltips` 写进每个实例的 `options.txt`，所以这项只对新实例生效，已有实例按一次 F3+H 即可。Distant Horizons 默认不渲染（「Distant Horizons 设置 → 启用渲染」可打开）。光影默认开启 Complementary Unbound，设置按维护者当前配置预置（`configureddefaults/config/iris.properties` 和 `configureddefaults/shaderpacks/ComplementaryUnbound_r5.10.1.zip.txt`）：阴影渲染距离 32，日月样式 `SUN_MOON_STYLE_DEFINE=1`，其余为光影默认值。显卡吃力时可在「视频设置 → 光影包」关闭。Complementary Unbound 自带的语言文件只有英文，许可也不允许整合包改动光影包内容，所以光影设置的中文放在 `kubejs/assets/minecraft/lang/zh_cn.json`。这份译文是本整合包自己翻译的，KubeJS 会把它作为常驻资源加载，Iris 查找选项名时会优先用游戏语言表里的条目，所以不用改光影包，玩家也不用做任何操作。光影更新后运行 `python3 tools/shader_lang.py <光影包 zip>` 检查有没有缺漏或多余的键。Diorama 地图按维护者当前设置预置（`configureddefaults/diorama/config.json`）：左上角 96 像素方形小地图、锁定北向，显示指南针、坐标和生物群系，雷达显示玩家、生物和掉落物头像，死亡点、床位置和路点都会标出。多人游戏列表预置「丸子星（国内线路）」`mc.p3l.me` 和「丸子星（海外线路）」`mc-global.p3l.me`（`configureddefaults/servers.dat`）。Quark 的「整理容器物品栏」和「整理玩家物品栏」默认绑定鼠标中键（`configureddefaults/options.txt` 里的 `key_quark.keybind.sort_container` 和 `key_quark.keybind.sort_player`）。它们与原版选取方块同键，改键界面会标红，但功能不冲突：整理只在容器界面生效，世界里中键仍是选取方块。键位和上面的视频设置不同，NeoForge 在模组加载完成后会重新读取 `key_` 开头的条目，所以新实例首次启动就带上这两个绑定；已有实例的 `options.txt` 里这两行已被游戏保存为 `key.keyboard.unknown`，预设不会覆盖，需要玩家自己改键，或删掉这两行后重启。这些预设由 Configured Defaults 在实例没有对应文件时写入，`options.txt` 缺的项会补上，更新整合包不会覆盖玩家改过的设置。
+新实例预设启用资源包，语言为简体中文，最大帧率为无限制。为减轻帧率压力，渲染距离 10、模拟距离 8、粒子「减少」、生物群系过渡 1、关闭实体阴影、云为「快速」。视场角默认 100，界面尺寸默认 5（窗口放不下时游戏自动降到最大可用档）。默认开启高级提示框（物品提示显示物品 ID 和耐久，等同按 F3+H）。原版会把 `advancedItemTooltips` 写进每个实例的 `options.txt`，所以这项只对新实例生效，已有实例按一次 F3+H 即可。Distant Horizons 默认不渲染（「Distant Horizons 设置 → 启用渲染」可打开）。光影默认开启 Complementary Unbound，设置按维护者当前配置预置（`configureddefaults/config/iris.properties` 和 `configureddefaults/shaderpacks/ComplementaryUnbound_r5.10.1.zip.txt`）：阴影渲染距离 32，日月样式 `SUN_MOON_STYLE_DEFINE=1`，资源包支持与视差映射详见下文，其余为光影默认值。显卡吃力时可在「视频设置 → 光影包」关闭。Complementary Unbound 自带的语言文件只有英文，许可也不允许整合包改动光影包内容，所以光影设置的中文放在 `kubejs/assets/minecraft/lang/zh_cn.json`。这份译文是本整合包自己翻译的，KubeJS 会把它作为常驻资源加载，Iris 查找选项名时会优先用游戏语言表里的条目，所以不用改光影包，玩家也不用做任何操作。光影更新后运行 `python3 tools/shader_lang.py <光影包 zip>` 检查有没有缺漏或多余的键。Diorama 地图按维护者当前设置预置（`configureddefaults/diorama/config.json`）：左上角 96 像素方形小地图、锁定北向，显示指南针、坐标和生物群系，雷达显示玩家、生物和掉落物头像，死亡点、床位置和路点都会标出。多人游戏列表预置「丸子星（国内线路）」`mc.p3l.me` 和「丸子星（海外线路）」`mc-global.p3l.me`（`configureddefaults/servers.dat`）。Quark 的「整理容器物品栏」和「整理玩家物品栏」默认绑定鼠标中键（`configureddefaults/options.txt` 里的 `key_quark.keybind.sort_container` 和 `key_quark.keybind.sort_player`）。它们与原版选取方块同键，改键界面会标红，但功能不冲突：整理只在容器界面生效，世界里中键仍是选取方块。键位和上面的视频设置不同，NeoForge 在模组加载完成后会重新读取 `key_` 开头的条目，所以新实例首次启动就带上这两个绑定；已有实例的 `options.txt` 里这两行已被游戏保存为 `key.keyboard.unknown`，预设不会覆盖，需要玩家自己改键，或删掉这两行后重启。这些预设由 Configured Defaults 在实例没有对应文件时写入，`options.txt` 缺的项会补上，更新整合包不会覆盖玩家改过的设置。
 
 服务端安装脚本给新建的 `server.properties` 写入 `difficulty=normal`，已有实例需自行确认这一项；内测服已改为普通。移除 Moonlight 后，睡眠跳过夜晚的比例、Millager 野外戍民巡逻队和 Promaid 殉道坛生成沿用原版及各模组自身的默认值，已有世界保留这几项的存档值。
 
 进服时服务器会提示下载补充汉化包，接受后自动下载并启用，拒绝也能正常进服。这个包补上 144 个命名空间中 I18n 和其他汉化包都没有的 9,284 条简体中文，不覆盖已有译文。约 2,400 条合并自 CFPA 待合并 PR 和其他整合包的公开汉化，其余由本整合包自行翻译。包以 CC BY-NC-SA 4.0 发布，来源和许可见 [CREDITS](translations/zh_cn/CREDITS.md)。源文件在 `translations/zh_cn/`，单人游戏不会自动加载，需要时可从 Release 下载 `*-zh_cn-*.zip` 放进 `resourcepacks/`。
 
-资源包从下到上依次为 Serilum Mod Translations（Collective 在非英文语言下联网下载的 Serilum 模组译文。原版读取启用列表时这个包还没下载，会把它从列表里删掉，所以整合包预置了它的 `data/serilum/translations/pack.mcmeta`，让它从首次启动起就处于启用状态。首次下载的译文要按 F3+T 或重启后才显示）、模组自带包、Stay True、机械动力附属汉化、Modded Swords x Punchy!、Hyper Punchy、Punchy Swimming Fix、Drigo 3D Lanterns、Just 3D Potions、Animated 3D Wind Charge、Fresh End Crystal、Itemed arrows、Waystones 材质、I18n 汉化、钠汉化、Explorer's Compass 结构汉化。Punchy Swimming Fix 只标了 1.21.9 以后的包格式，内容只有 Punchy 的动作文件；它和结构汉化一样预设为「不兼容仍启用」。
+资源包从下到上依次为 Serilum Mod Translations（Collective 在非英文语言下联网下载的 Serilum 模组译文。原版读取启用列表时这个包还没下载，会把它从列表里删掉，所以整合包预置了它的 `data/serilum/translations/pack.mcmeta`，让它从首次启动起就处于启用状态。首次下载的译文要按 F3+T 或重启后才显示）、模组自带包、Create Ultra、Stay True、机械动力附属汉化、Modded Swords x Punchy!、Hyper Punchy、Punchy Swimming Fix、Drigo 3D Lanterns、Just 3D Potions、Animated 3D Wind Charge、Fresh End Crystal、Itemed arrows、Waystones 材质、I18n 汉化、钠汉化、Explorer's Compass 结构汉化。Punchy Swimming Fix 只标了 1.21.9 以后的包格式，内容只有 Punchy 的动作文件；它和结构汉化一样预设为「不兼容仍启用」。
+
+新实例的 Complementary Unbound 预设使用 LabPBR（`RP_MODE=3`），关闭视差遮蔽映射（POM）。已有实例下载 Create Ultra 并按上述顺序启用，再到「视频设置 → 光影包 → 光影包设置」将「资源包支持」设为 LabPBR。
 
 | 包 | 版本 | 用途 |
 |---|---|---|
@@ -43,6 +45,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 | [Explorer's Compass 结构汉化](https://modrinth.com/resourcepack/nphazg3u/version/Qhg472r3) | v3.3 | 探险家指南针的结构名汉化 |
 | [机械动力附属汉化包](https://modrinth.com/resourcepack/b1AN6IrD/version/6IpPawOQ) | 2.0.1 | 补充 Sable 等模组的缺失译名 |
 | [Complementary Unbound](https://modrinth.com/shader/R6NEzAwj/version/6R8q1g3h)（光影） | r5.10.1 | 需要 Iris |
+| [Create Ultra](https://modrinth.com/resourcepack/create-ultra-pbr/version/JYLtWbwN) | 2.8 | 机械动力及部分附属的 LabPBR 材质 |
 | [Towers of the Wild: Reworked](https://modrinth.com/datapack/iqOgCgNa/version/ZX6y4Poc)（数据包） | 4.4.4 Regular | 野外高塔 |
 | [Hopo Better Ruined Portals](https://modrinth.com/datapack/hIpLSyga/version/LPzbrvx2)（数据包） | 1.4.4b | 废弃传送门改版 |
 | [Panda Temple](https://modrinth.com/datapack/z0qJSbtP/version/iH5FicSI)（数据包） | V1-1.21+ | 竹林熊猫神殿 |
@@ -158,6 +161,8 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 
 | 项目 | 决定 | 依据 |
 |---|---|---|
+| Create Ultra 2.8 | 客户端默认启用 | 发行支持 1.21.1，已有的 Create、Iris 与 Colorwheel 满足渲染要求。2.8 修正工业铁窗和飞行器贴图错位。采用 LabPBR，飞行器和机械材质待实测。[发行说明](https://modrinth.com/resourcepack/create-ultra-pbr/version/JYLtWbwN) |
+| UltimaCraft PBR 1.9 | 保留收藏 | 贴图按 UltimaCraft 主包绘制。和 Stay True 叠加时，多处法线或高光会套在不同的底图上。1.9 支持 1.21.1，附带的 OptiFine 专用材质不会由 Iris 加载。[项目说明](https://modrinth.com/resourcepack/ultimacraft-pbr) |
 | Super Powers 1.72.1 | 12-11 移除 | 用户决定，已移出双端清单、内测服和收藏，并删除配套的 `kubejs/data` 命令回显规避脚本。 |
 | Raise Sound Limit Simplified 1.1.18（客户端） | 按需联测 | NeoForge 1.21.1 无外置硬前置。提高并发声源上限，并把部分声音处理移出渲染线程。1.1.17 修过声音重载线程问题，1.1.18 调整了并发数据结构。社区曾报告 NeoForge 1.21.1 正常退出时崩溃（[#29](https://github.com/RelativityMC/raise-sound-limit-simplified/issues/29)）。只有密集音效下出现掉音或帧时间尖峰时再单独测，检查连续重载资源、退出游戏和女仆自定义语音。 |
 | Dynamic Surroundings 0.4.9（OreCruncher，客户端） | 可选氛围模组 | 有 NeoForge 1.21.1 构建，无外置硬前置。环境音与 Ambient Environment 有重叠，脚步与 Presence Footsteps 有重叠。社区曾报告与本包同版本 Sable 2.0.6 的机械结构碰撞时卡顿（[#185](https://github.com/OreCruncher/DynamicSurroundingsFabric/issues/185)），作者称修复已随 0.4.7 发布，0.4.9 又限制了密集声源的空间计算。若试装，先用 Low 预设，关闭重复的环境音和脚步模块，并关闭 Enhanced Sound Processing 来隔离女仆语音测试，再以 Sable 碰撞场景比较帧时间。尚未在本包实测。 |
@@ -288,3 +293,4 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 15. **女仆自定义语音**：更新客户端并进服后，为女仆选 `felyne_cat`，互动确认播放猫叫。2026-12-10 用户在 `034a0f3` 客户端确认已生效。
 16. **补充汉化包**：语言为简体中文时进内测服，接受资源包提示后，「选项 → 资源包」顶部出现「整合包补充汉化」；Archeological、Hexalia、Punchy、Create: Things and Misc 的物品名和提示显示中文，原有 I18n 译文不变；拒绝提示也能进服。
 17. **容器整理**。在单人世界和联机服分别打开单箱和双箱，确认整理按钮悬停时只显示 Quark 的「整理容器」，点击后箱内物品正常排序。用新构建的 `.mrpack` 新建实例，首次启动后在「选项 → 按键」里确认「整理容器物品栏」和「整理玩家物品栏」已是鼠标中键，打开容器按中键能排序，世界里中键仍是选取方块；再用已有实例启动一次，确认预设不改写玩家保存过的键位。
+18. **Create Ultra**。新导入实例首次启动后确认 Create Ultra 已启用且光影使用 LabPBR。进入世界观察铜外壳、工业铁窗、传动轴与运行中的 Sable 飞行器，对比关闭资源包前后的反光和帧时间，确认无缺失贴图和异常闪烁。
