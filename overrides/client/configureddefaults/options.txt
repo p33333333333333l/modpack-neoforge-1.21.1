@@ -12,3 +12,5 @@ renderClouds:"fast"
 fov:0.75
 guiScale:5
 advancedItemTooltips:true
+key_quark.keybind.sort_container:key.mouse.middle
+key_quark.keybind.sort_player:key.mouse.middle
