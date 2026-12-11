@@ -7,9 +7,9 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 截至 2026-12-11：
 
 - 当前锁定清单共 265 条。199 个 JAR 为双端，47 个仅客户端，2 个仅服务端（Vouch、Heracles 官方版），另有 17 个客户端外置包。客户端应有 246 个 JAR 和 17 个锁定包，标准服务端应有 201 个 JAR。游戏内项目见首测清单。[锁定清单](pack.lock.json)
-- 内测服已用 ReTerraForged: From the Ashes（FTA）新开世界，登录需要正版验证和 Vouch 0.4.1 的本服独立密码。
-- BlueMap 移出标准服务端配装。隔离环境用同一 FTA 世界副本重启，状态查询返回 Minecraft 1.21.1，停服保存所有维度，进程正常退出。见[已知问题与补丁](#已知问题与补丁)。
-- 出生点周围 1,500 格已预生成，范围外探索仍可能卡顿。铁路只铺好一小部分，预生成效果和其他联机功能待验收。见 [卡顿](#卡顿)和[首测清单](#首测清单)。
+- 内测服已于 12-11 用 ReTerraForged: From the Ashes（FTA）重新开世界，全程使用收紧地表裂隙后的预设，旧世界已归档。登录需要正版验证和 Vouch 0.4.1 的本服独立密码。
+- BlueMap 移出标准服务端配装，内测服在清单之外单独保留一份，网页地图 `map.p3l.me` 已恢复。BlueMap 只在区域文件保存后更新，目前已画出出生点周围完整生成的区块，渲染线程空闲，其余区块要等保存后才上地图。带 BlueMap 的这次启动没有再触发看门狗。见[已知问题与补丁](#已知问题与补丁)。
+- 新世界还没有预生成，目前只生成了出生点周围一小块，范围外探索仍可能卡顿。预生成效果和其他联机功能待验收。见 [卡顿](#卡顿)和[首测清单](#首测清单)。
 
 ## 安装
 
@@ -83,8 +83,8 @@ python3 -B verify_pack.py pack.lock.json server "$SERVER_INSTANCE"
 主世界用 ReTerraForged: From the Ashes（FTA）0.0.36，双端安装。客户端装它是为了单人世界也用同一套地形，联机时不依赖客户端这一份。预设是 [fta-isles-v2](presets/reterraforged/fta-isles-v2.json)，世界高度 576（Y-64 到 Y511）。
 
 - **预设只在世界第一次启动前生效**：专服把数据包 [reterraforged-preset-1.21.1.zip](overrides/server/world/datapacks/reterraforged-preset-1.21.1.zip) 放进世界的 `datapacks/`，`level-type` 保持 `minecraft:normal`。单人用实例 `datapacks/` 里的同一个文件（构建时从服务端这份复制进 `.mrpack`，仓库不另存），在创建世界时拖入。
-- **地表裂隙收紧**：为减少平地走两步掉裂隙并照顾建筑体验，数据包在 6 个平坦群系（平原、向日葵平原、积雪平原、草甸、热带草原、热带草原高原）用 `neoforge:remove_carvers` 移除峡谷雕刻器（`minecraft:canyon`），全局峡谷概率降至 `0.005`、传统洞穴雕刻器降至 `0.07`，面条洞穴（`noodle.json`）封顶在 `Y < 48` 不破地表，地下矿洞与山地峡谷保留。仅改雕刻器和洞穴噪声，已有世界替换数据包后对未生成的新区块生效，新旧区块无断崖。
-- **首次启动慢**：新世界第一次启动到 `Done` 用了 494 秒，主要是 Country Roads 扫描道路时调用 FTA 的地形计算。之后重启约 6 秒。
+- **地表裂隙收紧**：为减少平地走两步掉裂隙并照顾建筑体验，数据包在 6 个平坦群系（平原、向日葵平原、积雪平原、草甸、热带草原、热带草原高原）用 `neoforge:remove_carvers` 移除峡谷雕刻器（`minecraft:canyon`），全局峡谷概率降至 `0.005`、传统洞穴雕刻器降至 `0.07`，面条洞穴（`noodle.json`）封顶在 `Y < 48` 不破地表，地下矿洞与山地峡谷保留。仅改雕刻器和洞穴噪声，已有世界替换数据包后对未生成的新区块生效，新旧区块无断崖。内测服已按新预设重新开世界：出生点周围 107 个完整生成的区块里没有扫描到按高度图统计的连片地表深沟，旧世界预生成区（12-09 收紧前生成）同口径在 37,889 个区块里有 571 个。样本太小，降幅要等大范围生成后再统计。
+- **首次启动慢**：12-09 的 FTA 世界第一次启动到 `Done` 用了 494 秒，主要是 Country Roads 扫描道路时调用 FTA 的地形计算，之后重启约 6 秒。12-11 的新世界第一次启动用了 27.6 秒，之后两次重启约 9 秒。
 - **Millager**：`command_post_scan_radius` 从 6 改为 2。它在主线程同步取区块，FTA 测试服上触发过 60 秒看门狗崩溃。
 
 ### 为什么换成 FTA
@@ -122,7 +122,9 @@ Create: Infinite Railways 0.3.1 和前置 Railways Untold 1.2.2 装在两端，�
 
 12-08 玩家进服时，主线程等新区块生成，3 分钟内停了 3 次，最长 52 秒。有一次线程转储显示 Millager 0.7.7 的 `millager$findNearStructures` 同步调用 `Level.getChunk`，当时同机其他进程也占用了 CPU 和内存。
 
-12-09 无人在线时用 Chunky 预生成出生点周围 1,500 格，43 分钟完成 35,721 个区块。预生成期间 3 次 `Can't keep up`，最长落后 19 秒。覆盖范围内的实际游玩表现待联测。见[首测清单](#首测清单)。
+12-09（旧世界）无人在线时用 Chunky 预生成出生点周围 1,500 格，43 分钟完成 35,721 个区块。预生成期间 3 次 `Can't keep up`，最长落后 19 秒。覆盖范围内的实际游玩表现待联测。见[首测清单](#首测清单)。
+
+12-11 新世界还没有预生成，是否重跑 Chunky 待定。
 
 12-10 内测服反复卡顿的主因是 Ketket's FurniCraft 每 tick 序列化全部实体，已移除，见[选装取舍](#选装取舍)。
 
@@ -241,9 +243,9 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 - **BluemapCreateEntityAddon 1.3.0-5.7** 把整段弯轨或坡轨画在起点高清瓦片，起点离开加载范围后整段消失，调高 `hires-slider-default` 无效。内测服用 `createentityaddon-1.3.0-5.7-tileclip2.jar` 按瓦片分画。本地 225 块瓦片渲染耗时 25.8 秒（原版 25.7 秒），近景和斜视角均能看到完整双线。换 JAR 后重启专服，再用 `bluemap force-update <地图 ID>` 重画瓦片。修复已提交上游 [PR #16](https://github.com/BeneHenke/BluemapCreateEntityAddon/pull/16)（基于 1.4.0 分支重写，待合并），上游发布后换回官方版。[#15](https://github.com/BeneHenke/BluemapCreateEntityAddon/issues/15)
 - **Create Stuff 'N Additions 2.1.5a** 默认禁用踏云附魔效果。服务端预置 `config/create-stuff-additions.toml` 已设 `enableAboveCloudEnchant=true`，修改后要重启，服务器会同步配置。
 - **Relics 0.12.13 和 Create Stuff 'N Additions 2.1.5a** 在隔离专服启动时各报一次 `invalid dist DEDICATED_SERVER`。Relics 尝试加载客户端 `Screen`，Create Stuff 'N Additions 尝试加载 `AbstractClientPlayer`。两处模组注入（Mixin）被跳过，专服仍到达 `Done`。
-- **隔离专服的数据加载**：Create Factory 0.7b 的三条焦糖配方引用未安装的可选联动模组 Create Confectionery，读取失败后被跳过。启动日志还记录了其他配方、标签、战利品表和数据包路径的加载错误，受影响内容待逐项联测。隔离服两次启动时，Starfield Pastoral 均在第一个游戏刻之前记录了一次约 10 秒的 `SERVER_STALL`。移除 BlueMap 后，状态查询和存档正常完成。
+- **隔离专服的数据加载**：Create Factory 0.7b 的三条焦糖配方引用未安装的可选联动模组 Create Confectionery，读取失败后被跳过。启动日志还记录了其他配方、标签、战利品表和数据包路径的加载错误，受影响内容待逐项联测。启动时主线程在第一个游戏刻之前会停约 10 秒，`SERVER_STALL` 由 StardewCraft 的诊断打印，堆栈落在 Promaid 1.4.0 扫描外部蓝图（`BlueprintFileIo.scanExternalBlueprints`），与 Starfield Pastoral 无关；新世界三次启动各出现一次，有无 BlueMap 都一样。移除 BlueMap 后，状态查询和存档正常完成。
 - **Country Roads 1.0.0-beta.10**：隔离服在建档后不久执行 `stop`，尚未完成的道路补绘任务报 `CancellationException: world closed`。首轮日志确认 13 个维度保存成功，并生成了非空的 `level.dat`。
-- **BlueMap 5.7、Country Roads 1.0.0-beta.10 与 FTA 0.0.36**：隔离服重启时打印 `Done` 后，BlueMap 的 `onServerStarted` 在主线程同步保存区块。线程转储显示区块生成线程在 `RoadNetwork.plansNear` 等待道路计划，扫描线程仍在计算地形。约 60 秒后看门狗终止进程，退出码为 1。5.4 至 5.6 同样会在这个回调同步存档。世界副本仅移除 BlueMap 后，通过状态查询和保存退出。需要网页地图的部署应先在存档副本验证重启、状态查询和保存退出。已有标准实例升级前，将 `bluemap-5.7-neoforge.jar` 移出 `mods/`。
+- **BlueMap 5.7、Country Roads 1.0.0-beta.10 与 FTA 0.0.36**：隔离服重启时打印 `Done` 后，BlueMap 的 `onServerStarted` 在主线程同步保存区块。线程转储显示区块生成线程在 `RoadNetwork.plansNear` 等待道路计划，扫描线程仍在计算地形。约 60 秒后看门狗终止进程，退出码为 1。5.4 至 5.6 同样会在这个回调同步存档。世界副本仅移除 BlueMap 后，通过状态查询和保存退出。需要网页地图的部署应先在存档副本验证重启、状态查询和保存退出。已有标准实例升级前，将 `bluemap-5.7-neoforge.jar` 移出 `mods/`。12-11 新世界带 BlueMap 启动了一次，BlueMap 在 `Done` 后 16 秒加载完成，没有再触发看门狗；只观察了一次，原因未查。
   - Country Roads 的源码解释了为什么已有 `deferAll=true` 仍会卡住。已保存到洞穴雕刻阶段的区块会绕过道路延后登记，继续生成地物时仍可能同步等待道路规划。两秒放行只覆盖 `ServerChunkCache` 的取区块调用，BlueMap 触发的 `ChunkMap.saveAllChunks` 直接等待区块，绕过了这项保护。[延后登记源码](https://github.com/ProfetGit/country-roads/blob/b90b3c767315b1109c6ba9803825902991b9a9a2/src/main/java/io/github/profetgit/countryroads/mixin/ChunkGateMixin.java#L38-L44) · [等待保护源码](https://github.com/ProfetGit/country-roads/blob/b90b3c767315b1109c6ba9803825902991b9a9a2/src/main/java/io/github/profetgit/countryroads/mixin/ChunkWaitMixin.java#L31-L65)
 - **Touhou Little Maid Promaid 1.4.0** 默认开启内置日语语音（`jarPackEnabled`），在系统消息、排班和亲昵台词时播放，优先级高于车万女仆语音包，播放时还会静音原生语音包，玩家切换的语音包听起来像没生效。联机时由服务端决定是否播放，单人用实例自己的配置，所以两端都预置了 `config/promaid-common.toml`，其中 `jarPackEnabled=false`：专服在 `overrides/server/config/`，客户端在构建 `.mrpack` 时复用服务端这份并放进 `configureddefaults/config/`（实例没有这个文件时才写入，仓库不另存）。关闭后，没装语音包的玩家听车万女仆自带的默认语音。改专服配置后要重启。
 - **声音物理**：暂不装 Sound Physics Remastered 1.5.5，用户反馈仍有问题，具体触发条件待确认。Sound Physics Perfected 1.17.5 已移除，反编译确认它会包装位置音效，导致车万女仆在 `PlaySoundSourceEvent` 中无法通过原声音对象的 `ICustomSoundBuffer` 播放自定义语音。旧实例更新后可在 `mods/` 检查两款模组的 JAR 是否已移除。
