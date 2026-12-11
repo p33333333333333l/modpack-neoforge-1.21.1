@@ -6,10 +6,11 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 
 截至 2026-12-12：
 
-- 当前锁定清单共 265 条。199 个 JAR 为双端，47 个仅客户端，2 个仅服务端（Vouch、Heracles 官方版），另有 17 个客户端外置包。客户端应有 246 个 JAR 和 17 个锁定包，标准服务端应有 201 个 JAR。游戏内项目见首测清单。[锁定清单](pack.lock.json)
+- 当前锁定清单共 263 条。197 个 JAR 为双端，47 个仅客户端，2 个仅服务端（Vouch、Heracles 官方版），另有 17 个客户端外置包。客户端应有 244 个 JAR 和 17 个锁定包，标准服务端应有 199 个 JAR。游戏内项目见首测清单。[锁定清单](pack.lock.json)
 - 内测服已于 12-11 用 ReTerraForged: From the Ashes（FTA）重新开世界，全程使用收紧地表裂隙后的预设，旧世界已归档。登录需要正版验证和 Vouch 0.4.1 的本服独立密码。
 - BlueMap 移出标准服务端配装，内测服在清单之外单独保留一份，网页地图 `map.p3l.me` 已恢复。BlueMap 只在区域文件保存后更新，已保存的区块才会上地图，预生成的区块和玩家新走到的区域要等保存后才陆续上地图。带 BlueMap 的这次启动没有再触发看门狗。见[已知问题与补丁](#已知问题与补丁)。
 - 保留当前世界。12-12 已把出生点周围的预生成方块扩大到 2,000 格半径，63,001 个区块全部完整。扩圈后的游玩表现待验收。见[地形](#地形)、[卡顿](#卡顿)和[首测清单](#首测清单)。
+- 12-12 因藏宝图闪退，内测服和锁定清单已移除训练假人及其兼容补丁。已有客户端更新时也需移出两个旧 JAR。重连和地图显示待联测。见[已知问题与补丁](#已知问题与补丁)。
 
 ## 安装
 
@@ -161,9 +162,9 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 | Raise Sound Limit Simplified 1.1.18（客户端） | 按需联测 | NeoForge 1.21.1 无外置硬前置。提高并发声源上限，并把部分声音处理移出渲染线程。1.1.17 修过声音重载线程问题，1.1.18 调整了并发数据结构。社区曾报告 NeoForge 1.21.1 正常退出时崩溃（[#29](https://github.com/RelativityMC/raise-sound-limit-simplified/issues/29)）。只有密集音效下出现掉音或帧时间尖峰时再单独测，检查连续重载资源、退出游戏和女仆自定义语音。 |
 | Dynamic Surroundings 0.4.9（OreCruncher，客户端） | 可选氛围模组 | 有 NeoForge 1.21.1 构建，无外置硬前置。环境音与 Ambient Environment 有重叠，脚步与 Presence Footsteps 有重叠。社区曾报告与本包同版本 Sable 2.0.6 的机械结构碰撞时卡顿（[#185](https://github.com/OreCruncher/DynamicSurroundingsFabric/issues/185)），作者称修复已随 0.4.7 发布，0.4.9 又限制了密集声源的空间计算。若试装，先用 Low 预设，关闭重复的环境音和脚步模块，并关闭 Enhanced Sound Processing 来隔离女仆语音测试，再以 Sable 碰撞场景比较帧时间。尚未在本包实测。 |
 | YuelingsPack 1.1（汉化资源包） | 不装 | 59 MB 中大部分是所属整合包的菜单背景图，对本包有用的只有 Create: Things and Misc 的译文。这部分改为合并 Miracles-Journey-I18N 的译文并自行补译，放进补充汉化包。 |
-| Moonlight 3.9.3 | 移除 | 用户决定，接受游戏规则默认值失效。删除后用隔离服务端实测：训练假人可召唤、受伤和清除，Civillis 只在日志里提示地图联动未启用。 |
+| Moonlight 3.9.3 | 移除 | 用户决定，接受游戏规则默认值失效。12-12 仅客户端试装时，联机因服务端缺少 Moonlight 网络通道被拒绝，已撤回试装。 |
 | Create Compatible Storage 2.14.0 | 随 Moonlight 移除 | 声明里 Moonlight 是可选，但构造时直接调用 Moonlight 注册接口，缺少时服务端启动失败（`NoClassDefFoundError: net/mehvahdjukaar/moonlight/api/platform/RegHelper`）。 |
-| MmmMmmMmmMmm（训练假人）和 Target Dummy Dependency Fix | 保留 | 用户认为训练假人重要。Fix 提供 Moonlight 兼容桩，假人不装 Moonlight 也能运行。 |
+| MmmMmmMmmMmm（训练假人）和 Target Dummy Dependency Fix | 12-12 双端移除 | 训练假人的兼容桩令 Civillis 误启用地图联动，收到藏宝图数据时客户端闪退。用户决定移除这两项，继续排除 Moonlight。 |
 | 暮色森林、领地类模组 | 不装 | 用户决定。 |
 | Do a Barrel Roll 3.8.2 | 移除 | 实测鞘翅更难操作。 |
 | Slots Machine 1.1.8 | 移除 | 试玩后认为用处不大。 |
@@ -242,6 +243,7 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 - **容器整理按钮重叠**。Tidy Pockets 1.3.0 的整理按钮与 Quark 4.1-489 重叠，已从客户端清单移除，容器整理统一使用 Quark。已有实例退出游戏后，从 `mods/` 移出 `tidypockets-1.3.0-1.21.1-neoforge.jar`。如果曾关闭 Quark 的容器整理，在 `config/quark-common.toml` 的 `[management.inventory_sorting]` 中将 `"Enable Chests"` 改回 `true`。
 - **玩家手种金合欢树苗后立即掉落（待复现）**：现场 F3 截图显示地块是 `minecraft:grass_block`，且属于 `#minecraft:dirt`，符合原版树苗的土壤条件。待在原地重试，并在新放的原版草方块和泥土上手种同一种树苗，确认问题是否仍可复现及是否只出现在原地。
 - **Heracles 2.0.3**（Odyssey Quests）官方客户端在同步任务时因 `Heracles.getRegistryAccess` 空指针断开。上游修复尚未发布。客户端用补丁版，只把 `HeraclesNeoForgeClient.class` 换为上游修复，专服仍用官方版。新版发布后换回官方版。[#292](https://github.com/terrarium-earth/Heracles/issues/292) · [上游提交 0f71ee8](https://github.com/terrarium-earth/Heracles/commit/0f71ee807a8e6fd1189a90085b0ff13995dc99bb)
+- **打开藏宝图后客户端闪退**。12-12 两份崩溃报告均显示，客户端处理 `ClientboundMapItemDataPacket` 时，Civillis 2.0.1 的 `CivilMapMoonlightClientMixin` 加载 `CustomMapData$Type` 失败。Target Dummy Dependency Fix 1.5 的兼容桩注册了 `moonlight` 模组 ID，导致 Civillis 启用了需要真实 Moonlight 地图 API 的联动。服务端和锁定清单已移除训练假人与兼容补丁。已有客户端退出游戏后，把 `dummmmmmy-1.21-2.1.2-neoforge.jar` 和 `target_dummy_dependency_fix-1.21.1-neoforge-1.5.jar` 移出 `mods/`。联测需确认已有玩家可重连、普通地图和藏宝图可以显示，两名玩家同时在线时保持连接。
 - **Modded Swords x Punchy! 1.5.2**：包内 `vtaw_Longswords.json` 的大写字母不符合资源路径要求。客户端日志已确认这条兼容定义被跳过。保留锁定的原版 ZIP，其他剑的握持动作按首测清单确认。
 - **BluemapCreateEntityAddon 1.3.0-5.7** 把整段弯轨或坡轨画在起点高清瓦片，起点离开加载范围后整段消失，调高 `hires-slider-default` 无效。内测服用 `createentityaddon-1.3.0-5.7-tileclip2.jar` 按瓦片分画。本地 225 块瓦片渲染耗时 25.8 秒（原版 25.7 秒），近景和斜视角均能看到完整双线。换 JAR 后重启专服，再用 `bluemap force-update <地图 ID>` 重画瓦片。修复已提交上游 [PR #16](https://github.com/BeneHenke/BluemapCreateEntityAddon/pull/16)（基于 1.4.0 分支重写，待合并），上游发布后换回官方版。[#15](https://github.com/BeneHenke/BluemapCreateEntityAddon/issues/15)
 - **Create Stuff 'N Additions 2.1.5a** 默认禁用踏云附魔效果。服务端预置 `config/create-stuff-additions.toml` 已设 `enableAboveCloudEnchant=true`，修改后要重启，服务器会同步配置。
