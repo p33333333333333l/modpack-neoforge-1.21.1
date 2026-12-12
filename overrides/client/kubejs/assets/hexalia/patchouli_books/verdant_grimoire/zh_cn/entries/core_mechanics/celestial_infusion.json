@@ -1,0 +1,66 @@
+{
+  "name": "天穹仪式",
+  "icon": "hexalia:ritual_table",
+  "category": "hexalia:core_mechanics",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "text",
+      "title": "天穹仪式",
+      "text": "天穹仪式沿用$(l:hexalia:core_mechanics/natures_ritual#structure)通用的仪式台布置$(/l)，但汲取的是附近天穹花的能量，而非农作物的能量。仪式只能在夜间开始。"
+    },
+    {
+      "type": "text",
+      "title": "所需条件",
+      "anchor": "requirements",
+      "text": "与仪式台同一高度的附近，须有配方所需数量的存活$(l:hexalia:resources/herbs#celestial_bloom)天穹花$(/l)。鲜活和枯萎的天穹花都能提供能量，所需数量见配方页。"
+    },
+    {
+      "type": "text",
+      "title": "流程",
+      "anchor": "process",
+      "text": "夜晚时，用巫能聚焦杖右击布置好的仪式台。献祭阶段会消耗选中的祭品及其盐，参与的仪式木堆则保留。此后若取消仪式，祭品不会退还。"
+    },
+    {
+      "type": "text",
+      "title": "转化",
+      "anchor": "results",
+      "text": "成功后，催发物变为产物，每株选中的天穹花退回一个阶段：鲜活的变为枯萎的，枯萎的变为枯萎的灌木。成功前取消不会使天穹花退化。"
+    },
+    {
+      "type": "text",
+      "title": "用途",
+      "text": "每份配方都有各自的天穹花需求。流风浆果和天穹水晶是入门配方。升级月织装备也要举行天穹仪式，但所需的花朵数量不同。"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:celestial_crystal_from_celestial_infusion",
+      "layout": "ritual_table"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:galeberries_from_celestial_infusion",
+      "layout": "ritual_table"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:moonweave_bindings_from_celestial_infusion",
+      "layout": "ritual_table"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:moonweave_footwraps_from_celestial_infusion",
+      "layout": "ritual_table"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:moonweave_hood_from_celestial_infusion",
+      "layout": "ritual_table"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:moonweave_mantle_from_celestial_infusion",
+      "layout": "ritual_table"
+    }
+  ]
+}

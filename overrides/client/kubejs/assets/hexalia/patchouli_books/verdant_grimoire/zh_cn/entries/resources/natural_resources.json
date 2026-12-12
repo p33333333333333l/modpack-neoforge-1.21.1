@@ -1,0 +1,71 @@
+{
+  "name": "自然资源",
+  "icon": "hexalia:tree_resin",
+  "category": "hexalia:resources",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "text",
+      "title": "元素结点",
+      "text": "元素结点象征水、气、火、土四大经典元素，由$(l:hexalia:core_mechanics/natures_ritual)自然仪式$(/l)制成，是 Hexalia 许多系统的基础部件。"
+    },
+    {
+      "type": "text",
+      "title": "制作方式",
+      "anchor": "creation",
+      "text": "每个结点由紫水晶碎片与对应某一元素的自然材料转化而成，材料的组合决定最终的元素属性。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:water_node",
+      "title": "水之结点",
+      "anchor": "water",
+      "text": "象征流动与生命。水之结点常用于与恢复、流动和水域影响相关的效果。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:air_node",
+      "title": "气之结点",
+      "anchor": "air",
+      "text": "象征运动与轻盈。气之结点与速度、移动和升空类效果相关。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:fire_node",
+      "title": "火之结点",
+      "anchor": "fire",
+      "text": "象征热量与转化。火之结点与能量、燃烧和激烈的反应相关。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:earth_node",
+      "title": "土之结点",
+      "anchor": "earth",
+      "text": "象征稳固与生长。土之结点常与韧性、扎根和自然之力相关。"
+    },
+    {
+      "type": "text",
+      "title": "树脂",
+      "anchor": "resin",
+      "text": "树脂是用$(l:hexalia:content/tools#athame)仪式匕首$(/l)从某些树上采集的黏稠物质。提取时，原木会被去皮。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:tree_resin",
+      "title": "树脂的用途",
+      "text": "树脂用于精酿、仪式和合成，在较复杂的工序中常作为黏合或稳定的成分。"
+    },
+    {
+      "type": "text",
+      "title": "远古种子",
+      "anchor": "ancient_seed",
+      "text": "远古种子是一种蕴含沉睡生命能量的罕见遗物，可在丛林建筑中找到，用于仪式时潜力巨大。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:ancient_seed",
+      "title": "潜力",
+      "text": "通过$(l:hexalia:core_mechanics/natures_ritual)自然仪式$(/l)，远古种子中沉睡的力量就能被唤醒。"
+    }
+  ]
+}

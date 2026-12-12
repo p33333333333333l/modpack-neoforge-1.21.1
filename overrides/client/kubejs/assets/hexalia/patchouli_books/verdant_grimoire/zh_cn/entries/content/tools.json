@@ -1,0 +1,69 @@
+{
+  "name": "工具",
+  "icon": "hexalia:hex_focus",
+  "category": "hexalia:content",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "text",
+      "title": "工具",
+      "text": "举行仪式、采集药草、照料生物，各有顺手的工具。下面介绍它们的用法。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:hex_focus",
+      "title": "巫能聚焦杖",
+      "anchor": "hex_focus",
+      "text": "用巫能聚焦杖可以把深板岩变为仪式台。准备好祭品后，再用它启动仪式台，举行自然仪式、召唤仪式或天穹仪式。它还能唤醒部分蕴魔植物。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:athame",
+      "title": "仪式匕首",
+      "anchor": "athame",
+      "text": "用来采集树脂和莲朵。潜行时用它右击木板，可制成$(l:hexalia:blocks/ritual_brazier)仪式木堆$(/l)。有些$(l:hexalia:core_mechanics/natures_ritual#sacrifice)召唤仪式$(/l)需要灵魂，此时用匕首击杀附近的生物即可献祭。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:briar_sickle",
+      "title": "荆棘镰刀",
+      "anchor": "briar_sickle",
+      "text": "右击清除与目标方块同高、3×3 范围内的草、蕨、花、树苗和树叶。潜行时右击，能像使用剪刀一样收集掉落物。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:rootshaper",
+      "title": "塑根镐",
+      "anchor": "rootshaper",
+      "text": "这件工具会根据挖掘的材料变换形态，既能当镐又能当锹。需要时还能扩大挖掘范围。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:spiritroot_tether",
+      "title": "灵根系绳",
+      "anchor": "spiritroot_tether",
+      "text": "拿着空系绳右击可捕捉的生物，再右击方块就能放生。用空系绳潜行右击灵魂花，可以绑定返回点。系绳里有生物时，潜行右击方块就会把它送回该处。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:ladle",
+      "title": "长柄勺",
+      "anchor": "ladle",
+      "text": "$(l:hexalia:core_mechanics/brewing)酿制精酿$(/l)时必不可少。用勺子搅拌小型炼药锅里的混合物，才能开始熬煮。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:sage_pendant",
+      "title": "贤能吊坠",
+      "anchor": "sage_pendant",
+      "text": "佩戴在项链槽或拿在副手时，拾取经验球可额外储存所得经验的 25%，最多 300 点。任意一只手拿着它，潜行右击一次即可逐渐释放经验。再次使用前要稍等片刻。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:heartseed",
+      "title": "心之种",
+      "anchor": "heartseed",
+      "text": "把这颗稀有的种子喂给尚未驯服、可以驯服的动物，它就会立刻信任你。驯服成功后，种子会被消耗。"
+    }
+  ]
+}

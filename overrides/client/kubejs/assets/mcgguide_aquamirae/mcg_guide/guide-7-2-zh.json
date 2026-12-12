@@ -1,0 +1,3496 @@
+{
+  "schema": 3,
+  "version_label": "7.2",
+  "mod_versions": "[7.2,7.3)",
+  "slug": "aquamirae",
+  "namespace": "aquamirae",
+  "name": "海灵物语",
+  "guide_url": "https://www.minecraft-guides.com/mod/aquamirae/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae",
+  "wiki_url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae",
+  "items_url": "https://www.minecraft-guides.com/mod/aquamirae/items/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae",
+  "intro": "在冰冻深海的冰墙间寻找海盗船，循着船员的航海日志进入地下避难所。带上贝壳号角，去水边唤醒科妮莉亚船长的亡灵。",
+  "getting_started": [
+    {
+      "n": 1,
+      "title": "寻找寒冰迷宫",
+      "summary": "先用指南针寻找冰冻深海。",
+      "text": "冰冻深海就是寒冰迷宫。看到高耸的冰墙和雪紫藤，就可以沿冰面寻找海盗船和前哨站，或到冰下寻找避难所。另有一个默认关闭的迷宫扩展数据包，启用后冷水深海也会生成迷宫。",
+      "icon": "",
+      "items": [
+        {
+          "id": "aquamirae:wisteria_niveis",
+          "name": "雪紫藤"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "title": "搜查海盗前哨站",
+      "summary": "搁浅的海盗船成了营地的堡垒。",
+      "text": "前哨站相隔约 18 个区块。木桶里能找到锋利骨头、皮革和海盗袋子。用两根锋利骨头、一根木棍和一根线合成残骨军刀。每用它击杀一只迷宫生物，刀就会变强。",
+      "icon": "",
+      "items": [
+        {
+          "id": "aquamirae:remnant_saber",
+          "name": "残骨军刀"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "title": "登上海盗船",
+      "summary": "去冰面上找船，别潜到冰下。",
+      "text": "海盗船相隔约 25 个区块，船上有掠夺者和卫道士。甲板下有两个箱子，一个装食物和鱼饵，另一个可能有绿宝石、钻石、海炖菜、唱片或贪婪匕首。",
+      "icon": "minecraft:spruce_planks",
+      "items": [
+        {
+          "id": "aquamirae:dagger_of_greed",
+          "name": "贪婪匕首"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "title": "找到海盗船长",
+      "summary": "每艘船上都有一个贝壳号角。",
+      "text": "击败船上的海盗船长，必定能拿到一个贝壳号角。前哨站虽然也有掠夺者，却没有船长，找不到号角。",
+      "icon": "",
+      "items": [
+        {
+          "id": "aquamirae:shell_horn",
+          "name": "贝壳号角"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "title": "打开海盗袋子",
+      "summary": "从袋子里找可怖升级锻造模板。",
+      "text": "右击打开海盗袋子，有 50% 的概率获得鳍，40% 获得一件皮革装备，10% 获得可怖升级锻造模板。留好第一张模板，再用四颗鮟鱇鱼獠牙和四片鳍就能复制它。",
+      "icon": "",
+      "items": [
+        {
+          "id": "aquamirae:terrible_upgrade_smithing_template",
+          "name": "可怖升级锻造模板"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "title": "锻造可怖套装",
+      "summary": "准备铁盔甲、鳍和锻造模板。",
+      "text": "在锻造台上用可怖升级锻造模板和鳍升级铁盔甲。穿两件就能让攻击者中毒；穿齐四件后，在水中受伤还会获得海豚的恩惠。",
+      "icon": "",
+      "items": [
+        {
+          "id": "aquamirae:terrible_chestplate",
+          "name": "可怖胸甲"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "title": "避开破船者",
+      "summary": "等它离开，再去捡掉落物。",
+      "text": "大约每半小时，破船者就会穿过迷宫。它无法被击败，头部 11 格内的生物都会遇险。只有被它击杀的迷宫生物才会掉落海船墓地之回响。",
+      "icon": "",
+      "items": [
+        {
+          "id": "aquamirae:ship_graveyard_echo",
+          "name": "海船墓地之回响"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "title": "吹响贝壳号角",
+      "summary": "在迷宫中找一片开阔水域。",
+      "text": "在水边吹响号角，召唤船长科妮莉亚亡灵。她有 300 点生命值和 16 点护甲值。生命值低于 25% 时，她会召来闪电和破船者。最后 10 颗心时，要让她陷入虚弱才能阻止她回血。",
+      "icon": "aquamirae:captain_cornelia_spawn_egg",
+      "items": [
+        {
+          "id": "aquamirae:shell_horn",
+          "name": "贝壳号角"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "title": "集齐潜水套装",
+      "summary": "船长必定掉落潜水头盔和冰冻钥匙。",
+      "text": "科妮莉亚还会掉落 6～10 个宝藏袋子，有 20% 的概率掉落潮汐穿刺者。用海船墓地之回响制作潜水服、潜水裤和潜水靴。穿齐四件，下水就不怕溺水和冻伤了。",
+      "icon": "",
+      "items": [
+        {
+          "id": "aquamirae:frozen_key",
+          "name": "冰冻钥匙"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "title": "寻找地下避难所",
+      "summary": "冰冻箱子就藏在里面。",
+      "text": "避难所相隔约 30 个区块，深至 Y=-14，是迷宫中最少见的建筑。用冰冻钥匙开箱，里面可能有宝石、附魔铁装备、宝藏袋子、画作和贪婪匕首。这里还是获取风暴符文的唯一地点。小心鳗鱼！",
+      "icon": "",
+      "items": [
+        {
+          "id": "aquamirae:rune_of_the_storm",
+          "name": "风暴符文"
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "title": "阅读航海日志",
+      "summary": "依次寻找三座讲台。",
+      "text": "先上海盗船，再去前哨站，最后到避难所。读完三处讲台上的航海日志，就能拼出船员们的遭遇，明白科妮莉亚船长为何至今仍留在这里。",
+      "icon": "",
+      "items": [
+        {
+          "id": "aquamirae:logbook",
+          "name": "航海日志"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "title": "寻找迷宫之母",
+      "summary": "留意自然生成的鮟鱇鱼。",
+      "text": "鮟鱇鱼自然生成时有 1% 的概率出现迷宫之母。她宽达 8 格，有 100 点生命值和 10 点护甲值，掉落 2～6 颗深海紫水晶。用它升级钻石盔甲后，可选能吸引仇恨的深海重盔，或能延缓死亡的深海头饰。",
+      "icon": "",
+      "items": [
+        {
+          "id": "aquamirae:abyssal_brigandine",
+          "name": "深海重甲"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "title": "寒冰迷宫",
+      "pages": [
+        {
+          "title": "寒冰迷宫",
+          "excerpt": "海盗船、前哨站和冰墙都在冰冻深海。",
+          "summary": "寒冰迷宫沿用原版的冰冻深海。冰面上有冰墙、裂冰、雪紫藤和海盗据点。深渊巨口常常两三只结伴出没，水里还有鮟鱇鱼、爬行者、棘鱼和深海水母。",
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/ice-maze-deep-frozen-ocean/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae",
+          "items": [
+            {
+              "id": "aquamirae:wisteria_niveis",
+              "name": "雪紫藤"
+            }
+          ]
+        },
+        {
+          "title": "暴风雪与冻结",
+          "excerpt": "冰水能让人迅速冻伤。",
+          "summary": "迷宫海水里冻结进度的累积速度是细雪中的 4 倍，毫无准备就下水，几秒钟便可能丧命。穿齐潜水套装既能防冻，又能在水下补充氧气。",
+          "url": "",
+          "items": [
+            {
+              "id": "aquamirae:salvager_suit",
+              "name": "潜水服"
+            }
+          ]
+        },
+        {
+          "title": "冰封海盗船",
+          "excerpt": "掠夺者守着冰面上的船。",
+          "summary": "海盗船相隔约 25 个区块，船身冻在冰里。每艘船都有一位海盗船长，击败他必定掉落一个贝壳号角。想再次挑战科妮莉亚，就得再找一艘船。",
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/frozen-pirate-ship/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae",
+          "items": [
+            {
+              "id": "aquamirae:shell_horn",
+              "name": "贝壳号角"
+            }
+          ]
+        },
+        {
+          "title": "海盗前哨站",
+          "excerpt": "船不能再出海，船员就把它拆成了堡垒。",
+          "summary": "前哨站相隔约 18 个区块，比海盗船更常见。第二篇航海日志记下了建造前哨站的缘由。木桶里有锋利骨头、皮革和海盗袋子，但这里没有船长，也没有贝壳号角。",
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/pirate-outpost/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae",
+          "items": [
+            {
+              "id": "aquamirae:pirate_pouch",
+              "name": "海盗袋子"
+            }
+          ]
+        },
+        {
+          "title": "海盗避难所",
+          "excerpt": "向下挖到 Y=-14，留意脚下。",
+          "summary": "船员最后建起了避难所。为了躲避严寒，他们在冰下掘出地道，没想到鳗鱼却从地底钻了出来。至今鳗鱼仍占着通道。避难所相隔约 30 个区块，是三处据点中唯一埋在地下的，也是最少见的。",
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/pirate-shelter/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae",
+          "items": [
+            {
+              "id": "aquamirae:dead_sea_scroll",
+              "name": "死海卷轴"
+            }
+          ]
+        },
+        {
+          "title": "冰冻箱子",
+          "excerpt": "带上科妮莉亚掉落的冰冻钥匙。",
+          "summary": "海盗避难所里的冰冻箱子只能用冰冻钥匙打开。除风暴符文外，还能找到绿宝石、金子、钻石、金苹果、附魔铁装备和宝藏袋子，也可能开出画作或贪婪匕首。",
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/frozen-chest/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae",
+          "items": [
+            {
+              "id": "aquamirae:frozen_chest",
+              "name": "冰冻箱子"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "首领与险情",
+      "pages": [
+        {
+          "title": "船长科妮莉亚亡灵",
+          "excerpt": "生命值 300，护甲值 16。",
+          "summary": "在迷宫的开阔水域附近吹响贝壳号角召唤她。她会针对你的装备出招：用裂解之刃对付高生命值，用裂解尖刺对付高护甲值。生命值低于 25% 时，她会召来闪电和破船者。击败她必得冰冻钥匙。",
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/ghost-of-captain-cornelia/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae",
+          "items": [
+            {
+              "id": "aquamirae:tidepiercer",
+              "name": "潮汐穿刺者"
+            }
+          ]
+        },
+        {
+          "title": "破船者",
+          "excerpt": "这头巨兽只会从迷宫中经过。",
+          "summary": "约每半小时，破船者会在迷宫中冲出一条路。它有海盗船那么大，无法击败。远离它的头部至少 11 格。被它撞死的迷宫生物会留下海船墓地之回响，这是这种材料的唯一来源。",
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/shipbreaker/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae",
+          "items": [
+            {
+              "id": "aquamirae:ship_graveyard_echo",
+              "name": "海船墓地之回响"
+            }
+          ]
+        },
+        {
+          "title": "迷宫之母",
+          "excerpt": "身宽 8 格，极为罕见。",
+          "summary": "鮟鱇鱼自然生成时有 1% 的概率出现迷宫之母。她有 100 点生命值、10 点护甲值，能追踪 128 格内的目标。击败她可获得 2～6 颗深海紫水晶，这是升级深海套装的关键材料。",
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/maze-mother/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae",
+          "items": [
+            {
+              "id": "aquamirae:abyssal_amethyst",
+              "name": "深海紫水晶"
+            }
+          ]
+        },
+        {
+          "title": "鳗鱼",
+          "excerpt": "生命值 160～200，护甲值 20。",
+          "summary": "鳗鱼盘踞在海盗避难所里，移动速度为零，击退抗性却达到了上限。它不会追你，你也推不开堵住地道的它。击败鳗鱼后会抽取 4～6 次战利品，包括鳍、锋利骨头和死海卷轴。",
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/eel/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae",
+          "items": [
+            {
+              "id": "aquamirae:sharp_bones",
+              "name": "锋利骨头"
+            }
+          ]
+        },
+        {
+          "title": "鮟鱇鱼",
+          "excerpt": "生命值 30～40，潜水时记得抬头看。",
+          "summary": "鮟鱇鱼比深渊巨口少见，攻击造成 5 点伤害，击退力很强，能追踪 64 格内的目标。必定掉落鮟鱇鱼精华，还能掉落鳍，有 25% 的概率掉落鮟鱇鱼獠牙。留神附近有没有迷宫之母。",
+          "url": "",
+          "items": [
+            {
+              "id": "aquamirae:angler_fang",
+              "name": "鮟鱇鱼獠牙"
+            }
+          ]
+        },
+        {
+          "title": "深渊巨口",
+          "excerpt": "迷宫中最常见的对手，每群 2～4 只。",
+          "summary": "深渊巨口有 18～22 点生命值，攻击造成 4 点伤害，追踪范围为 24 格。它会掉落鳍、锋利骨头和黏液球，偶尔还能掉落海盗袋子或一件暮光石窟服饰。",
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/maw/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae",
+          "items": [
+            {
+              "id": "aquamirae:fin",
+              "name": "鳍"
+            }
+          ]
+        },
+        {
+          "title": "被折磨的灵魂",
+          "excerpt": "生命值 30，攻击伤害 7。",
+          "summary": "它看起来像溺亡的船员，有 4 点护甲值。它遵循普通怪物的亮度生成条件，在阴暗的船舱、避难所和冰层下都可能遇到。",
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/tortured-soul/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae",
+          "items": [
+            {
+              "id": "aquamirae:tortured_soul_spawn_egg",
+              "name": "被折磨的灵魂刷怪蛋"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "迷宫生物",
+      "pages": [
+        {
+          "title": "爬行者",
+          "excerpt": "会捡走掉落物的小螃蟹。",
+          "summary": "它见到人就跑，连海船墓地之回响也会捡走，所以回响罗盘有时会指向它。打它一下，它就会翻过身，掉出捡到的东西。喂它约 10 份水母果冻，它就会长成甲壳兽。",
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/scuttler/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae",
+          "items": [
+            {
+              "id": "aquamirae:jellyfish_jelly",
+              "name": "水母果冻"
+            }
+          ]
+        },
+        {
+          "title": "甲壳兽",
+          "excerpt": "能载两个人，还能驮箱子。",
+          "summary": "甲壳兽有 30～50 点生命值和 10～20 点护甲值，只能由爬行者喂养长成。装上鞍后骑上去就能驯服它。再装一个鞍可以载上同伴，还可装最多 4 个箱子。用剪刀能取回鞍。",
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/shellback/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae",
+          "items": [
+            {
+              "id": "aquamirae:jellyfish_jelly",
+              "name": "水母果冻"
+            }
+          ]
+        },
+        {
+          "title": "深海水母",
+          "excerpt": "每群 2～4 只，当心蜇伤。",
+          "summary": "碰到或打到深海水母都会中毒并失明 3 秒，尽量与它保持距离。它是水母果冻的唯一来源。果冻可以喂养爬行者，食用后也有 10% 的概率中毒 3 秒。想养甲壳兽，先多攒一些果冻。",
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/abyssal-scyphoid/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae",
+          "items": [
+            {
+              "id": "aquamirae:jellyfish_jelly",
+              "name": "水母果冻"
+            }
+          ]
+        },
+        {
+          "title": "棘鱼",
+          "excerpt": "每群 4～8 条，常伪装成海底残骸。",
+          "summary": "击杀后掉落棘鱼，用火击杀则直接掉落熟棘鱼。另有 20% 的概率掉落骨粉。熟棘鱼是探索迷宫时的主食，海炖菜和波塞冬的早餐也都用得上。",
+          "url": "",
+          "items": [
+            {
+              "id": "aquamirae:cooked_spinefish",
+              "name": "熟棘鱼"
+            }
+          ]
+        },
+        {
+          "title": "金蛾",
+          "excerpt": "冰拱下飞动的金光。",
+          "summary": "金蛾只在冰面上的拱门内生成，每次 1～2 只。它飞得很快，只有 3～4 点生命值，会掉落金锭和金粒。用玻璃瓶捕捉可得到金蛾罐子，放下罐子就能放飞金蛾。",
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/golden-moth/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae",
+          "items": [
+            {
+              "id": "aquamirae:golden_moth_jar",
+              "name": "金蛾罐子"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "装备与套装",
+      "pages": [
+        {
+          "title": "深海之怒与深海之韧",
+          "excerpt": "留意装备上的两项属性。",
+          "summary": "海灵物语的武器提供深海之怒，能增强武器能力；盔甲提供深海之韧，能降低受到的伤害。鮟鱇鱼精华和炖菜也能让你暂时获得这些效果。",
+          "url": "",
+          "items": [
+            {
+              "id": "aquamirae:poseidon_breakfast",
+              "name": "波塞冬的早餐"
+            }
+          ]
+        },
+        {
+          "title": "可怖套装",
+          "excerpt": "由铁盔甲升级而来，共四件。",
+          "summary": "全套提供 15 点护甲值，每件增加 15% 深海之韧。穿两件能让攻击者中毒；穿齐四件后，在水中受伤会获得海豚的恩惠，还能解锁可怖系列武器的第二种能力。",
+          "url": "",
+          "items": [
+            {
+              "id": "aquamirae:terrible_chestplate",
+              "name": "可怖胸甲"
+            }
+          ]
+        },
+        {
+          "title": "潜水套装",
+          "excerpt": "适合长时间在冰下活动。",
+          "summary": "全套提供 12 点护甲值，光是头盔就能增加 50% 深海之韧。穿齐四件能在水下补充氧气，并免受寒冰迷宫海水的冻结影响。配套武器是潮汐穿刺者。",
+          "url": "",
+          "items": [
+            {
+              "id": "aquamirae:salvager_helmet",
+              "name": "潜水头盔"
+            }
+          ]
+        },
+        {
+          "title": "深海套装",
+          "excerpt": "两种头部装备决定整套护甲的效果。",
+          "summary": "用深海紫水晶升级钻石盔甲，就能得到发光的深海装备。穿两件可将负面效果转为能叠加的力量。穿齐四件时，深海重盔能引开盯上队友的怪物，深海头饰则能让自己延后 5 分钟死亡。",
+          "url": "",
+          "items": [
+            {
+              "id": "aquamirae:abyssal_brigandine",
+              "name": "深海重甲"
+            }
+          ]
+        },
+        {
+          "title": "奇物",
+          "excerpt": "三件不属于套装的武器。",
+          "summary": "贪婪匕首能让深海之怒翻倍，还能打出绿宝石，但每次挥动都有 1% 的概率碎裂。风暴三叉戟能引发连锁闪电。实在没有食物时，碎颚者也可以吃。",
+          "url": "",
+          "items": [
+            {
+              "id": "aquamirae:dagger_of_greed",
+              "name": "贪婪匕首"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "title": "盔甲",
+      "items": [
+        {
+          "id": "aquamirae:terrible_helmet",
+          "name": "可怖头盔",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "盔甲"
+            },
+            {
+              "label": "护甲值",
+              "value": "+2"
+            },
+            {
+              "label": "所属套装",
+              "value": "可怖"
+            },
+            {
+              "label": "深海之韧",
+              "value": "+15%"
+            },
+            {
+              "label": "稀有度",
+              "value": "罕见"
+            },
+            {
+              "label": "制作工具",
+              "value": "锻造台"
+            }
+          ],
+          "desc": "在锻造台用铁头盔、鳍和可怖升级锻造模板锻造，不能在工作台合成。护甲值 2，与铁头盔相同，价值在于套装效果和深海之韧：每件可怖装备提供 15% 深海之韧，能减轻寒冰迷宫带来的伤害。\n\n任意两件可怖装备就能让攻击你的敌人中毒，毒性随你身上的深海之怒增强；集齐四件后，在水中受伤还会获得海豚的恩惠。",
+          "recipe": {
+            "type": "smithing",
+            "ingredients": [
+              {
+                "item": "aquamirae:terrible_upgrade_smithing_template",
+                "name": "可怖升级锻造模板"
+              },
+              {
+                "item": "minecraft:iron_helmet",
+                "name": "铁头盔"
+              },
+              {
+                "item": "aquamirae:fin",
+                "name": "鳍"
+              }
+            ],
+            "result": {
+              "item": "aquamirae:terrible_helmet",
+              "name": "可怖头盔"
+            }
+          },
+          "url": ""
+        },
+        {
+          "id": "aquamirae:terrible_chestplate",
+          "name": "可怖胸甲",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "盔甲"
+            },
+            {
+              "label": "护甲值",
+              "value": "+6"
+            },
+            {
+              "label": "所属套装",
+              "value": "可怖"
+            },
+            {
+              "label": "深海之韧",
+              "value": "+15%"
+            },
+            {
+              "label": "稀有度",
+              "value": "罕见"
+            },
+            {
+              "label": "制作工具",
+              "value": "锻造台"
+            }
+          ],
+          "desc": "护甲值 6，是可怖套装里最重的一件。四件加起来共 15 点护甲，与全套铁甲相同，差别在于套装效果和每件 15% 的深海之韧，这些铁甲都没有。\n\n在锻造台用铁胸甲、鳍和可怖升级锻造模板锻造。鳍是寒冰迷宫里最常见的掉落物，真正的门槛是模板，而模板可以复制。",
+          "recipe": {
+            "type": "smithing",
+            "ingredients": [
+              {
+                "item": "aquamirae:terrible_upgrade_smithing_template",
+                "name": "可怖升级锻造模板"
+              },
+              {
+                "item": "minecraft:iron_chestplate",
+                "name": "铁胸甲"
+              },
+              {
+                "item": "aquamirae:fin",
+                "name": "鳍"
+              }
+            ],
+            "result": {
+              "item": "aquamirae:terrible_chestplate",
+              "name": "可怖胸甲"
+            }
+          },
+          "url": ""
+        },
+        {
+          "id": "aquamirae:terrible_leggings",
+          "name": "可怖护腿",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "盔甲"
+            },
+            {
+              "label": "护甲值",
+              "value": "+5"
+            },
+            {
+              "label": "所属套装",
+              "value": "可怖"
+            },
+            {
+              "label": "深海之韧",
+              "value": "+15%"
+            },
+            {
+              "label": "稀有度",
+              "value": "罕见"
+            },
+            {
+              "label": "制作工具",
+              "value": "锻造台"
+            }
+          ],
+          "desc": "护甲值 5，是套装里第二重的一件，在锻造台用铁护腿、鳍和可怖升级锻造模板锻造，深海之韧 15%。\n\n这件没有特别之处，但成本低。套装效果最少要凑够两件才会触发，护腿正是其中不用多想的一件。",
+          "recipe": {
+            "type": "smithing",
+            "ingredients": [
+              {
+                "item": "aquamirae:terrible_upgrade_smithing_template",
+                "name": "可怖升级锻造模板"
+              },
+              {
+                "item": "minecraft:iron_leggings",
+                "name": "铁护腿"
+              },
+              {
+                "item": "aquamirae:fin",
+                "name": "鳍"
+              }
+            ],
+            "result": {
+              "item": "aquamirae:terrible_leggings",
+              "name": "可怖护腿"
+            }
+          },
+          "url": ""
+        },
+        {
+          "id": "aquamirae:terrible_boots",
+          "name": "可怖靴子",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "盔甲"
+            },
+            {
+              "label": "护甲值",
+              "value": "+2"
+            },
+            {
+              "label": "所属套装",
+              "value": "可怖"
+            },
+            {
+              "label": "深海之韧",
+              "value": "+15%"
+            },
+            {
+              "label": "稀有度",
+              "value": "罕见"
+            },
+            {
+              "label": "制作工具",
+              "value": "锻造台"
+            }
+          ],
+          "desc": "护甲值 2，是最轻也最好补的一件，在会把游泳的人冻住的寒冰迷宫里，坏了能快速换新很重要。\n\n在锻造台用铁靴子、鳍和可怖升级锻造模板锻造，深海之韧 15%。如果一件一件凑套装，靴子和护腿是最快凑够两件、触发攻击者中毒效果的组合。",
+          "recipe": {
+            "type": "smithing",
+            "ingredients": [
+              {
+                "item": "aquamirae:terrible_upgrade_smithing_template",
+                "name": "可怖升级锻造模板"
+              },
+              {
+                "item": "minecraft:iron_boots",
+                "name": "铁靴子"
+              },
+              {
+                "item": "aquamirae:fin",
+                "name": "鳍"
+              }
+            ],
+            "result": {
+              "item": "aquamirae:terrible_boots",
+              "name": "可怖靴子"
+            }
+          },
+          "url": ""
+        },
+        {
+          "id": "aquamirae:salvager_helmet",
+          "name": "潜水头盔",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "盔甲"
+            },
+            {
+              "label": "护甲值",
+              "value": "+3"
+            },
+            {
+              "label": "盔甲韧性",
+              "value": "+3"
+            },
+            {
+              "label": "击退抗性",
+              "value": "+0.1"
+            },
+            {
+              "label": "所属套装",
+              "value": "潜水"
+            },
+            {
+              "label": "深海之韧",
+              "value": "+50%"
+            },
+            {
+              "label": "稀有度",
+              "value": "稀有"
+            },
+            {
+              "label": "掉落生物",
+              "value": "船长科妮莉亚亡灵"
+            }
+          ],
+          "desc": "潜水套装的头盔，也是模组里唯一无法合成的护甲。以下界合金为底：护甲值 3、盔甲韧性 3、击退抗性 +0.1，深海之韧 50%，是所有装备中最高的。\n\n击败船长科妮莉亚的亡灵必定掉落，并且自带附魔（相当于 10 至 30 级的宝藏附魔）。这就是吹响贝壳号角的主要理由：另外三件靠合成，这一件要靠打首领。四件齐全后，你在寒冰迷宫的水下既不会窒息，也不会被冻住，探索方式会完全不同。",
+          "recipe": null,
+          "url": ""
+        },
+        {
+          "id": "aquamirae:salvager_suit",
+          "name": "潜水服",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "盔甲"
+            },
+            {
+              "label": "护甲值",
+              "value": "+5"
+            },
+            {
+              "label": "所属套装",
+              "value": "潜水"
+            },
+            {
+              "label": "深海之韧",
+              "value": "+10%"
+            },
+            {
+              "label": "稀有度",
+              "value": "稀有"
+            },
+            {
+              "label": "制作工具",
+              "value": "工作台"
+            }
+          ],
+          "desc": "潜水套装的胸甲，护甲值 5（以金为底），深海之韧 10%，带有水中移动和水下挖掘方面的加成，让你在寒冰迷宫里游起来不那么吃力。\n\n配方：3 皮革、3 铁锭、2 海船墓地之回响。回响是瓶颈，只会从被破船者杀死的生物身上掉落。等破船者再次出现的空档，可以先把胸甲、潜水裤和潜水靴做好，之后只差头盔就能在水下呼吸。",
+          "recipe": {
+            "type": "crafting",
+            "ingredients": [
+              {
+                "item": "minecraft:leather",
+                "name": "皮革"
+              },
+              null,
+              {
+                "item": "minecraft:leather",
+                "name": "皮革"
+              },
+              {
+                "item": "minecraft:iron_ingot",
+                "name": "铁锭"
+              },
+              {
+                "item": "minecraft:leather",
+                "name": "皮革"
+              },
+              {
+                "item": "minecraft:iron_ingot",
+                "name": "铁锭"
+              },
+              {
+                "item": "aquamirae:ship_graveyard_echo",
+                "name": "海船墓地之回响"
+              },
+              {
+                "item": "minecraft:iron_ingot",
+                "name": "铁锭"
+              },
+              {
+                "item": "aquamirae:ship_graveyard_echo",
+                "name": "海船墓地之回响"
+              }
+            ],
+            "result": {
+              "item": "aquamirae:salvager_suit",
+              "name": "潜水服"
+            }
+          },
+          "url": ""
+        },
+        {
+          "id": "aquamirae:salvager_waders",
+          "name": "潜水裤",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "盔甲"
+            },
+            {
+              "label": "护甲值",
+              "value": "+3"
+            },
+            {
+              "label": "所属套装",
+              "value": "潜水"
+            },
+            {
+              "label": "深海之韧",
+              "value": "+10%"
+            },
+            {
+              "label": "稀有度",
+              "value": "稀有"
+            },
+            {
+              "label": "制作工具",
+              "value": "工作台"
+            }
+          ],
+          "desc": "潜水套装的护腿，护甲值 3，同样以金为底，深海之韧 10%。\n\n配方：3 皮革、2 铁锭、2 海船墓地之回响。即使暂时拿不到头盔也值得先做：套装的供气效果要四件齐全，三件可合成的部分是你能掌控的，头盔等科妮莉亚出现时再说。",
+          "recipe": {
+            "type": "crafting",
+            "ingredients": [
+              {
+                "item": "aquamirae:ship_graveyard_echo",
+                "name": "海船墓地之回响"
+              },
+              {
+                "item": "minecraft:leather",
+                "name": "皮革"
+              },
+              {
+                "item": "aquamirae:ship_graveyard_echo",
+                "name": "海船墓地之回响"
+              },
+              {
+                "item": "minecraft:leather",
+                "name": "皮革"
+              },
+              null,
+              {
+                "item": "minecraft:leather",
+                "name": "皮革"
+              },
+              {
+                "item": "minecraft:iron_ingot",
+                "name": "铁锭"
+              },
+              null,
+              {
+                "item": "minecraft:iron_ingot",
+                "name": "铁锭"
+              }
+            ],
+            "result": {
+              "item": "aquamirae:salvager_waders",
+              "name": "潜水裤"
+            }
+          },
+          "url": ""
+        },
+        {
+          "id": "aquamirae:salvager_boots",
+          "name": "潜水靴",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "盔甲"
+            },
+            {
+              "label": "护甲值",
+              "value": "+1"
+            },
+            {
+              "label": "所属套装",
+              "value": "潜水"
+            },
+            {
+              "label": "深海之韧",
+              "value": "+10%"
+            },
+            {
+              "label": "稀有度",
+              "value": "稀有"
+            },
+            {
+              "label": "制作工具",
+              "value": "工作台"
+            }
+          ],
+          "desc": "护甲值 1，是中阶装备里最便宜的一件：2 铁锭加 2 海船墓地之回响，深海之韧 10%。\n\n如果手里只有两个回响，又不确定花在哪，这是每个回响换到套装进度最多的选择。潜水套装的效果要四件齐全才生效，没有部分加成，不过也没理由先去做贵的。",
+          "recipe": {
+            "type": "crafting",
+            "ingredients": [
+              null,
+              null,
+              null,
+              {
+                "item": "minecraft:iron_ingot",
+                "name": "铁锭"
+              },
+              null,
+              {
+                "item": "minecraft:iron_ingot",
+                "name": "铁锭"
+              },
+              {
+                "item": "aquamirae:ship_graveyard_echo",
+                "name": "海船墓地之回响"
+              },
+              null,
+              {
+                "item": "aquamirae:ship_graveyard_echo",
+                "name": "海船墓地之回响"
+              }
+            ],
+            "result": {
+              "item": "aquamirae:salvager_boots",
+              "name": "潜水靴"
+            }
+          },
+          "url": ""
+        },
+        {
+          "id": "aquamirae:abyssal_tiara",
+          "name": "深海头饰",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "盔甲"
+            },
+            {
+              "label": "护甲值",
+              "value": "+3"
+            },
+            {
+              "label": "盔甲韧性",
+              "value": "+2"
+            },
+            {
+              "label": "所属套装",
+              "value": "深海"
+            },
+            {
+              "label": "深海之韧",
+              "value": "+30%"
+            },
+            {
+              "label": "稀有度",
+              "value": "史诗"
+            },
+            {
+              "label": "制作工具",
+              "value": "工作台"
+            }
+          ],
+          "desc": "深海套装里另一种头部装备，也是唯一靠合成而非锻造得到的深海装备。用 1 个不死图腾和 4 个深海紫水晶合成：上排两个紫水晶夹着图腾，下排左右各一个。护甲值 3、盔甲韧性 2，深海之韧 30%，是套装里最高的。\n\n集齐全套后，受到致命伤害不会立刻死亡，死亡会被推迟 5 分钟，你可以继续战斗。代价很重：这段时间里你造成的伤害和攻击速度都会降低 80%。它是保命用的，不是翻盘用的。",
+          "recipe": {
+            "type": "crafting",
+            "ingredients": [
+              {
+                "item": "aquamirae:abyssal_amethyst",
+                "name": "深海紫水晶"
+              },
+              {
+                "item": "minecraft:totem_of_undying",
+                "name": "不死图腾"
+              },
+              {
+                "item": "aquamirae:abyssal_amethyst",
+                "name": "深海紫水晶"
+              },
+              {
+                "item": "aquamirae:abyssal_amethyst",
+                "name": "深海紫水晶"
+              },
+              null,
+              {
+                "item": "aquamirae:abyssal_amethyst",
+                "name": "深海紫水晶"
+              }
+            ],
+            "result": {
+              "item": "aquamirae:abyssal_tiara",
+              "name": "深海头饰"
+            }
+          },
+          "url": ""
+        },
+        {
+          "id": "aquamirae:abyssal_heaume",
+          "name": "深海重盔",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "盔甲"
+            },
+            {
+              "label": "护甲值",
+              "value": "+3"
+            },
+            {
+              "label": "盔甲韧性",
+              "value": "+2"
+            },
+            {
+              "label": "所属套装",
+              "value": "深海"
+            },
+            {
+              "label": "深海之韧",
+              "value": "+20%"
+            },
+            {
+              "label": "稀有度",
+              "value": "史诗"
+            },
+            {
+              "label": "制作工具",
+              "value": "锻造台"
+            }
+          ],
+          "desc": "在锻造台用钻石头盔、深海紫水晶和深海升级锻造模板锻造。护甲值 3、盔甲韧性 2，深海之韧 20%，和套装的其他部件一样会在黑暗中发光。\n\n它的全套效果偏向肉盾：你伤害敌人时，会激怒附近的怪物，让它们转而攻击你而不是身边的其他玩家。单人几乎没用，组队时价值很大，说明深海这一档是按多人游戏设计的。两种头部装备可以都带着，按队友情况替换。",
+          "recipe": {
+            "type": "smithing",
+            "ingredients": [
+              {
+                "item": "aquamirae:abyssal_upgrade_smithing_template",
+                "name": "深海升级锻造模板"
+              },
+              {
+                "item": "minecraft:diamond_helmet",
+                "name": "钻石头盔"
+              },
+              {
+                "item": "aquamirae:abyssal_amethyst",
+                "name": "深海紫水晶"
+              }
+            ],
+            "result": {
+              "item": "aquamirae:abyssal_heaume",
+              "name": "深海重盔"
+            }
+          },
+          "url": ""
+        },
+        {
+          "id": "aquamirae:abyssal_brigandine",
+          "name": "深海重甲",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "盔甲"
+            },
+            {
+              "label": "护甲值",
+              "value": "+8"
+            },
+            {
+              "label": "盔甲韧性",
+              "value": "+2"
+            },
+            {
+              "label": "所属套装",
+              "value": "深海"
+            },
+            {
+              "label": "深海之韧",
+              "value": "+20%"
+            },
+            {
+              "label": "稀有度",
+              "value": "史诗"
+            },
+            {
+              "label": "制作工具",
+              "value": "锻造台"
+            }
+          ],
+          "desc": "护甲值 8，是整个海灵物语里单件最高的，盔甲韧性 2，深海之韧 20%。在锻造台用钻石胸甲、深海紫水晶和深海升级锻造模板锻造。与头盔、护腿、靴子合计 20 点护甲，与钻石套装相同。\n\n套装的两件套效果最关键：每当你获得负面效果，就获得 30 秒力量，最多叠到力量 III。在会让你中毒、冻结和被裂解的寒冰迷宫里，挨打反而变强。通常第一件就先锻造它。",
+          "recipe": {
+            "type": "smithing",
+            "ingredients": [
+              {
+                "item": "aquamirae:abyssal_upgrade_smithing_template",
+                "name": "深海升级锻造模板"
+              },
+              {
+                "item": "minecraft:diamond_chestplate",
+                "name": "钻石胸甲"
+              },
+              {
+                "item": "aquamirae:abyssal_amethyst",
+                "name": "深海紫水晶"
+              }
+            ],
+            "result": {
+              "item": "aquamirae:abyssal_brigandine",
+              "name": "深海重甲"
+            }
+          },
+          "url": ""
+        },
+        {
+          "id": "aquamirae:abyssal_leggings",
+          "name": "深海护腿",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "盔甲"
+            },
+            {
+              "label": "护甲值",
+              "value": "+6"
+            },
+            {
+              "label": "盔甲韧性",
+              "value": "+2"
+            },
+            {
+              "label": "所属套装",
+              "value": "深海"
+            },
+            {
+              "label": "深海之韧",
+              "value": "+20%"
+            },
+            {
+              "label": "稀有度",
+              "value": "史诗"
+            },
+            {
+              "label": "制作工具",
+              "value": "锻造台"
+            }
+          ],
+          "desc": "护甲值 6，盔甲韧性 2，深海之韧 20%。在锻造台用钻石护腿、深海紫水晶和深海升级锻造模板锻造，除头饰外整套深海装备都是这样做的。\n\n成本几乎全在深海紫水晶上，主要来源是迷宫之母。它很罕见，大约只有 1% 的鮟鱇鱼生成会带来一只，每次掉落 2 至 6 个。宝藏袋子也有约 10% 几率开出 1 个。紫水晶不够时，按护甲值从高到低锻造：重甲、护腿，再是头部和靴子。",
+          "recipe": {
+            "type": "smithing",
+            "ingredients": [
+              {
+                "item": "aquamirae:abyssal_upgrade_smithing_template",
+                "name": "深海升级锻造模板"
+              },
+              {
+                "item": "minecraft:diamond_leggings",
+                "name": "钻石护腿"
+              },
+              {
+                "item": "aquamirae:abyssal_amethyst",
+                "name": "深海紫水晶"
+              }
+            ],
+            "result": {
+              "item": "aquamirae:abyssal_leggings",
+              "name": "深海护腿"
+            }
+          },
+          "url": ""
+        },
+        {
+          "id": "aquamirae:abyssal_boots",
+          "name": "深海之靴",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "盔甲"
+            },
+            {
+              "label": "护甲值",
+              "value": "+3"
+            },
+            {
+              "label": "盔甲韧性",
+              "value": "+2"
+            },
+            {
+              "label": "所属套装",
+              "value": "深海"
+            },
+            {
+              "label": "深海之韧",
+              "value": "+20%"
+            },
+            {
+              "label": "稀有度",
+              "value": "史诗"
+            },
+            {
+              "label": "制作工具",
+              "value": "锻造台"
+            }
+          ],
+          "desc": "护甲值 3、盔甲韧性 2，深海之韧 20%。在锻造台用钻石靴子、深海紫水晶和深海升级锻造模板锻造。它是这套终局装备里最轻的一件，也常被留到最后。\n\n不过还是应该做齐：深海套装的效果要凑够件数才生效。两件时，负面效果会变成叠加的力量；四件才能解锁你所戴头部装备的效果。三件加一顶钻石头盔只能拿到前者，这是花了大价钱却只发挥一半效果最常见的原因。",
+          "recipe": {
+            "type": "smithing",
+            "ingredients": [
+              {
+                "item": "aquamirae:abyssal_upgrade_smithing_template",
+                "name": "深海升级锻造模板"
+              },
+              {
+                "item": "minecraft:diamond_boots",
+                "name": "钻石靴子"
+              },
+              {
+                "item": "aquamirae:abyssal_amethyst",
+                "name": "深海紫水晶"
+              }
+            ],
+            "result": {
+              "item": "aquamirae:abyssal_boots",
+              "name": "深海之靴"
+            }
+          },
+          "url": ""
+        }
+      ]
+    },
+    {
+      "title": "武器",
+      "items": [
+        {
+          "id": "aquamirae:remnant_saber",
+          "name": "残骨军刀",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "武器"
+            },
+            {
+              "label": "攻击伤害",
+              "value": "5"
+            },
+            {
+              "label": "攻击速度",
+              "value": "2"
+            },
+            {
+              "label": "耐久度",
+              "value": "250"
+            },
+            {
+              "label": "所属套装",
+              "value": "可怖"
+            },
+            {
+              "label": "深海之怒",
+              "value": "+20%"
+            },
+            {
+              "label": "制作工具",
+              "value": "工作台"
+            }
+          ],
+          "desc": "用 2 个锋利骨头、1 根线和 1 根木棍合成，是在寒冰迷宫里用鱼群掉落物做出的第一把武器。伤害 5、每秒 2 次、耐久 250，深海之怒 +20%，基础数值偏低，耐久也是模组武器里最低的。\n\n但它会“记仇”：对寒冰迷宫生物的伤害起步多 10%，用它每击杀一只寒冰迷宫生物，这个加成就永久增加 0.1%，最高 200%。在玩了很久的世界里，一把旧军刀会非常强，新做的则不然。",
+          "recipe": {
+            "type": "crafting",
+            "ingredients": [
+              null,
+              null,
+              {
+                "item": "aquamirae:sharp_bones",
+                "name": "锋利骨头"
+              },
+              {
+                "item": "minecraft:string",
+                "name": "线"
+              },
+              {
+                "item": "aquamirae:sharp_bones",
+                "name": "锋利骨头"
+              },
+              null,
+              {
+                "item": "minecraft:stick",
+                "name": "木棍"
+              }
+            ],
+            "result": {
+              "item": "aquamirae:remnant_saber",
+              "name": "残骨军刀"
+            }
+          },
+          "url": ""
+        },
+        {
+          "id": "aquamirae:terrible_blade",
+          "name": "可怖之刃",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "武器"
+            },
+            {
+              "label": "攻击伤害",
+              "value": "5"
+            },
+            {
+              "label": "攻击速度",
+              "value": "3"
+            },
+            {
+              "label": "耐久度",
+              "value": "750"
+            },
+            {
+              "label": "所属套装",
+              "value": "可怖"
+            },
+            {
+              "label": "深海之怒",
+              "value": "+40%"
+            },
+            {
+              "label": "稀有度",
+              "value": "罕见"
+            },
+            {
+              "label": "制作工具",
+              "value": "工作台"
+            }
+          ],
+          "desc": "可怖武器里的快刀：伤害 5、每秒 3 次、耐久 750，深海之怒 +40%，是模组里最快的剑，适合对付寒冰迷宫里成群的敌人。配方：2 铁锭、2 鳍、2 鮟鱇鱼精华、1 木棍。\n\n每次命中使敌人中毒 6 秒。配合整套可怖装备，击败中毒的敌人会获得生命恢复 II，面对一群深渊巨口时，不再是消耗战，而成了回血的机会。刀和甲是一套系统，缺了哪一半都发挥不好。",
+          "recipe": {
+            "type": "crafting",
+            "ingredients": [
+              null,
+              {
+                "item": "aquamirae:esca",
+                "name": "鮟鱇鱼精华"
+              },
+              {
+                "item": "minecraft:iron_ingot",
+                "name": "铁锭"
+              },
+              {
+                "item": "aquamirae:fin",
+                "name": "鳍"
+              },
+              {
+                "item": "minecraft:iron_ingot",
+                "name": "铁锭"
+              },
+              {
+                "item": "aquamirae:esca",
+                "name": "鮟鱇鱼精华"
+              },
+              {
+                "item": "minecraft:stick",
+                "name": "木棍"
+              },
+              {
+                "item": "aquamirae:fin",
+                "name": "鳍"
+              }
+            ],
+            "result": {
+              "item": "aquamirae:terrible_blade",
+              "name": "可怖之刃"
+            }
+          },
+          "url": ""
+        },
+        {
+          "id": "aquamirae:terrible_fang",
+          "name": "可怖獠牙",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "武器"
+            },
+            {
+              "label": "攻击伤害",
+              "value": "6"
+            },
+            {
+              "label": "攻击速度",
+              "value": "2"
+            },
+            {
+              "label": "耐久度",
+              "value": "750"
+            },
+            {
+              "label": "所属套装",
+              "value": "可怖"
+            },
+            {
+              "label": "深海之怒",
+              "value": "+40%"
+            },
+            {
+              "label": "稀有度",
+              "value": "罕见"
+            },
+            {
+              "label": "制作工具",
+              "value": "工作台"
+            }
+          ],
+          "desc": "专为逆风战斗准备的武器。伤害 6、每秒 2 次、耐久 750，深海之怒 +40%，面板平平，但你每缺一颗心，伤害提高 15%，只剩一颗心时最高达 150%。\n\n穿齐可怖套装后，对满生命值敌人的这项加成翻倍，而你快死的时候，敌人通常还是满血。配方：2 鮟鱇鱼獠牙、2 铁锭、2 鳍、1 木棍，是三把可怖剑里最贵的一把，也是唯一鼓励你濒死作战的一把。",
+          "recipe": {
+            "type": "crafting",
+            "ingredients": [
+              null,
+              {
+                "item": "aquamirae:angler_fang",
+                "name": "鮟鱇鱼獠牙"
+              },
+              {
+                "item": "minecraft:iron_ingot",
+                "name": "铁锭"
+              },
+              {
+                "item": "aquamirae:fin",
+                "name": "鳍"
+              },
+              {
+                "item": "minecraft:iron_ingot",
+                "name": "铁锭"
+              },
+              {
+                "item": "aquamirae:angler_fang",
+                "name": "鮟鱇鱼獠牙"
+              },
+              {
+                "item": "minecraft:stick",
+                "name": "木棍"
+              },
+              {
+                "item": "aquamirae:fin",
+                "name": "鳍"
+              }
+            ],
+            "result": {
+              "item": "aquamirae:terrible_fang",
+              "name": "可怖獠牙"
+            }
+          },
+          "url": ""
+        },
+        {
+          "id": "aquamirae:terrible_cleaver",
+          "name": "可怖切肉刀",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "武器"
+            },
+            {
+              "label": "攻击伤害",
+              "value": "7"
+            },
+            {
+              "label": "攻击速度",
+              "value": "1"
+            },
+            {
+              "label": "耐久度",
+              "value": "750"
+            },
+            {
+              "label": "所属套装",
+              "value": "可怖"
+            },
+            {
+              "label": "深海之怒",
+              "value": "+40%"
+            },
+            {
+              "label": "稀有度",
+              "value": "罕见"
+            },
+            {
+              "label": "制作工具",
+              "value": "工作台"
+            }
+          ],
+          "desc": "伤害 7、每秒 1 次、耐久 750，深海之怒 +40%，是可怖三把武器里最慢也最重的一把。配方：2 铁锭、2 鳍、2 海船墓地之回响、1 木棍，所以它也是三把里唯一要等破船者出现才能做的。\n\n你受伤时，对寒冰迷宫生物额外造成 25% 伤害；穿齐整套后，每次攻击还有 50% 几率暴击，暴击会额外造成 50% 伤害。这两项加成都会随深海之怒提高，所以搭配套装时威力最大。",
+          "recipe": {
+            "type": "crafting",
+            "ingredients": [
+              null,
+              {
+                "item": "aquamirae:ship_graveyard_echo",
+                "name": "海船墓地之回响"
+              },
+              {
+                "item": "minecraft:iron_ingot",
+                "name": "铁锭"
+              },
+              {
+                "item": "aquamirae:fin",
+                "name": "鳍"
+              },
+              {
+                "item": "minecraft:iron_ingot",
+                "name": "铁锭"
+              },
+              {
+                "item": "aquamirae:ship_graveyard_echo",
+                "name": "海船墓地之回响"
+              },
+              {
+                "item": "minecraft:stick",
+                "name": "木棍"
+              },
+              {
+                "item": "aquamirae:fin",
+                "name": "鳍"
+              }
+            ],
+            "result": {
+              "item": "aquamirae:terrible_cleaver",
+              "name": "可怖切肉刀"
+            }
+          },
+          "url": ""
+        },
+        {
+          "id": "aquamirae:dagger_of_greed",
+          "name": "贪婪匕首",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "武器"
+            },
+            {
+              "label": "攻击伤害",
+              "value": "9"
+            },
+            {
+              "label": "攻击速度",
+              "value": "2"
+            },
+            {
+              "label": "耐久度",
+              "value": "无耐久条"
+            },
+            {
+              "label": "深海之怒",
+              "value": "+100%"
+            },
+            {
+              "label": "稀有度",
+              "value": "稀有"
+            },
+            {
+              "label": "获取地点",
+              "value": "冰冻箱子、海盗船上的箱子"
+            }
+          ],
+          "desc": "伤害 9、每秒 2 次，没有耐久条，看上去像模组里最强的武器，直到你发现副作用：每次挥击都有 1% 几率让它当场碎掉。手持时深海之怒 +100%，是同类里最高的。\n\n它真正的用处是攒绿宝石：攻击村民有 50% 几率使其掉落绿宝石，攻击灾厄村民则每次必掉，而寒冰迷宫里灾厄村民不少。它无法合成，只能在冰冻箱子和冻结海船的箱子里找到。把它当消耗品用，别在要对付重要目标时拿着。",
+          "recipe": null,
+          "url": ""
+        },
+        {
+          "id": "aquamirae:shatterblade",
+          "name": "裂解之刃",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "武器"
+            },
+            {
+              "label": "攻击伤害",
+              "value": "7"
+            },
+            {
+              "label": "攻击速度",
+              "value": "1.4"
+            },
+            {
+              "label": "耐久度",
+              "value": "2200"
+            },
+            {
+              "label": "所属套装",
+              "value": "深海"
+            },
+            {
+              "label": "深海之怒",
+              "value": "+60%"
+            },
+            {
+              "label": "稀有度",
+              "value": "史诗"
+            },
+            {
+              "label": "制作工具",
+              "value": "工作台"
+            }
+          ],
+          "desc": "深海系列的首领杀手。伤害 7、每秒 1.4 次、耐久 2200，深海之怒 +60%。每次命中使目标最大生命值降低 5%（生命裂解），持续 12 秒，最多叠 10 层，持久战下能削掉目标一半的生命上限。\n\n穿齐深海套装后，攻击已叠满层数的目标会额外造成 4 点伤害。配方：2 钻石、4 深海紫水晶、2 海船墓地之回响、1 木棍。适合带去打船长科妮莉亚或迷宫之母，不适合用来清走廊里的深渊巨口。",
+          "recipe": {
+            "type": "crafting",
+            "ingredients": [
+              {
+                "item": "aquamirae:ship_graveyard_echo",
+                "name": "海船墓地之回响"
+              },
+              {
+                "item": "aquamirae:abyssal_amethyst",
+                "name": "深海紫水晶"
+              },
+              {
+                "item": "minecraft:diamond",
+                "name": "钻石"
+              },
+              {
+                "item": "aquamirae:abyssal_amethyst",
+                "name": "深海紫水晶"
+              },
+              {
+                "item": "minecraft:diamond",
+                "name": "钻石"
+              },
+              {
+                "item": "aquamirae:abyssal_amethyst",
+                "name": "深海紫水晶"
+              },
+              {
+                "item": "minecraft:stick",
+                "name": "木棍"
+              },
+              {
+                "item": "aquamirae:abyssal_amethyst",
+                "name": "深海紫水晶"
+              },
+              {
+                "item": "aquamirae:ship_graveyard_echo",
+                "name": "海船墓地之回响"
+              }
+            ],
+            "result": {
+              "item": "aquamirae:shatterblade",
+              "name": "裂解之刃"
+            }
+          },
+          "url": ""
+        },
+        {
+          "id": "aquamirae:shatterspike",
+          "name": "裂解尖刺",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "武器"
+            },
+            {
+              "label": "攻击伤害",
+              "value": "14"
+            },
+            {
+              "label": "攻击速度",
+              "value": "0.8"
+            },
+            {
+              "label": "耐久度",
+              "value": "1400"
+            },
+            {
+              "label": "所属套装",
+              "value": "深海"
+            },
+            {
+              "label": "深海之怒",
+              "value": "+60%"
+            },
+            {
+              "label": "稀有度",
+              "value": "史诗"
+            },
+            {
+              "label": "制作工具",
+              "value": "工作台"
+            }
+          ],
+          "desc": "伤害 14、每秒 0.8 次（约 1.25 秒挥一次）、耐久 1400，深海之怒 +60%。叠层思路与裂解之刃相同，只是针对护甲：每次命中使目标护甲降低 10%（护甲裂解），最多 5 层，高护甲目标最后只剩一半。\n\n正因如此，它是对付船长科妮莉亚（16 点护甲）和鳗鱼（20 点护甲）的好办法，普通武器到这里基本打不动。穿齐深海套装后，攻击叠满层数的目标会额外造成 6 点伤害。配方：1 钻石、2 深海紫水晶、2 海船墓地之回响、2 木棍。",
+          "recipe": {
+            "type": "crafting",
+            "ingredients": [
+              null,
+              {
+                "item": "aquamirae:abyssal_amethyst",
+                "name": "深海紫水晶"
+              },
+              {
+                "item": "minecraft:diamond",
+                "name": "钻石"
+              },
+              {
+                "item": "aquamirae:ship_graveyard_echo",
+                "name": "海船墓地之回响"
+              },
+              {
+                "item": "minecraft:stick",
+                "name": "木棍"
+              },
+              {
+                "item": "aquamirae:abyssal_amethyst",
+                "name": "深海紫水晶"
+              },
+              {
+                "item": "minecraft:stick",
+                "name": "木棍"
+              },
+              {
+                "item": "aquamirae:ship_graveyard_echo",
+                "name": "海船墓地之回响"
+              }
+            ],
+            "result": {
+              "item": "aquamirae:shatterspike",
+              "name": "裂解尖刺"
+            }
+          },
+          "url": ""
+        },
+        {
+          "id": "aquamirae:tidepiercer",
+          "name": "潮汐穿刺者",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "武器"
+            },
+            {
+              "label": "攻击伤害",
+              "value": "14"
+            },
+            {
+              "label": "攻击速度",
+              "value": "1.2"
+            },
+            {
+              "label": "耐久度",
+              "value": "4400"
+            },
+            {
+              "label": "所属套装",
+              "value": "潜水"
+            },
+            {
+              "label": "深海之怒",
+              "value": "+80%"
+            },
+            {
+              "label": "稀有度",
+              "value": "史诗"
+            },
+            {
+              "label": "不会被摧毁",
+              "value": "火焰和熔岩"
+            }
+          ],
+          "desc": "船长科妮莉亚自己的武器，是击败她的奖励，但不是每次都掉，大约五次才有一次。伤害 14、攻速 1.2、耐久 4400，深海之怒 +80%，防火防熔岩，属于潜水套装。\n\n它的能力很适合它的战场：在水下，海平面以下每深入一格，伤害增加 2%，最高 200%，下潜到 100 格时伤害是三倍。寒冰迷宫最深处是冰冻箱子和鳗鱼所在的地方，也是最需要它的地方。",
+          "recipe": null,
+          "url": ""
+        },
+        {
+          "id": "aquamirae:jawbreaker",
+          "name": "碎颚者",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "武器"
+            },
+            {
+              "label": "攻击伤害",
+              "value": "14"
+            },
+            {
+              "label": "攻击速度",
+              "value": "1.2"
+            },
+            {
+              "label": "耐久度",
+              "value": "4400"
+            },
+            {
+              "label": "深海之怒",
+              "value": "+80%"
+            },
+            {
+              "label": "恢复量",
+              "value": "2 点饥饿值"
+            },
+            {
+              "label": "稀有度",
+              "value": "史诗"
+            },
+            {
+              "label": "不会被摧毁",
+              "value": "火焰和熔岩"
+            }
+          ],
+          "desc": "潮汐穿刺者的季节性孪生武器：伤害 14、攻速 1.2、耐久 4400，深海之怒 +80%，防火防熔岩，数值与它完全相同。区别在于，模组的冬季活动期间，科妮莉亚携带并掉落的是这一把，所以能得到哪一把取决于时间，而不取决于你的操作。\n\n它不属于任何套装，拿不到潜水套装对潮汐穿刺者的加成。作为补偿，它可以当食物吃：每次恢复 2 点饥饿值，消耗 10 点耐久（总耐久 4400）。这能力听起来离谱，却真的帮人省过一趟游回家的路。",
+          "recipe": null,
+          "url": ""
+        },
+        {
+          "id": "aquamirae:tempest_trident",
+          "name": "风暴三叉戟",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "武器"
+            },
+            {
+              "label": "攻击伤害",
+              "value": "14"
+            },
+            {
+              "label": "攻击速度",
+              "value": "1.2"
+            },
+            {
+              "label": "耐久度",
+              "value": "4400"
+            },
+            {
+              "label": "深海之怒",
+              "value": "+80%"
+            },
+            {
+              "label": "稀有度",
+              "value": "史诗"
+            },
+            {
+              "label": "不会被摧毁",
+              "value": "火焰和熔岩"
+            }
+          ],
+          "desc": "伤害 14、攻速 1.2、耐久 4400，深海之怒 +80%，防火防熔岩，是模组里机制最复杂的武器。命中的敌人会被标记为超导，持续 20 秒；再攻击被标记的敌人，电击会连锁跳到附近所有被标记的敌人，闪电劈中其中一个时，附近被标记的敌人也会一起被劈中。\n\n注意：在 7.2 版本里没有任何途径获得它。它没有合成配方，没有出现在任何战利品表里，模组代码也不会发放。除非数据包或其他模组加入来源，否则只有创造模式物品栏里才有，生存模式下别指望它。",
+          "recipe": null,
+          "url": ""
+        },
+        {
+          "id": "aquamirae:terrible_chakram",
+          "name": "可怖环刃",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "武器"
+            },
+            {
+              "label": "稀有度",
+              "value": "罕见"
+            },
+            {
+              "label": "堆叠上限",
+              "value": "5"
+            },
+            {
+              "label": "制作工具",
+              "value": "工作台"
+            }
+          ],
+          "desc": "一种会飞回手里的投掷武器，是海灵物语仅有的两种远程武器之一。配方：4 个鮟鱇鱼獠牙加 4 个海船墓地之回响，做出 1 个。\n\n最多叠 5 个，叠数就是它的核心机制：两次投掷之间的冷却时间会除以你持有的数量，满叠时投掷速度是单个的 5 倍。它算作可怖套装的一员，所以远程作战时套装加成不会中断。",
+          "recipe": {
+            "type": "crafting",
+            "ingredients": [
+              {
+                "item": "aquamirae:ship_graveyard_echo",
+                "name": "海船墓地之回响"
+              },
+              {
+                "item": "aquamirae:angler_fang",
+                "name": "鮟鱇鱼獠牙"
+              },
+              {
+                "item": "aquamirae:ship_graveyard_echo",
+                "name": "海船墓地之回响"
+              },
+              {
+                "item": "aquamirae:angler_fang",
+                "name": "鮟鱇鱼獠牙"
+              },
+              null,
+              {
+                "item": "aquamirae:angler_fang",
+                "name": "鮟鱇鱼獠牙"
+              },
+              {
+                "item": "aquamirae:ship_graveyard_echo",
+                "name": "海船墓地之回响"
+              },
+              {
+                "item": "aquamirae:angler_fang",
+                "name": "鮟鱇鱼獠牙"
+              },
+              {
+                "item": "aquamirae:ship_graveyard_echo",
+                "name": "海船墓地之回响"
+              }
+            ],
+            "result": {
+              "item": "aquamirae:terrible_chakram",
+              "name": "可怖环刃"
+            }
+          },
+          "url": ""
+        },
+        {
+          "id": "aquamirae:maze_rose",
+          "name": "迷宫玫瑰",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "武器"
+            },
+            {
+              "label": "稀有度",
+              "value": "史诗"
+            },
+            {
+              "label": "堆叠上限",
+              "value": "5"
+            },
+            {
+              "label": "制作工具",
+              "value": "工作台"
+            }
+          ],
+          "desc": "深海版的可怖环刃，而且更强：同样是投出后飞回，深海之怒是环刃的两倍，并且属于深海套装而非可怖套装。\n\n配方：4 个深海紫水晶加 4 个海船墓地之回响。与环刃一样最多叠 5 个，冷却时间除以持有数量。算作套装成员的好处比看起来大：两件套的力量叠加和你所戴头部装备的效果在远程战斗时依然生效，其他远程武器做不到。",
+          "recipe": {
+            "type": "crafting",
+            "ingredients": [
+              {
+                "item": "aquamirae:ship_graveyard_echo",
+                "name": "海船墓地之回响"
+              },
+              {
+                "item": "aquamirae:abyssal_amethyst",
+                "name": "深海紫水晶"
+              },
+              {
+                "item": "aquamirae:ship_graveyard_echo",
+                "name": "海船墓地之回响"
+              },
+              {
+                "item": "aquamirae:abyssal_amethyst",
+                "name": "深海紫水晶"
+              },
+              null,
+              {
+                "item": "aquamirae:abyssal_amethyst",
+                "name": "深海紫水晶"
+              },
+              {
+                "item": "aquamirae:ship_graveyard_echo",
+                "name": "海船墓地之回响"
+              },
+              {
+                "item": "aquamirae:abyssal_amethyst",
+                "name": "深海紫水晶"
+              },
+              {
+                "item": "aquamirae:ship_graveyard_echo",
+                "name": "海船墓地之回响"
+              }
+            ],
+            "result": {
+              "item": "aquamirae:maze_rose",
+              "name": "迷宫玫瑰"
+            }
+          },
+          "url": ""
+        },
+        {
+          "id": "aquamirae:dreadwake",
+          "name": "破晓之惧",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "武器"
+            },
+            {
+              "label": "攻击伤害",
+              "value": "7"
+            },
+            {
+              "label": "攻击速度",
+              "value": "2"
+            },
+            {
+              "label": "耐久度",
+              "value": "4400"
+            },
+            {
+              "label": "深海之怒",
+              "value": "+50%"
+            },
+            {
+              "label": "稀有度",
+              "value": "史诗"
+            },
+            {
+              "label": "不会被摧毁",
+              "value": "火焰和熔岩"
+            },
+            {
+              "label": "制作工具",
+              "value": "工作台"
+            }
+          ],
+          "desc": "7.2 版本的终局武器，也是值得在破船者来袭时坚守阵地的理由。伤害 7、每秒 2 次、耐久 4400，深海之怒 +50%，防火防熔岩。配方：1 深涡遗痕、5 深海紫水晶、2 海船墓地之回响、1 木棍。\n\n它会成长：击败敌人会积累深渊充能，武器随之改名，依次为饥渴、贪食、觉醒。饥渴：对生命值低于一半的敌人额外造成 50% 伤害。贪食：处决生命值低于 20% 的敌人，并放出 3 枚追踪的深渊碎片。觉醒：每枚碎片命中后会再分裂成 3 枚。",
+          "recipe": {
+            "type": "crafting",
+            "ingredients": [
+              {
+                "item": "aquamirae:ship_graveyard_echo",
+                "name": "海船墓地之回响"
+              },
+              {
+                "item": "aquamirae:abyssal_amethyst",
+                "name": "深海紫水晶"
+              },
+              {
+                "item": "aquamirae:abyssal_amethyst",
+                "name": "深海紫水晶"
+              },
+              {
+                "item": "aquamirae:abyssal_amethyst",
+                "name": "深海紫水晶"
+              },
+              {
+                "item": "aquamirae:maelstrom_vestige",
+                "name": "深涡遗痕"
+              },
+              {
+                "item": "aquamirae:abyssal_amethyst",
+                "name": "深海紫水晶"
+              },
+              {
+                "item": "minecraft:stick",
+                "name": "木棍"
+              },
+              {
+                "item": "aquamirae:abyssal_amethyst",
+                "name": "深海紫水晶"
+              },
+              {
+                "item": "aquamirae:ship_graveyard_echo",
+                "name": "海船墓地之回响"
+              }
+            ],
+            "result": {
+              "item": "aquamirae:dreadwake",
+              "name": "破晓之惧"
+            }
+          },
+          "url": ""
+        }
+      ]
+    },
+    {
+      "title": "锻造模板",
+      "items": [
+        {
+          "id": "aquamirae:terrible_upgrade_smithing_template",
+          "name": "可怖升级锻造模板",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "锻造模板"
+            },
+            {
+              "label": "获取地点",
+              "value": "海盗袋子、宝藏袋子"
+            },
+            {
+              "label": "制作工具",
+              "value": "工作台"
+            }
+          ],
+          "desc": "可怖套装的入口，也是模组第一档装备的门槛。它能在锻造台把铁制盔甲升级成对应的可怖装备，材料是鳍，也是做出这套装备的唯一途径。\n\n第一张需要在袋子里开出来：海盗袋子和宝藏袋子各有 10% 几率开出。拿到一张后就不用再找了：把它放在合成格正中，四角放 4 个鳍，四边放 4 个鮟鱇鱼獠牙，能合成 2 张。趁早做一次，之后凑可怖套装就只看铁够不够，不看运气。",
+          "recipe": {
+            "type": "crafting",
+            "ingredients": [
+              {
+                "item": "aquamirae:fin",
+                "name": "鳍"
+              },
+              {
+                "item": "aquamirae:angler_fang",
+                "name": "鮟鱇鱼獠牙"
+              },
+              {
+                "item": "aquamirae:fin",
+                "name": "鳍"
+              },
+              {
+                "item": "aquamirae:angler_fang",
+                "name": "鮟鱇鱼獠牙"
+              },
+              {
+                "item": "aquamirae:terrible_upgrade_smithing_template",
+                "name": "可怖升级锻造模板"
+              },
+              {
+                "item": "aquamirae:angler_fang",
+                "name": "鮟鱇鱼獠牙"
+              },
+              {
+                "item": "aquamirae:fin",
+                "name": "鳍"
+              },
+              {
+                "item": "aquamirae:angler_fang",
+                "name": "鮟鱇鱼獠牙"
+              },
+              {
+                "item": "aquamirae:fin",
+                "name": "鳍"
+              }
+            ],
+            "result": {
+              "item": "aquamirae:terrible_upgrade_smithing_template",
+              "name": "可怖升级锻造模板",
+              "qty": 2
+            }
+          },
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/terrible-abyssal-upgrade-templates/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae"
+        },
+        {
+          "id": "aquamirae:abyssal_upgrade_smithing_template",
+          "name": "深海升级锻造模板",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "锻造模板"
+            },
+            {
+              "label": "制作工具",
+              "value": "工作台"
+            }
+          ],
+          "desc": "终局版本的模板：以深海紫水晶为材料，把钻石盔甲升级成深海装备。世界里没有任何东西会掉落它，箱子里也不会刷出。\n\n只能自己合成，配方很贵：正中放 1 张可怖升级锻造模板，四边放 4 个深海紫水晶，四角放 4 个海船墓地之回响，得到 1 张。它不像可怖模板那样能复制，所以每多一张深海模板，就要多消耗一张可怖模板，外加一批紫水晶和回响。通常做一张留着用就够。",
+          "recipe": {
+            "type": "crafting",
+            "ingredients": [
+              {
+                "item": "aquamirae:ship_graveyard_echo",
+                "name": "海船墓地之回响"
+              },
+              {
+                "item": "aquamirae:abyssal_amethyst",
+                "name": "深海紫水晶"
+              },
+              {
+                "item": "aquamirae:ship_graveyard_echo",
+                "name": "海船墓地之回响"
+              },
+              {
+                "item": "aquamirae:abyssal_amethyst",
+                "name": "深海紫水晶"
+              },
+              {
+                "item": "aquamirae:terrible_upgrade_smithing_template",
+                "name": "可怖升级锻造模板"
+              },
+              {
+                "item": "aquamirae:abyssal_amethyst",
+                "name": "深海紫水晶"
+              },
+              {
+                "item": "aquamirae:ship_graveyard_echo",
+                "name": "海船墓地之回响"
+              },
+              {
+                "item": "aquamirae:abyssal_amethyst",
+                "name": "深海紫水晶"
+              },
+              {
+                "item": "aquamirae:ship_graveyard_echo",
+                "name": "海船墓地之回响"
+              }
+            ],
+            "result": {
+              "item": "aquamirae:abyssal_upgrade_smithing_template",
+              "name": "深海升级锻造模板"
+            }
+          },
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/terrible-abyssal-upgrade-templates/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae"
+        }
+      ]
+    },
+    {
+      "title": "材料",
+      "items": [
+        {
+          "id": "aquamirae:ship_graveyard_echo",
+          "name": "海船墓地之回响",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "材料"
+            },
+            {
+              "label": "稀有度",
+              "value": "罕见"
+            },
+            {
+              "label": "掉落生物",
+              "value": "深海水母、鮟鱇鱼、深渊巨口、爬行者、棘鱼"
+            },
+            {
+              "label": "掉落条件",
+              "value": "仅限被破船者击杀"
+            }
+          ],
+          "desc": "海船墓地之回响是整个模组的通用货币。潜水服、可怖切肉刀、两把深海武器、两种投掷武器、回响罗盘和深海升级锻造模板，几乎都要用到它。\n\n获取方式只有一种：生物必须死在破船者手里才会掉落，你自己击杀的任何生物都不会留下回响。能掉回响的有深海水母、鮟鱇鱼、深渊巨口、爬行者和棘鱼。破船者大约每半小时穿过一次寒冰迷宫，会摧毁头部周围 11 格内的一切。要站在它附近但避开正面，等它离开后再去收集漂浮在水中的回响。回响罗盘会指向最近的一枚。",
+          "recipe": null,
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/ship-graveyard-echo/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae"
+        },
+        {
+          "id": "aquamirae:abyssal_amethyst",
+          "name": "深海紫水晶",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "材料"
+            },
+            {
+              "label": "稀有度",
+              "value": "史诗"
+            },
+            {
+              "label": "掉落生物",
+              "value": "迷宫之母"
+            },
+            {
+              "label": "获取地点",
+              "value": "宝藏袋子"
+            }
+          ],
+          "desc": "深海紫水晶是终局材料，也是整个深海阶段的门槛：深海盔甲、两把裂解武器（裂解之刃、裂解尖刺）、迷宫玫瑰和深海升级锻造模板都靠它制作。它会在黑暗中发光，战斗后可以靠光亮在海底找到。\n\n基本只有迷宫之母会掉，每次 2 到 6 块。她只会伴随约百分之一的自然生成鮟鱇鱼出现，宝藏袋子偶尔也能开出。一整套深海盔甲加一件武器要超过 20 块，所以这个数量决定了终局要花多久。",
+          "recipe": null,
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/abyssal-amethyst/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae"
+        },
+        {
+          "id": "aquamirae:angler_fang",
+          "name": "鮟鱇鱼獠牙",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "材料"
+            },
+            {
+              "label": "稀有度",
+              "value": "罕见"
+            },
+            {
+              "label": "掉落生物",
+              "value": "鮟鱇鱼"
+            }
+          ],
+          "desc": "鮟鱇鱼有四分之一的几率掉落，抢夺附魔可以提高几率。可怖獠牙和可怖环刃都要用到它，复制可怖升级锻造模板也要。\n\n最后一项最重要：围着一个模板放 4 个鮟鱇鱼獠牙和 4 个鳍，能得到两个模板。所以留好一张模板，就能继续做可怖装备。鮟鱇鱼比深渊巨口少见，遇到时顺手收集即可，不必专门去找。",
+          "recipe": null,
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/creature-drops-fin-angler-fang-sharp-bones-esca/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae"
+        },
+        {
+          "id": "aquamirae:fin",
+          "name": "鳍",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "材料"
+            },
+            {
+              "label": "恢复量",
+              "value": "1 点饥饿值"
+            },
+            {
+              "label": "掉落生物",
+              "value": "鮟鱇鱼、鳗鱼、深渊巨口"
+            },
+            {
+              "label": "获取地点",
+              "value": "海盗船上的箱子、海盗袋子"
+            }
+          ],
+          "desc": "鳍是寒冰迷宫里最常见的东西，也是第一阶段装备的基础。深渊巨口和鮟鱇鱼会掉，鳗鱼一次掉 8 到 16 个，海盗袋子和冰冻海盗船的箱子里也很多。\n\n每件可怖盔甲要 1 个，每件可怖武器要 2 个，复制模板要 4 个，海炖菜要 1 个。也可以生吃，恢复 1 点饥饿值，长途潜水时能应急。不用刻意囤积，不知不觉就会有几百个。",
+          "recipe": null,
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/creature-drops-fin-angler-fang-sharp-bones-esca/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae"
+        },
+        {
+          "id": "aquamirae:esca",
+          "name": "鮟鱇鱼精华",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "材料"
+            },
+            {
+              "label": "恢复量",
+              "value": "2 点饥饿值"
+            },
+            {
+              "label": "掉落生物",
+              "value": "鮟鱇鱼"
+            },
+            {
+              "label": "获取地点",
+              "value": "海盗船上的箱子"
+            }
+          ],
+          "desc": "鮟鱇鱼头上的诱饵，每只必掉 1 个，会在黑暗中发光，冰冻海盗船的箱子里也能找到。它是少数真正好吃的模组材料：恢复 2 点饥饿值，并获得 3 分钟深海之怒，不论饥饿条是否已满都能吃。\n\n它还用于可怖之刃、冷光灯、冷光气泡、鮟鱇鱼精华串和波塞冬的早餐。一只鮟鱇鱼只掉 1 个，所以精华的数量实际上限制了你能在海底布置多少照明。",
+          "recipe": null,
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/creature-drops-fin-angler-fang-sharp-bones-esca/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae"
+        },
+        {
+          "id": "aquamirae:sharp_bones",
+          "name": "锋利骨头",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "材料"
+            },
+            {
+              "label": "恢复量",
+              "value": "1 点饥饿值"
+            },
+            {
+              "label": "掉落生物",
+              "value": "鳗鱼、深渊巨口、迷宫之母"
+            },
+            {
+              "label": "获取地点",
+              "value": "营地木桶"
+            }
+          ],
+          "desc": "鳗鱼一次掉 12 到 24 块，迷宫之母掉的数量相近，深渊巨口会掉，营地木桶里也有。2 块锋利骨头加木棍和线可以合成残骨军刀，这是它唯一的合成用途。\n\n它也能当食物：吃一块恢复 1 点饥饿值，同时受到 1 点伤害。在没有别的东西可吃的地方挨饿时，这是个实在的交换。",
+          "recipe": null,
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/creature-drops-fin-angler-fang-sharp-bones-esca/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae"
+        },
+        {
+          "id": "aquamirae:oxyhelium",
+          "name": "氧氦",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "材料"
+            }
+          ],
+          "desc": "长在寒冰迷宫海底的气泡状植物，在拿到潜水服之前，靠它维持呼吸。不用破坏它：游进成熟的气泡，或者右键点击，气泡就会破开，给你 10 秒水下呼吸。花苞会从残留的茎上自行长回，大约五十分之一的几率长成稀有花苞，额外给 8 点经验。\n\n使用前注意两点。气泡生效的同时会把氧气条清零，水下呼吸一结束就立刻开始溺水，而不是带着满氧气条。连续叠加超过 1 分钟还会获得反胃。它也是冷光灯、冷光气泡、海炖菜和鮟鱇鱼精华串的材料。",
+          "recipe": null,
+          "url": ""
+        },
+        {
+          "id": "aquamirae:wisteria_niveis",
+          "name": "雪紫藤",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "材料"
+            }
+          ],
+          "desc": "生长在迷宫上方冰面上的淡色花朵，是这片生物群系里少见的好看的东西。把它放回冰面上还能继续生长，所以少量就能当作可再生的来源。\n\n它用于合成鮟鱇鱼精华串。第一次走过冰面时多采一组，之后就不用特意再上来。",
+          "recipe": null,
+          "url": ""
+        },
+        {
+          "id": "aquamirae:frozen_key",
+          "name": "冰冻钥匙",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "材料"
+            },
+            {
+              "label": "稀有度",
+              "value": "罕见"
+            },
+            {
+              "label": "掉落生物",
+              "value": "船长科妮莉亚亡灵"
+            }
+          ],
+          "desc": "船长科妮莉亚亡灵必定掉落，只有一个用途：对埋在地下的海盗避难所里的冰冻箱子右键，即可打开。\n\n风暴符文只在这种箱子里有。箱子里还有一把贪婪匕首或一个图腾、四幅收藏画作中的一幅、几个宝藏袋子，以及 8 到 12 次随机抽取的绿宝石、金锭、钻石和金苹果。一把钥匙开一个箱子，要再开一个箱子，就得再击败一次科妮莉亚。",
+          "recipe": null,
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/frozen-key/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae"
+        },
+        {
+          "id": "aquamirae:maelstrom_vestige",
+          "name": "深涡遗痕",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "材料"
+            },
+            {
+              "label": "稀有度",
+              "value": "史诗"
+            }
+          ],
+          "desc": "史诗级材料，不靠掉落：第一次在破船者的直接攻击下活下来时，游戏会直接发给你。这是 7.2 版对破船者的改动：以前只能躲着它，现在挺住一击就有回报。\n\n深涡遗痕唯一的用途是制作破晓之惧，且只需要 1 个。",
+          "recipe": null,
+          "url": ""
+        }
+      ]
+    },
+    {
+      "title": "奇物",
+      "items": [
+        {
+          "id": "aquamirae:shell_horn",
+          "name": "贝壳号角",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "奇物"
+            },
+            {
+              "label": "稀有度",
+              "value": "罕见"
+            },
+            {
+              "label": "堆叠上限",
+              "value": "1"
+            },
+            {
+              "label": "掉落生物",
+              "value": "海盗船长"
+            }
+          ],
+          "desc": "由冰冻海盗船上的海盗船长携带，是触发模组首领战的唯一方式。在寒冰迷宫内靠近开阔水面时吹响，船长科妮莉亚的亡灵会从水面下约 4 格处浮现。\n\n成功后号角会消耗，冷却 5 秒，所以多备一个就能多打一场。如果没有反应，说明你离水太远或不在迷宫里：号角会先检查 12 格半径内是否有一条通到生成点的畅通水柱，通过才会生效。",
+          "recipe": null,
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/shell-horn/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae"
+        },
+        {
+          "id": "aquamirae:echo_compass",
+          "name": "回响罗盘",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "奇物"
+            },
+            {
+              "label": "稀有度",
+              "value": "罕见"
+            },
+            {
+              "label": "堆叠上限",
+              "value": "1"
+            },
+            {
+              "label": "制作工具",
+              "value": "工作台"
+            }
+          ],
+          "desc": "一个罗盘四周围上四个海船墓地之回响合成：回响放在上、下、左、右，罗盘放中间。它会指向 128 格内最近的回响，让刷回响变得可行。\n\n除了漂在水里的掉落物，它也会追踪捡走回响、正带着它四处游荡的爬行者。破船者经过后，生成的回响会散落在一大片黑暗水域里，没有它很容易漏掉大半。",
+          "recipe": {
+            "type": "crafting",
+            "ingredients": [
+              null,
+              {
+                "item": "aquamirae:ship_graveyard_echo",
+                "name": "海船墓地之回响"
+              },
+              null,
+              {
+                "item": "aquamirae:ship_graveyard_echo",
+                "name": "海船墓地之回响"
+              },
+              {
+                "item": "minecraft:compass",
+                "name": "指南针"
+              },
+              {
+                "item": "aquamirae:ship_graveyard_echo",
+                "name": "海船墓地之回响"
+              },
+              null,
+              {
+                "item": "aquamirae:ship_graveyard_echo",
+                "name": "海船墓地之回响"
+              }
+            ],
+            "result": {
+              "item": "aquamirae:echo_compass",
+              "name": "回响罗盘"
+            }
+          },
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/echo-compass/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae"
+        },
+        {
+          "id": "aquamirae:niveis_tear",
+          "name": "雪紫藤之泪",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "奇物"
+            }
+          ],
+          "desc": "旧版本中用 7 个雪紫藤、玻璃瓶和雪球蒸馏而成，用来开启大漩涡。7.2 版移除了这个维度，配方也一并删除：雪紫藤之泪仍作为物品存在，但没有任何东西能制作或消耗它，只有创造模式物品栏里能见到。",
+          "recipe": null,
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/niveis-tear/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae"
+        },
+        {
+          "id": "aquamirae:rune_of_the_storm",
+          "name": "风暴符文",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "奇物"
+            },
+            {
+              "label": "稀有度",
+              "value": "史诗"
+            },
+            {
+              "label": "堆叠上限",
+              "value": "1"
+            },
+            {
+              "label": "不会被摧毁",
+              "value": "火焰和熔岩"
+            },
+            {
+              "label": "获取地点",
+              "value": "冰冻箱子"
+            }
+          ],
+          "desc": "冰冻箱子最深处的奖励，每个箱子固定 1 个。史诗品质，防火防熔岩，会发光。\n\n7.2 版里它终于有了用途：在锻造台上与武器或盔甲一起使用，就会附着上去。武器在寒冷生物群系中造成的伤害提高 40%，盔甲则让受到的伤害降低 10%。寒冰迷宫属于寒冷生物群系，所以加成恰好在你拿到它的地方生效。",
+          "recipe": null,
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/rune-of-the-storm/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae"
+        },
+        {
+          "id": "aquamirae:logbook",
+          "name": "航海日志",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "奇物"
+            },
+            {
+              "label": "稀有度",
+              "value": "罕见"
+            },
+            {
+              "label": "堆叠上限",
+              "value": "1"
+            }
+          ],
+          "desc": "船员留下的记录，分别放在海盗船、海盗前哨和埋在地下的海盗避难所里。共三篇，内容前后衔接：按找到这些建筑的顺序读，整座迷宫就连成一个有结局的故事。\n\n它可以放在讲台上。模组里关于船长科妮莉亚为何在那里，只有它给出了解释，答案要你自己去找。",
+          "recipe": null,
+          "url": ""
+        },
+        {
+          "id": "aquamirae:dead_sea_scroll",
+          "name": "死海卷轴",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "奇物"
+            },
+            {
+              "label": "掉落生物",
+              "value": "鳗鱼"
+            }
+          ],
+          "desc": "只有鳗鱼会掉，掉落时一次 2 到 6 个。没有任何配方用到它，也不会被消耗。\n\n所以它是个有代价的收藏品：想拿到，就得击杀一只 200 点生命、20 点护甲、完全免疫击退的鳗鱼，而且是在没法把它击退出去的隧道里。囤了一叠的人，大家一看就知道你都干了些什么。",
+          "recipe": null,
+          "url": ""
+        },
+        {
+          "id": "aquamirae:golden_moth_jar",
+          "name": "金蛾罐子",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "奇物"
+            },
+            {
+              "label": "稀有度",
+              "value": "罕见"
+            }
+          ],
+          "desc": "用玻璃瓶对活的金蛾使用即可得到。放置罐子后金蛾会飞出来，成为可携带、可重复使用的金锭和金粒来源。\n\n金蛾不会在迷宫里到处游荡，只会作为环境生物生成在表面的冰拱里，每次一到两只，别处没有。找到冰拱就能找到金蛾，罐子则用来把它带回家，给房间添一点光。",
+          "recipe": null,
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/golden-moth/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae"
+        },
+        {
+          "id": "aquamirae:oxygen_tank",
+          "name": "氧气罐",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "奇物"
+            }
+          ],
+          "desc": "6.x 版潜水装备的组件，那套装备需要两个氧气罐。当前版本里没有任何东西能制作、掉落或消耗它，只有创造模式物品栏里才有。\n\n如果你从 6.x 的存档过来，想做旧版的三螺栓潜水服，就是因为这个原因做不出：潜水服套装已经取而代之，其中的头盔改由船长科妮莉亚掉落。",
+          "recipe": null,
+          "url": ""
+        }
+      ]
+    },
+    {
+      "title": "战利品容器",
+      "items": [
+        {
+          "id": "aquamirae:pirate_pouch",
+          "name": "海盗袋子",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "战利品容器"
+            },
+            {
+              "label": "掉落生物",
+              "value": "海盗船长、迷宫掠夺者"
+            },
+            {
+              "label": "获取地点",
+              "value": "营地木桶"
+            }
+          ],
+          "desc": "普通袋子，是模组里第一个像样的奖励。右键打开。深渊巨口会掉，海盗船上的掠夺者和队长会掉，营地木桶里也有很多。\n\n一半的概率是 1 个鳍。四成是皮革装备的一件，分属暮光石窟和死海两套，偏外观定位，但带有实用的附魔。剩下一成才是真正想开的东西：可怖升级锻造模板，而你只需要这一个。",
+          "recipe": null,
+          "url": ""
+        },
+        {
+          "id": "aquamirae:treasure_pouch",
+          "name": "宝藏袋子",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "战利品容器"
+            },
+            {
+              "label": "掉落生物",
+              "value": "鳗鱼、船长科妮莉亚亡灵、深渊巨口、迷宫卫道士"
+            },
+            {
+              "label": "获取地点",
+              "value": "冰冻箱子"
+            }
+          ],
+          "desc": "高级袋子。同样右键打开，但战利品表完全不同：绿宝石、深海紫水晶、虚空鱿鱼、破裂唱片、鮟鱇鱼精华串、海鲜砂锅或锻造模板。\n\n单项概率最高的是 30%，开出一把金子，来自金蛾的掉落表。科妮莉亚一次掉 6 到 10 个，鳗鱼掉 2 到 6 个，深渊巨口和迷宫卫道士也会掉，冰冻箱子里有几个。所以在模组想奖励你的节点，它们总是成把出现。",
+          "recipe": null,
+          "url": ""
+        }
+      ]
+    },
+    {
+      "title": "食物",
+      "items": [
+        {
+          "id": "aquamirae:spinefish",
+          "name": "棘鱼",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "食物"
+            },
+            {
+              "label": "恢复量",
+              "value": "3 点饥饿值"
+            },
+            {
+              "label": "掉落生物",
+              "value": "鳗鱼、棘鱼"
+            },
+            {
+              "label": "获取地点",
+              "value": "海盗船上的箱子"
+            }
+          ],
+          "desc": "棘鱼 4 到 8 条一群在迷宫里游动，在你靠近之前伪装成海底的残骸。生吃恢复 3 点饥饿值，鳗鱼一次掉 8 到 16 条，冰冻海盗船的箱子里也能找到。\n\n用火击杀它，掉落的就是已经烤熟的，这是除了熔炉之外获得熟棘鱼的另一种办法。模组里的其他料理几乎都建立在这种鱼上：海炖菜和波塞冬的早餐都要先用熟棘鱼。",
+          "recipe": null,
+          "url": ""
+        },
+        {
+          "id": "aquamirae:cooked_spinefish",
+          "name": "熟棘鱼",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "食物"
+            },
+            {
+              "label": "恢复量",
+              "value": "8 点饥饿值"
+            },
+            {
+              "label": "制作工具",
+              "value": "熔炉"
+            }
+          ],
+          "desc": "主食。恢复 8 点饥饿值，并获得 3 分钟深海之韧 II，能固定减少寒冰迷宫对你造成的各种伤害。无论饥饿条是否已满都能吃。\n\n用熔炉烧炼棘鱼，或者用火杀死棘鱼直接得到。海炖菜要 3 个，波塞冬的早餐要 1 个。如果只带一种食物进迷宫，就带一组这个。",
+          "recipe": {
+            "type": "smelting",
+            "ingredients": [
+              {
+                "item": "aquamirae:spinefish",
+                "name": "棘鱼"
+              }
+            ],
+            "result": {
+              "item": "aquamirae:cooked_spinefish",
+              "name": "熟棘鱼"
+            }
+          },
+          "url": ""
+        },
+        {
+          "id": "aquamirae:jellyfish_jelly",
+          "name": "水母果冻",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "食物"
+            },
+            {
+              "label": "恢复量",
+              "value": "1 点饥饿值"
+            },
+            {
+              "label": "稀有度",
+              "value": "罕见"
+            },
+            {
+              "label": "堆叠上限",
+              "value": "16"
+            },
+            {
+              "label": "掉落生物",
+              "value": "深海水母"
+            }
+          ],
+          "desc": "由深海水母掉落，但必须由你亲手击杀：掉落依赖玩家击杀，其他原因致死不会留下任何东西。可堆叠到 16 个。\n\n它恢复 1 点饥饿值，饱和度很高，并有十分之一的概率中毒 III，持续 3 秒，所以当食物很差，当道具却很出色。用它喂爬行者才是正途：每个果冻让它的体型增大四分之一，吃下约 10 个后会破壳，变成可骑乘的甲壳兽。这是获得甲壳兽的唯一办法。",
+          "recipe": null,
+          "url": ""
+        },
+        {
+          "id": "aquamirae:esca_skewer",
+          "name": "鮟鱇鱼精华串",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "食物"
+            },
+            {
+              "label": "恢复量",
+              "value": "8 点饥饿值"
+            },
+            {
+              "label": "获取地点",
+              "value": "宝藏袋子"
+            },
+            {
+              "label": "制作工具",
+              "value": "工作台"
+            }
+          ],
+          "desc": "用 3 个鮟鱇鱼精华、1 根木棍、1 个雪紫藤和 2 个氧氦合成。恢复 8 点饥饿值，随时可吃，并获得 8 分钟深海之怒 III。\n\n深海之怒是模组里所有武器能力的基准属性，所以它与其说是食物，不如说是开战前的增益：可怖切肉刀的暴击率、可怖套装的中毒等级、盔甲的力量叠加，都会在效果持续期间变强。宝藏袋子也可能直接开出成品。",
+          "recipe": {
+            "type": "crafting",
+            "ingredients": [
+              null,
+              {
+                "item": "aquamirae:esca",
+                "name": "鮟鱇鱼精华"
+              },
+              {
+                "item": "aquamirae:esca",
+                "name": "鮟鱇鱼精华"
+              },
+              {
+                "item": "aquamirae:oxyhelium",
+                "name": "氧氦"
+              },
+              {
+                "item": "aquamirae:wisteria_niveis",
+                "name": "雪紫藤"
+              },
+              {
+                "item": "aquamirae:esca",
+                "name": "鮟鱇鱼精华"
+              },
+              {
+                "item": "minecraft:stick",
+                "name": "木棍"
+              },
+              {
+                "item": "aquamirae:oxyhelium",
+                "name": "氧氦"
+              }
+            ],
+            "result": {
+              "item": "aquamirae:esca_skewer",
+              "name": "鮟鱇鱼精华串"
+            }
+          },
+          "url": ""
+        },
+        {
+          "id": "aquamirae:sea_stew",
+          "name": "海炖菜",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "食物"
+            },
+            {
+              "label": "恢复量",
+              "value": "12 点饥饿值"
+            },
+            {
+              "label": "稀有度",
+              "value": "罕见"
+            },
+            {
+              "label": "堆叠上限",
+              "value": "1"
+            },
+            {
+              "label": "获取地点",
+              "value": "冰冻箱子、海盗船上的箱子"
+            },
+            {
+              "label": "制作工具",
+              "value": "工作台"
+            }
+          ],
+          "desc": "用 3 个熟棘鱼、1 个鳍、2 个氧氦和 1 个碗合成。恢复 12 点饥饿值，获得 5 分钟深海之韧 III 和 5 分钟力量。只能堆叠 1 个。\n\n船舱和冰冻箱子里也能直接找到成品，很多人第一次就是这样见到它的。减伤加力量，是模组料理里最均衡的一道，适合长途潜水前吃，而不是打首领前。",
+          "recipe": {
+            "type": "crafting",
+            "ingredients": [
+              {
+                "item": "aquamirae:oxyhelium",
+                "name": "氧氦"
+              },
+              {
+                "item": "aquamirae:fin",
+                "name": "鳍"
+              },
+              {
+                "item": "aquamirae:oxyhelium",
+                "name": "氧氦"
+              },
+              {
+                "item": "aquamirae:cooked_spinefish",
+                "name": "熟棘鱼"
+              },
+              {
+                "item": "aquamirae:cooked_spinefish",
+                "name": "熟棘鱼"
+              },
+              {
+                "item": "aquamirae:cooked_spinefish",
+                "name": "熟棘鱼"
+              },
+              null,
+              {
+                "item": "minecraft:bowl",
+                "name": "碗"
+              }
+            ],
+            "result": {
+              "item": "aquamirae:sea_stew",
+              "name": "海炖菜"
+            }
+          },
+          "url": ""
+        },
+        {
+          "id": "aquamirae:sea_casserole",
+          "name": "海鲜砂锅",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "食物"
+            },
+            {
+              "label": "恢复量",
+              "value": "6 点饥饿值"
+            },
+            {
+              "label": "获取地点",
+              "value": "宝藏袋子"
+            }
+          ],
+          "desc": "无法合成，只能从宝藏袋子里开出。恢复 6 点饥饿值，获得 8 分钟深海之韧 III，随时可吃。\n\n8 分钟是你能持有的最长的防御增益，而且不花任何材料，因为根本做不出来。留给你知道会很久的行程，比如下潜到冰冻箱子那一趟，路上没有东西可吃。",
+          "recipe": null,
+          "url": ""
+        },
+        {
+          "id": "aquamirae:poseidon_breakfast",
+          "name": "波塞冬的早餐",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "食物"
+            },
+            {
+              "label": "恢复量",
+              "value": "20 点饥饿值"
+            },
+            {
+              "label": "稀有度",
+              "value": "史诗"
+            },
+            {
+              "label": "堆叠上限",
+              "value": "1"
+            },
+            {
+              "label": "制作工具",
+              "value": "工作台"
+            }
+          ],
+          "desc": "模组里最好的一餐，也是唯一需要虚空鱿鱼的配方：2 个鮟鱇鱼精华、1 个熟棘鱼、2 个水母果冻、1 个虚空鱿鱼和 1 个碗。只能堆叠 1 个。\n\n一次吃下恢复 20 点饥饿值，并获得 10 分钟深海之怒 IV、10 分钟深海之韧 IV 和 10 分钟力量。两项属性同时达到 IV 级并持续 10 分钟，是模组里任何其他来源都给不了的。虚空鱿鱼代价不小，所以你能做的很少。吹响贝壳号角之前，先吃一份。",
+          "recipe": {
+            "type": "crafting",
+            "ingredients": [
+              {
+                "item": "aquamirae:esca",
+                "name": "鮟鱇鱼精华"
+              },
+              {
+                "item": "aquamirae:cooked_spinefish",
+                "name": "熟棘鱼"
+              },
+              {
+                "item": "aquamirae:esca",
+                "name": "鮟鱇鱼精华"
+              },
+              {
+                "item": "aquamirae:jellyfish_jelly",
+                "name": "水母果冻"
+              },
+              {
+                "item": "aquamirae:void_squid",
+                "name": "虚空鱿鱼"
+              },
+              {
+                "item": "aquamirae:jellyfish_jelly",
+                "name": "水母果冻"
+              },
+              null,
+              {
+                "item": "minecraft:bowl",
+                "name": "碗"
+              }
+            ],
+            "result": {
+              "item": "aquamirae:poseidon_breakfast",
+              "name": "波塞冬的早餐"
+            }
+          },
+          "url": ""
+        },
+        {
+          "id": "aquamirae:void_squid",
+          "name": "虚空鱿鱼",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "食物"
+            },
+            {
+              "label": "恢复量",
+              "value": "20 点饥饿值"
+            },
+            {
+              "label": "稀有度",
+              "value": "史诗"
+            },
+            {
+              "label": "堆叠上限",
+              "value": "8"
+            },
+            {
+              "label": "获取地点",
+              "value": "宝藏袋子"
+            }
+          ],
+          "desc": "从宝藏袋子里开出的赌注，也是模组里最古怪的东西。恢复 20 点饥饿值，随后获得 10 分钟吞噬诅咒。可堆叠到 8 个。\n\n诅咒期间，受到伤害扣的是饥饿条的一格而不是红心。你刚吃到饱，等于多了一条和饥饿条一样长的生命条。效果结束时诅咒会反噬，让生命值快速流失。适合在预计能赢的战斗开始时吃，别在可能打不赢的战斗中途吃。",
+          "recipe": null,
+          "url": ""
+        }
+      ]
+    },
+    {
+      "title": "方块",
+      "items": [
+        {
+          "id": "aquamirae:luminescent_lamp",
+          "name": "冷光灯",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "方块"
+            },
+            {
+              "label": "制作工具",
+              "value": "工作台"
+            }
+          ],
+          "desc": "用 2 个氧氦、1 个鮟鱇鱼精华和 2 根木棍合成：上排氧氦、鮟鱇鱼精华、氧氦，下面两格各放一根木棍。放在水下也能照常发光，而且永不熄灭。寒冰迷宫的海底又黑又有雾，别的光源很难在那里派上用场。\n\n最难凑齐的是鮟鱇鱼精华，每只鮟鱇鱼只掉 1 个，照亮大片区域要靠多打鮟鱇鱼。迷宫里危险的东西往往先看到你，你打算常回来的地方，值得装一盏。",
+          "recipe": {
+            "type": "crafting",
+            "ingredients": [
+              {
+                "item": "aquamirae:oxyhelium",
+                "name": "氧氦"
+              },
+              {
+                "item": "aquamirae:esca",
+                "name": "鮟鱇鱼精华"
+              },
+              {
+                "item": "aquamirae:oxyhelium",
+                "name": "氧氦"
+              },
+              null,
+              {
+                "item": "minecraft:stick",
+                "name": "木棍"
+              },
+              null,
+              null,
+              {
+                "item": "minecraft:stick",
+                "name": "木棍"
+              }
+            ],
+            "result": {
+              "item": "aquamirae:luminescent_lamp",
+              "name": "冷光灯"
+            }
+          },
+          "url": ""
+        },
+        {
+          "id": "aquamirae:luminescent_bubble",
+          "name": "冷光气泡",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "方块"
+            },
+            {
+              "label": "制作工具",
+              "value": "工作台"
+            }
+          ],
+          "desc": "用 4 个氧氦围住 1 个鮟鱇鱼精华（十字形，精华在正中）一次合成 12 个，是模组里最省料的照明。放进水里会发光，还会产生柔和的水流，把游泳的人往前推。\n\n后一点才是它真正的用处。竖着排一列气泡就是电梯，沿隧道排一列就是水下公路，原本最磨人的结构间长途游泳因此变得很快。建议早点开始做，多做一些。",
+          "recipe": {
+            "type": "crafting",
+            "ingredients": [
+              null,
+              {
+                "item": "aquamirae:oxyhelium",
+                "name": "氧氦"
+              },
+              null,
+              {
+                "item": "aquamirae:oxyhelium",
+                "name": "氧氦"
+              },
+              {
+                "item": "aquamirae:esca",
+                "name": "鮟鱇鱼精华"
+              },
+              {
+                "item": "aquamirae:oxyhelium",
+                "name": "氧氦"
+              },
+              null,
+              {
+                "item": "aquamirae:oxyhelium",
+                "name": "氧氦"
+              }
+            ],
+            "result": {
+              "item": "aquamirae:luminescent_bubble",
+              "name": "冷光气泡",
+              "qty": 12
+            }
+          },
+          "url": ""
+        },
+        {
+          "id": "aquamirae:frozen_chest",
+          "name": "冰冻箱子",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "方块"
+            },
+            {
+              "label": "稀有度",
+              "value": "史诗"
+            }
+          ],
+          "desc": "冰冻箱子生成在埋藏的海盗避难所里，上了锁，只能用船长科妮莉亚掉落的冰冻钥匙右键打开。它随结构自然生成，没法由玩家摆放，打碎后也不会掉落成物品。\n\n箱子里是整个模组的宝库：绿宝石、金锭、钻石和金苹果共 8 到 12 次抽取，1 到 3 件附魔铁制武器，1 到 2 个宝藏袋子；另有贪婪匕首或不死图腾（二者出其一）、四幅收藏画作中的一幅，以及必定出现的 1 个风暴符文。",
+          "recipe": null,
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/frozen-chest/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae"
+        },
+        {
+          "id": "aquamirae:painting_anglerfish",
+          "name": "收藏画作《鮟鱇鱼》",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "方块"
+            },
+            {
+              "label": "稀有度",
+              "value": "罕见"
+            },
+            {
+              "label": "获取地点",
+              "value": "冰冻箱子"
+            }
+          ],
+          "desc": "Obscuria（模组作者）创作的四幅收藏画作之一，只会出现在冰冻箱子里。这一幅画的是鮟鱇鱼，大概也是你下潜途中最可能送你上路的生物。\n\n四幅画在箱子里的概率相同，想集齐就得多开几个箱子。每打一次船长科妮莉亚才有一个箱子，凑满一整面墙要花很长时间，算得上海灵物语里唯一的装饰向终局目标。",
+          "recipe": null,
+          "url": ""
+        },
+        {
+          "id": "aquamirae:painting_aurora",
+          "name": "收藏画作《极光》",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "方块"
+            },
+            {
+              "label": "稀有度",
+              "value": "罕见"
+            },
+            {
+              "label": "获取地点",
+              "value": "冰冻箱子"
+            }
+          ],
+          "desc": "Obscuria 创作的四幅收藏画作之一，来自冰冻箱子。极光是四幅里最安静的一幅，画的是夜空中的光带。\n\n每个冰冻箱子会从四幅画中等概率抽出一幅，而每个箱子都得先找到一枚贝壳号角、打赢一场首领战，再找到一座埋藏的海盗避难所才能拿到。四幅全挂出来，就是在证明你把这套流程走了很多遍。",
+          "recipe": null,
+          "url": ""
+        },
+        {
+          "id": "aquamirae:painting_oxyhelium",
+          "name": "收藏画作《氧氦》",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "方块"
+            },
+            {
+              "label": "稀有度",
+              "value": "罕见"
+            },
+            {
+              "label": "获取地点",
+              "value": "冰冻箱子"
+            }
+          ],
+          "desc": "Obscuria 创作的四幅收藏画作之一，来自冰冻箱子。氧氦是海底让你保持呼吸的气泡，也就是说，这幅画画的正是你为了拿到它，一路上靠着活命的东西。\n\n箱子抽画时，它与另外三幅概率相同。想刻意集齐一套的话请注意：每个冰冻箱子只能开一次，钥匙也只能用一次，所以每幅画都等于把模组的进度完整跑一遍。",
+          "recipe": null,
+          "url": ""
+        },
+        {
+          "id": "aquamirae:painting_tortured_soul",
+          "name": "收藏画作《被折磨的灵魂》",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "方块"
+            },
+            {
+              "label": "稀有度",
+              "value": "罕见"
+            },
+            {
+              "label": "获取地点",
+              "value": "冰冻箱子"
+            }
+          ],
+          "desc": "Obscuria 创作的四幅收藏画作之一，来自冰冻箱子。被折磨的灵魂是出没在迷宫阴暗角落里的溺亡船员，画面最切题。\n\n与其余三幅概率相同。这些画是海灵物语里唯一纯粹用来欣赏的物品。海盗们在冰层下上了锁的箱子里藏得最深的，竟然是几幅画，多少带着点自嘲。",
+          "recipe": null,
+          "url": ""
+        }
+      ]
+    },
+    {
+      "title": "音乐唱片",
+      "items": [
+        {
+          "id": "aquamirae:music_disc_horizon",
+          "name": "音乐唱片《Horizon》",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "音乐唱片"
+            },
+            {
+              "label": "稀有度",
+              "value": "稀有"
+            },
+            {
+              "label": "堆叠上限",
+              "value": "1"
+            },
+            {
+              "label": "获取地点",
+              "value": "海盗船上的箱子"
+            }
+          ],
+          "desc": "Bertsz 的《Horizon》，时长 1 分 14 秒。出自冰冻海盗船的船舱，与贪婪匕首、海炖菜同属一张战利品表，所以它也算是清空一艘灾厄村民占据的甲板后的奖励。\n\n三张唱片里这张最好拿：海盗船是寒冰迷宫里最常见的大型结构，船舱战利品表给它的概率也不低。想在迷宫里放点音乐，实际能找到的多半就是这张。",
+          "recipe": null,
+          "url": ""
+        },
+        {
+          "id": "aquamirae:music_disc_forsaken_drownage",
+          "name": "音乐唱片《Forsaken Drownage》",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "音乐唱片"
+            },
+            {
+              "label": "稀有度",
+              "value": "史诗"
+            },
+            {
+              "label": "堆叠上限",
+              "value": "1"
+            },
+            {
+              "label": "掉落生物",
+              "value": "船长科妮莉亚亡灵"
+            }
+          ],
+          "desc": "The Exiled Fellow 的《Forsaken Drownage》，时长 2 分 30 秒，是模组里最长的曲子，稀有度为史诗。唯一来源是船长科妮莉亚的亡灵。\n\n她每次有 1/10 的概率掉落，比潮汐穿刺者还稀有，更比冰冻钥匙难得。为了武器反复刷贝壳号角的话，大概会先拿到它；专门为它而刷，则会攒下一堆潮汐穿刺者。",
+          "recipe": null,
+          "url": ""
+        },
+        {
+          "id": "aquamirae:cracked_record",
+          "name": "破裂唱片",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "音乐唱片"
+            },
+            {
+              "label": "稀有度",
+              "value": "稀有"
+            },
+            {
+              "label": "堆叠上限",
+              "value": "1"
+            },
+            {
+              "label": "获取地点",
+              "value": "宝藏袋子"
+            }
+          ],
+          "desc": "只有 35 秒的残破唱片，物品说明称之为“最后一曲……”，是从沉船残骸里勉强留下来的东西，来自宝藏袋子。\n\n它是模组里最短的一张唱片，物品提示写明它能召唤破船者，用之前要想清楚。船长科妮莉亚和鳗鱼会成把地掉宝藏袋子，你很可能在拿到另外两张真唱片之前，先攒下好几张。",
+          "recipe": null,
+          "url": ""
+        }
+      ]
+    },
+    {
+      "title": "刷怪蛋",
+      "items": [
+        {
+          "id": "aquamirae:scuttler_spawn_egg",
+          "name": "爬行者刷怪蛋",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "刷怪蛋"
+            },
+            {
+              "label": "生成生物",
+              "value": "爬行者"
+            }
+          ],
+          "desc": "生成爬行者。它是胆小的螃蟹，在寒冰迷宫里一两只地游荡，生命值 8 到 12，见到玩家就逃。\n\n爬行者会捡起地上的东西，包括海船墓地之回响，所以回响罗盘除了物品本身，也会追踪它们。打它一下，它会翻过身来，把偷来的东西吐出来。如果改喂水母果冻，它会长大，吃到约 10 个就会变成甲壳兽。",
+          "recipe": null,
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/scuttler/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae",
+          "obtainable": false
+        },
+        {
+          "id": "aquamirae:shellback_spawn_egg",
+          "name": "甲壳兽刷怪蛋",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "刷怪蛋"
+            },
+            {
+              "label": "生成生物",
+              "value": "甲壳兽"
+            }
+          ],
+          "desc": "生成甲壳兽，模组里唯一的坐骑。生命值 30 到 50，护甲 10 到 20，世界里不会自然生成。\n\n想正经得到一只，只能用水母果冻把爬行者喂大。给它装上鞍，骑上去就算驯服；再装第二副鞍，就能多带一名乘客。它还能携带最多 4 个箱子，用剪刀可以把鞍取回来。整个模组没有别的交通工具，这一只做得相当完整。",
+          "recipe": null,
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/shellback/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae",
+          "obtainable": false
+        },
+        {
+          "id": "aquamirae:golden_moth_spawn_egg",
+          "name": "金蛾刷怪蛋",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "刷怪蛋"
+            },
+            {
+              "label": "生成生物",
+              "value": "金蛾"
+            },
+            {
+              "label": "稀有度",
+              "value": "罕见"
+            }
+          ],
+          "desc": "生成金蛾，生命值 3 到 4，飞行很快，能提供金锭和金粒。\n\n它们只作为环境生物出现在地表的冰拱门里，每次 1 到 2 只，所以显得稀少：不到冰拱门附近根本碰不到。用玻璃瓶可以把它装起来，得到金蛾罐子。罐子能放置，会发光，也能把蛾放出来。",
+          "recipe": null,
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/golden-moth/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae",
+          "obtainable": false
+        },
+        {
+          "id": "aquamirae:spinefish_spawn_egg",
+          "name": "棘鱼刷怪蛋",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "刷怪蛋"
+            },
+            {
+              "label": "生成生物",
+              "value": "棘鱼"
+            }
+          ],
+          "desc": "生成棘鱼。这种无害的鱼成群游动，每群 4 到 8 条，会伪装成海底的遗骸，在迷宫里漂来漂去。\n\n它是整个模组饮食的基础：煮熟后恢复 8 点饥饿值，并给予深海之韧，海炖菜和波塞冬的早餐都以它为原料。用火杀死它，掉落的就是熟的。鳗鱼一次会掉 8 到 16 条。",
+          "recipe": null,
+          "url": "",
+          "obtainable": false
+        },
+        {
+          "id": "aquamirae:abyssal_scyphoid_spawn_egg",
+          "name": "深海水母刷怪蛋",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "刷怪蛋"
+            },
+            {
+              "label": "生成生物",
+              "value": "深海水母"
+            }
+          ],
+          "desc": "生成深海水母，在较深的水域里每次出现 2 到 4 只，随水漂荡。\n\n它并不无害：碰到它或攻击它，都会被蛰，得到 3 秒的中毒和失明。水母果冻只来自它，而且必须由玩家打出最后一击才会掉落，所以要从够得着的距离下手。把爬行者养成甲壳兽大约要 10 个果冻，每只水母最多给 1 个。",
+          "recipe": null,
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/abyssal-scyphoid/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae",
+          "obtainable": false
+        },
+        {
+          "id": "aquamirae:maw_spawn_egg",
+          "name": "深渊巨口刷怪蛋",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "刷怪蛋"
+            },
+            {
+              "label": "生成生物",
+              "value": "深渊巨口"
+            }
+          ],
+          "desc": "生成深渊巨口，你在这里遇到最多的敌人：生命值 18 到 22，伤害 4，追踪范围 24 格，在这片生物群系里的生成权重最高。\n\n它们 2 到 4 只成群出现，是寒冰迷宫显得危险、而不是单纯寒冷的原因。会掉落鳍、锋利骨头、黏液球，偶尔还有海盗袋子或一件暮光石窟套装部件，所以前期装备主要靠它们来攒。",
+          "recipe": null,
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/maw/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae",
+          "obtainable": false
+        },
+        {
+          "id": "aquamirae:anglerfish_spawn_egg",
+          "name": "鮟鱇鱼刷怪蛋",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "刷怪蛋"
+            },
+            {
+              "label": "生成生物",
+              "value": "鮟鱇鱼"
+            }
+          ],
+          "desc": "生成鮟鱇鱼：生命值 30 到 40，伤害 5，击退很大，追踪范围 64 格。远到它往往比你先发现对方。\n\n它比深渊巨口少见，也危险得多。必定掉落鮟鱇鱼精华，另外掉落鳍，或有 1/4 的概率掉落鮟鱇鱼獠牙。要留意的是，每 100 只自然生成的鮟鱇鱼里有 1 只会带着一只迷宫之母一起出现，这是迷宫之母唯一的出现方式。",
+          "recipe": null,
+          "url": "",
+          "obtainable": false
+        },
+        {
+          "id": "aquamirae:eel_spawn_egg",
+          "name": "鳗鱼刷怪蛋",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "刷怪蛋"
+            },
+            {
+              "label": "生成生物",
+              "value": "鳗鱼"
+            }
+          ],
+          "desc": "生成鳗鱼：生命值 160 到 200，护甲 20，每击伤害 8，移动速度为 0，击退抗性拉满。\n\n它不追人，也推不动。它守在隧道里，等着你经过，船员的最后一篇日志大概就是栽在这上面。杀死它会进行 4 到 6 次抽取，可能得到鳍、锋利骨头、棘鱼、死海卷轴和宝藏袋子。",
+          "recipe": null,
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/eel/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae",
+          "obtainable": false
+        },
+        {
+          "id": "aquamirae:tortured_soul_spawn_egg",
+          "name": "被折磨的灵魂刷怪蛋",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "刷怪蛋"
+            },
+            {
+              "label": "生成生物",
+              "value": "被折磨的灵魂"
+            }
+          ],
+          "desc": "生成被折磨的灵魂：生命值 30，护甲 4，伤害 7，追踪范围 24 格。\n\n与迷宫里其他生物不同，它不在这片生物群系自己的生成列表里，而是按普通怪物的亮度规则生成，所以出现在阴暗处，而不是开阔水域：沉船里、埋藏的避难所里、冰层下面。长得像溺亡船员，却能在走廊里打出 7 点伤害，很容易吃亏。",
+          "recipe": null,
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/tortured-soul/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae",
+          "obtainable": false
+        },
+        {
+          "id": "aquamirae:maze_mother_spawn_egg",
+          "name": "迷宫之母刷怪蛋",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "刷怪蛋"
+            },
+            {
+              "label": "生成生物",
+              "value": "迷宫之母"
+            }
+          ],
+          "desc": "生成迷宫之母：宽 8 格，生命值 100，护甲 10，追踪范围 128 格，游得很快，想靠跑躲开没有意义。\n\n在正常世界里她是海灵物语最稀有的东西，只会伴随 1/100 的自然生成的鮟鱇鱼出现。会掉落 2 到 6 个深海紫水晶、6 到 24 个锋利骨头和一堆海晶砂粒。整个深海装备阶段都要靠深海紫水晶解锁，所以她实际上是模组终局的刷取对象。",
+          "recipe": null,
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/maze-mother/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae",
+          "obtainable": false
+        },
+        {
+          "id": "aquamirae:captain_cornelia_spawn_egg",
+          "name": "船长科妮莉亚刷怪蛋",
+          "facts": [
+            {
+              "label": "类别",
+              "value": "刷怪蛋"
+            },
+            {
+              "label": "生成生物",
+              "value": "船长科妮莉亚亡灵"
+            },
+            {
+              "label": "稀有度",
+              "value": "史诗"
+            }
+          ],
+          "desc": "生成船长科妮莉亚的亡灵：生命值 300，护甲 16，是模组里唯一称得上首领的敌人。正常情况下，她是在寒冰迷宫的开阔水域附近用贝壳号角召唤出来的，而不是直接刷出来。\n\n她会根据你的装备应对：你生命值越高，越倾向双持裂解之刃；你护甲越高，越倾向使用裂解尖刺。血量降到四分之一以下会狂暴：获得飘浮、落下一道闪电，并召来破船者参战。必定掉落冰冻钥匙和附魔的潜水头盔，另有 6 到 10 个宝藏袋子，潮汐穿刺者的掉率为 1/5。",
+          "recipe": null,
+          "url": "https://www.minecraft-guides.com/mod/aquamirae/wiki/ghost-of-captain-cornelia/?utm_source=mcg_guidebook&utm_medium=mod&utm_campaign=aquamirae",
+          "obtainable": false
+        }
+      ]
+    }
+  ],
+  "page_count": 23,
+  "item_count": 77,
+  "revision": 14,
+  "generated": "2026-09-12T23:07:06+00:00"
+}

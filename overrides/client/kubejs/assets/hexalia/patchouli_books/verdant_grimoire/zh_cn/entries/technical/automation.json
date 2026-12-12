@@ -1,0 +1,36 @@
+{
+  "name": "自动化",
+  "icon": "minecraft:hopper",
+  "category": "hexalia:technical",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "text",
+      "title": "自动化",
+      "text": "用红石控制装置，再接上运输物品的管线，许多工序就能自动完成。要扩大产量，只需再接入几台装置。"
+    },
+    {
+      "type": "text",
+      "title": "蕴魔植物",
+      "anchor": "plants",
+      "text": "把巫能聚焦杖放进发射器，就能用它激活蕴魔植物。部分植物还可以自动投喂。$(br2)$(li)星辰花需要天穹水晶$(li)露德花需要莲朵"
+    },
+    {
+      "type": "text",
+      "title": "物品运输",
+      "anchor": "inventory",
+      "text": "带物品栏的方块都能用漏斗等装置存取物品，包括：$(br2)$(li)小型炼药锅$(li)焚香盘$(li)仪式木堆$(li)仪式台$(li)筑巢方块$(li)置药架$(li)研钵与研杵"
+    },
+    {
+      "type": "text",
+      "title": "红石",
+      "anchor": "redstone",
+      "text": "向研钵与研杵发送红石信号，即可自动研磨材料。"
+    },
+    {
+      "type": "text",
+      "title": "搭建要点",
+      "text": "先安排好原料的输入和成品的输出，再用红石控制激活和加工的时机，装置就能自行运转。"
+    }
+  ]
+}

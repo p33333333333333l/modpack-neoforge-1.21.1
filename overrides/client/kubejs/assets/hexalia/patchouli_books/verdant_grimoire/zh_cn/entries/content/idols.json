@@ -1,0 +1,52 @@
+{
+  "name": "人偶",
+  "icon": "hexalia:silk_idol",
+  "category": "hexalia:content",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "text",
+      "title": "人偶",
+      "text": "人偶可以改变天气，也能清除物品上的诅咒。所有人偶都以丝绸人偶为底，加入加工过的药草制成。"
+    },
+    {
+      "type": "text",
+      "title": "天气人偶",
+      "anchor": "weather",
+      "text": "手持天气人偶，按住使用键片刻，等它蓄好力量，天色就会改变。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:rainfall_idol",
+      "title": "降雨人偶",
+      "anchor": "rainfall_idol",
+      "text": "让天空下一阵雨。想让庄稼淋雨，或需要触发雨天才有的效果时，就用它吧。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:clarity_idol",
+      "title": "放晴人偶",
+      "anchor": "clarity_idol",
+      "text": "驱散雨水和雷暴，让天空重新放晴。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:tempest_idol",
+      "title": "雷暴人偶",
+      "anchor": "tempest_idol",
+      "text": "召来一阵雷暴，天空随之暗下来，雷电交加。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:purity_idol",
+      "title": "净化人偶",
+      "anchor": "purity_idol",
+      "text": "与受诅咒的附魔物品一起使用，可以除去绑定诅咒、消失诅咒等诅咒。"
+    },
+    {
+      "type": "text",
+      "title": "使用时机",
+      "text": "出发前先看看天气，再检查装备有没有诅咒。挑对人偶，就能少等一场雨，或救回一件舍不得丢的装备。"
+    }
+  ]
+}

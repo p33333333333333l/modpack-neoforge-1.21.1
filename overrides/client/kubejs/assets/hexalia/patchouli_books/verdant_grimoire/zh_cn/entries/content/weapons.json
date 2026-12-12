@@ -1,0 +1,32 @@
+{
+  "name": "武器",
+  "icon": "hexalia:kelpweave_blade",
+  "category": "hexalia:content",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "text",
+      "title": "武器",
+      "text": "除了直接造成伤害，还可以借助这些武器附带的效果限制对手的行动，或为自己争取有利的位置。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:kelpweave_blade",
+      "title": "海带纤织刀",
+      "text": "击中敌人时能让对方减速。手持这把刀，在水中或雨里便能快速移动。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:cinderhew",
+      "title": "烬劈斧",
+      "anchor": "cinderhew",
+      "text": "仪式锻成的斧头，击中目标会造成额外的火焰伤害并短暂点燃目标。按使用键掷出，命中或落地后会飞回物品栏。潜行时对原木使用，可以把它烧成木炭。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:thornbow",
+      "title": "荆棘弓",
+      "text": "消耗自身耐久度发射荆棘箭，不需要箭矢。命中后会使目标流血。"
+    }
+  ]
+}

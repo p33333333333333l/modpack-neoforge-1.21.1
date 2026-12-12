@@ -1,0 +1,42 @@
+{
+  "name": "蚕蛾",
+  "icon": "hexalia:silk_moth_spawn_egg",
+  "category": "hexalia:entities",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "text",
+      "title": "蚕蛾",
+      "text": "蚕蛾栖息于森林，是通往丝织装备的起点。也可通过$(l:hexalia:core_mechanics/natures_ritual#sacrifice)召唤$(/l)获得，这时要用仪式匕首献祭一个灵魂。"
+    },
+    {
+      "type": "text",
+      "title": "习性",
+      "anchor": "behavior",
+      "text": "蚕蛾会被附近的光源吸引，也会四处游荡，偶尔停下休息。野外能见到不同的品种。"
+    },
+    {
+      "type": "text",
+      "title": "繁殖",
+      "anchor": "breeding",
+      "text": "用芬芳花蜜可以繁殖蚕蛾，花蜜由$(l:hexalia:core_mechanics/mortar_and_pestle)研钵与研杵$(/l)制作。"
+    },
+    {
+      "type": "text",
+      "title": "生命周期",
+      "anchor": "lifecycle",
+      "text": "蚕蛾会在树叶或筑巢方块上产下卵簇。每个卵簇可产出两条蚕，把蚕放在原木上就能结成蚕茧。"
+    },
+    {
+      "type": "text",
+      "title": "蚕茧",
+      "text": "蚕茧也会长在某些树上。破坏蚕茧会放出一条蚕；对蚕茧使用会发光的方块物品，则能孵出蚕蛾。"
+    },
+    {
+      "type": "text",
+      "title": "蚕丝资源",
+      "anchor": "resources",
+      "text": "蚕蛾的生命周期会产出蚕丝纤维。将其合成为$(l:hexalia:content/equipment_armor#silkweave)丝织$(/l)，再通过$(l:hexalia:core_mechanics/celestial_infusion)天穹仪式$(/l)把丝织升级为$(l:hexalia:content/equipment_armor#moonweave)月织$(/l)。"
+    }
+  ]
+}

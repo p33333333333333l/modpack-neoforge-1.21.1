@@ -1,0 +1,67 @@
+{
+  "name": "蕴魔植物",
+  "icon": "hexalia:morphora",
+  "category": "hexalia:core_mechanics",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "text",
+      "title": "蕴魔植物",
+      "text": "每株蕴魔植物都有独特的能力，能影响周围的世界，效果涵盖转化、生长、保护与操控。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:morphora",
+      "title": "化形花",
+      "anchor": "morphora",
+      "text": "用$(l:hexalia:core_mechanics/mutation)易变之羽$(/l)激活后，化形花会把变异扩散到附近的方块，可同时进行多处转化。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:grimshade",
+      "title": "噩兆葵",
+      "anchor": "grimshade",
+      "text": "用巫能聚焦杖激活后，噩兆葵会把骷髅转化为凋灵骷髅，并把附近的骷髅头颅转化为凋灵骷髅头颅。它还会释放光环，对附近的非玩家生物施加凋零和虚弱。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:nautilite",
+      "title": "海螺草",
+      "anchor": "nautilite",
+      "text": "用巫能聚焦杖激活海螺草，可获得潮涌能量并清除挖掘疲劳。激活还会伤害附近的守卫者和溺尸，祝福持续期间挖掘疲劳不会再上身。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:windsong",
+      "title": "吟风花",
+      "anchor": "windsong",
+      "text": "用巫能聚焦杖激活后，吟风花会在作用范围内形成屏障，挡下射来的弹射物。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:astrylis",
+      "title": "星辰花",
+      "anchor": "astrylis",
+      "text": "用天穹水晶激活后，星辰花会加速附近农作物和树苗的生长，成为持续的自然生长来源。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:lourdes",
+      "title": "露德花",
+      "anchor": "lourdes",
+      "text": "喂给露德花一朵$(l:hexalia:resources/herbs#lotus_blossom)莲朵$(/l)，它会释放治愈光环，给予生命恢复并清除负面效果，对动物的效力更强。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:aegiflora",
+      "title": "护界花",
+      "anchor": "aegiflora",
+      "text": "护界花能阻止范围内的苦力怕爆炸。触发效果后，它会枯萎并变成枯萎的灌木。"
+    },
+    {
+      "type": "text",
+      "title": "精通之道",
+      "text": "每种植物各司其职，有的塑造地形，有的守护生灵。明白它们的效果，有意识地加以运用，便能对环境施展强大的掌控。"
+    }
+  ]
+}

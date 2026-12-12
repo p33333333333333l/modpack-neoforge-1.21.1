@@ -1,0 +1,33 @@
+{
+  "name": "建筑",
+  "icon": "minecraft:map",
+  "category": "hexalia:content",
+  "sortnum": 12,
+  "pages": [
+    {
+      "type": "image",
+      "images": [
+        "hexalia:textures/gui/patchouli/herbalist_hut.png"
+      ],
+      "title": "草药师小屋",
+      "text": "这间僻静的工坊藏在$(bold)沼泽$()和$(bold)红树林沼泽$()里。初学巫术时，可以来这里寻找药草、作物和耕种材料。"
+    },
+    {
+      "type": "spotlight",
+      "item": "minecraft:map",
+      "title": "寻找小屋",
+      "anchor": "herbalist_hut",
+      "text": "留意沼泽中被草木半遮住的旧木屋。屋旁常有盈水土壤，上面种着药草和作物。"
+    },
+    {
+      "type": "text",
+      "title": "屋里有什么",
+      "text": "小屋里有多种魔法植物和入门材料，还有可以直接收获的药草与作物。"
+    },
+    {
+      "type": "text",
+      "title": "初次来访",
+      "text": "在草药师小屋收集到的材料，就够你尝试举行仪式、酿制精酿和种植药草了。"
+    }
+  ]
+}

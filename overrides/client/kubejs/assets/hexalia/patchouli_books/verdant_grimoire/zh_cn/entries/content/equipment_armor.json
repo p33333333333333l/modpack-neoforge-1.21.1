@@ -1,0 +1,109 @@
+{
+  "name": "盔甲与饰品",
+  "icon": "hexalia:ghostveil",
+  "category": "hexalia:content",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "text",
+      "title": "盔甲与饰品",
+      "text": "挑选装备时，除了护甲值，还要看你眼下需要什么。有些装备能让你行动自如，有些能抵御魔法，或在采收作物时派上用场。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:ghostveil",
+      "title": "幽灵之纱",
+      "text": "穿上这件胸甲后，生物就不容易察觉你。想悄悄潜入或脱身时都用得上。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:bogshade_boots",
+      "title": "沼影靴子",
+      "text": "穿上后，在水中和泥地上行动更快，在浅水里也更容易上浮和跳跃。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:earplugs",
+      "title": "耳塞",
+      "text": "佩戴耳塞可以免受曼德拉草尖叫的影响，收割时记得戴上。耳塞也能放进普通的头盔槽。"
+    },
+    {
+      "type": "text",
+      "title": "护符与饰品",
+      "anchor": "accessories",
+      "text": "把饰品拿在副手即可生效。若有饰品栏，也可把戒指、项链和护符戴在对应的槽位。$(br2)在地牢、沙漠神殿、丛林神庙、废弃矿井、要塞、废弃传送门、林地府邸、远古城市和草药师小屋的箱子里都可能找到饰品。"
+    },
+    {
+      "type": "spotlight",
+      "item": [
+        "hexalia:seafoam_talisman",
+        "hexalia:moonward_ring"
+      ],
+      "title": "海沫与月佑",
+      "text": "海沫护符能在水下持续补充氧气。月佑戒指能不断清除失明和黑暗效果。$(br2)可在建筑的战利品箱中找到。"
+    },
+    {
+      "type": "spotlight",
+      "item": [
+        "hexalia:witchheart_cluster",
+        "hexalia:wyrd_feather"
+      ],
+      "title": "巫心与命运",
+      "text": "巫心晶簇能额外提供两颗心。佩戴命运之羽时，有小概率完全躲过近战或弹射物的直接攻击。$(br2)可在建筑的战利品箱中找到。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:green_omen",
+      "title": "绿意预兆",
+      "text": "收获成熟的作物时，有一定概率使这株作物的全部掉落物翻倍。$(br2)可在建筑的战利品箱中找到。"
+    },
+    {
+      "type": "spotlight",
+      "item": [
+        "hexalia:silkweave_hood",
+        "hexalia:silkweave_mantle",
+        "hexalia:silkweave_bindings",
+        "hexalia:silkweave_footwraps"
+      ],
+      "title": "丝织套装",
+      "anchor": "silkweave",
+      "text": "一套轻便的盔甲，防护能力适中。每件都能减少魔法伤害，穿齐全套还有额外加成。"
+    },
+    {
+      "type": "spotlight",
+      "item": [
+        "hexalia:moonweave_hood",
+        "hexalia:moonweave_mantle",
+        "hexalia:moonweave_bindings",
+        "hexalia:moonweave_footwraps"
+      ],
+      "title": "月织套装",
+      "anchor": "moonweave",
+      "text": "做工精细，尤其擅长抵御魔法伤害。穿齐全套还能延长精酿效果的持续时间。"
+    },
+    {
+      "type": "text",
+      "title": "花缠套装",
+      "anchor": "bloomwrap",
+      "text": "每件花缠盔甲都有独特的效果，不必凑齐全套也能按需搭配。"
+    },
+    {
+      "type": "spotlight",
+      "item": [
+        "hexalia:bloomwrap_hat",
+        "hexalia:bloomwrap_robes"
+      ],
+      "title": "帽子与长袍",
+      "text": "花缠帽能减轻击退和晕眩。花缠长袍能将受到的部分伤害反弹给攻击者。"
+    },
+    {
+      "type": "spotlight",
+      "item": [
+        "hexalia:bloomwrap_leggings",
+        "hexalia:bloomwrap_boots"
+      ],
+      "title": "护腿与靴子",
+      "text": "穿着花缠护腿靠近花朵时能恢复生命。穿着花缠靴子在树叶上行走时，移动速度会加快。"
+    }
+  ]
+}

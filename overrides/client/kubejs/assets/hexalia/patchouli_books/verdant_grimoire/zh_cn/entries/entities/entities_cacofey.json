@@ -1,0 +1,42 @@
+{
+  "name": "喧音妖精",
+  "icon": "hexalia:cacofey_spawn_egg",
+  "category": "hexalia:entities",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "text",
+      "title": "喧音妖精",
+      "text": "喧音妖精是栖息于丛林的生物，会偷食物，驯服后却能帮忙务农。也可通过$(l:hexalia:core_mechanics/natures_ritual#sacrifice)召唤$(/l)获得。"
+    },
+    {
+      "type": "text",
+      "title": "野性行为",
+      "anchor": "wild",
+      "text": "野生的喧音妖精会被食物吸引。它们会靠近玩家偷走食物，在吃掉之前迅速逃开。每次尝试之后，都会先休息一阵再来。"
+    },
+    {
+      "type": "text",
+      "title": "驯服",
+      "anchor": "taming",
+      "text": "用流风浆果曲奇可以驯服喧音妖精。驯服后它的行为完全改变，不再淘气捣蛋，而是乐于合作。"
+    },
+    {
+      "type": "text",
+      "title": "锚定",
+      "anchor": "anchor",
+      "text": "对驯服的喧音妖精使用巫能聚焦杖，再对目标容器使用同一根聚焦杖。设为游荡时，它会回到该容器存放收获的物品。"
+    },
+    {
+      "type": "text",
+      "title": "收割",
+      "anchor": "harvesting",
+      "text": "设为游荡时，驯服的喧音妖精会寻找成熟的作物并收割，再回到锚点存放收集到的物品。"
+    },
+    {
+      "type": "text",
+      "title": "模式",
+      "text": "空手右击喧音妖精，可在跟随、待命和游荡之间切换。设为游荡后，它会收割作物并存入锚点容器。"
+    }
+  ]
+}

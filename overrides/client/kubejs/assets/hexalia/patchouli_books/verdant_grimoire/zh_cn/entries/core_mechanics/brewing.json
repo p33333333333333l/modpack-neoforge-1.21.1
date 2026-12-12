@@ -1,0 +1,93 @@
+{
+  "name": "酿制",
+  "icon": "hexalia:small_cauldron",
+  "category": "hexalia:core_mechanics",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "text",
+      "title": "小型炼药锅",
+      "text": "小型炼药锅通过水、原材料和热源的配合来酿制魔法混合物。只要准备得当、把握火候，就能制出多种实用的精酿。"
+    },
+    {
+      "type": "text",
+      "title": "酿制流程",
+      "anchor": "process",
+      "text": "用合适的容器向炼药锅注水，点燃炼药锅，再逐个放入配方所需的原材料。主手持$(l:hexalia:content/tools#ladle)长柄勺$(/l)右击搅拌，即可开始烹煮。"
+    },
+    {
+      "type": "text",
+      "title": "烹煮",
+      "anchor": "cooking",
+      "text": "烹煮期间需保持炼药锅燃烧。混合物完成后，用简易药瓶逐份取出。开始酿制前，空手可取出尚未煮的原材料。"
+    },
+    {
+      "type": "text",
+      "title": "变质混合物",
+      "anchor": "spoiled",
+      "text": "配方搭配不当会得到变质混合物。这种不稳定的物质会散发腐化能量，伤害附近的生物，直到被净化或清除。"
+    },
+    {
+      "type": "text",
+      "title": "煮过头",
+      "anchor": "overcooking",
+      "text": "成品放置不管会降低品质，减少产量。把握好时间才能得到最佳成果。"
+    },
+    {
+      "type": "text",
+      "title": "长柄勺",
+      "anchor": "ladle",
+      "text": "长柄勺只能搅拌准备就绪的炼药锅：锅中须有水、已加热，且至少放有一种原材料。条件不齐时，搅拌也不会开始酿制。"
+    },
+    {
+      "type": "text",
+      "title": "关于酿制",
+      "text": "酿制讲究用心与尝试。不同的原材料组合会产出不同的结果，成败取决于准备是否妥当、时机是否恰当。"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:brew_of_arachnid_grace_from_small_cauldron",
+      "layout": "small_cauldron"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:brew_of_bloodlust_from_small_cauldron",
+      "layout": "small_cauldron"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:brew_of_daybloom_from_small_cauldron",
+      "layout": "small_cauldron"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:brew_of_gravebloom_from_small_cauldron",
+      "layout": "small_cauldron"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:brew_of_hollow_silence_from_small_cauldron",
+      "layout": "small_cauldron"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:brew_of_homestead_from_small_cauldron",
+      "layout": "small_cauldron"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:brew_of_siphon_from_small_cauldron",
+      "layout": "small_cauldron"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:brew_of_slimewalker_from_small_cauldron",
+      "layout": "small_cauldron"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:brew_of_spikeskin_from_small_cauldron",
+      "layout": "small_cauldron"
+    }
+  ]
+}

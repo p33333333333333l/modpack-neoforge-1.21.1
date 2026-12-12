@@ -1,0 +1,37 @@
+{
+  "name": "投掷囊",
+  "icon": "hexalia:purifying_sac",
+  "category": "hexalia:content",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "text",
+      "title": "投掷囊",
+      "text": "投掷囊击中目标时会破裂，释放里面的混合物。它可以影响敌人、同伴或周围的环境。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:purifying_sac",
+      "title": "净化囊",
+      "text": "清除范围内生物的负面效果，可以用来救助同伴。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:foul_sac",
+      "title": "恶臭囊",
+      "text": "释放有害的混合物，对目标造成伤害，并使其中毒、减速。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:frost_sac",
+      "title": "霜冻囊",
+      "text": "削弱落点附近的目标，使其无法移动。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:searing_sac",
+      "title": "灼烧囊",
+      "text": "使范围内的目标着火并流血，适合对付聚集在一起的敌人。"
+    }
+  ]
+}

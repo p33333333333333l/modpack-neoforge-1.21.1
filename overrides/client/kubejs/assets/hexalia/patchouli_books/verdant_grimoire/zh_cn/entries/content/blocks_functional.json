@@ -1,0 +1,47 @@
+{
+  "name": "功能方块",
+  "icon": "hexalia:dreamcatcher",
+  "category": "hexalia:content",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "text",
+      "title": "功能方块",
+      "text": "有些方块能替你守夜，有些能收纳精酿和药草，还有些可以帮你种植作物、饲养蚕蛾。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:dreamcatcher",
+      "title": "捕梦网",
+      "anchor": "dreamcatcher",
+      "text": "给捕梦网装入火之结点，它就会在夜间启动，削弱并点燃附近的幻翼。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:shelf",
+      "title": "置药架",
+      "anchor": "shelf",
+      "text": "用来收纳精酿和药水，每个架子最多能摆 6 瓶。"
+    },
+    {
+      "type": "text",
+      "title": "盈水土壤",
+      "anchor": "infused_soil",
+      "text": "盈水泥土和盈水耕地能让植物长得更快，还能种植药草。它们无需灌溉，也不必时常照料。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:herb_jar",
+      "title": "药草罐",
+      "anchor": "herb_jar",
+      "text": "每罐最多能装 8 个同种材料。手持相同材料右击放入，空手右击取出一个。直接打破罐子可以连同里面的材料一起带走；潜行时打破，罐子和材料就会分开掉落。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:nesting_block",
+      "title": "筑巢方块",
+      "anchor": "nesting_block",
+      "text": "饲养蚕蛾时，放置筑巢方块可以吸引蚕蛾来产卵。孵化出的蚕会留在里面，等你取出。"
+    }
+  ]
+}

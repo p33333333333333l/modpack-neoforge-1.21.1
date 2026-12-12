@@ -1,0 +1,77 @@
+{
+  "name": "精酿",
+  "icon": "hexalia:rustic_bottle",
+  "category": "hexalia:content",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "text",
+      "title": "酿制",
+      "text": "$(l:hexalia:core_mechanics/brewing)小型炼药锅$(/l)一章介绍了酿制方法和材料搭配。这里列出每种精酿的饮用效果。"
+    },
+    {
+      "type": "text",
+      "title": "精酿的效果",
+      "text": "精酿的功效很强，但往往伴有副作用。大多数效果只能维持一段时间，穿齐月织套装可以延长这段时间。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:brew_of_bloodlust",
+      "title": "嗜血精酿",
+      "text": "获得嗜血效果，造成伤害时能恢复一部分生命值，但无法自然回血。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:brew_of_spikeskin",
+      "title": "棘肤精酿",
+      "text": "提高护甲值，将所受伤害的一部分反弹给攻击者，但会降低移动速度。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:brew_of_slimewalker",
+      "title": "黏液行者精酿",
+      "text": "抵消摔落伤害，还能借力弹跳，但贴地行走时速度会变慢。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:brew_of_homestead",
+      "title": "家园精酿",
+      "text": "饮用后，你会被传送到设定的重生点，并感到一阵眩晕。延长效果时间的加成对此无效。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:brew_of_siphon",
+      "title": "虹吸精酿",
+      "text": "提高挖掘速度，把附近的物品吸到身边，但挖掘时会更快消耗饥饿值。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:brew_of_daybloom",
+      "title": "日晖精酿",
+      "text": "在日光下获得生命恢复和速度效果，但身处昏暗区域时会受到伤害。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:brew_of_arachnid_grace",
+      "title": "蜘蛛恩惠精酿",
+      "text": "解除中毒，可以攀爬垂直墙面，还可不受阻碍地穿过蜘蛛网，但下水后会变得虚弱。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:brew_of_gravebloom",
+      "title": "墓地绽放精酿",
+      "text": "效果持续期间，你击杀的怪物有时会在倒下的地方留下一小片苔藓，长出新鲜的药草和其他植物。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:brew_of_hollow_silence",
+      "title": "空寂精酿",
+      "text": "在监守者等对声音敏感的生物附近隐去你的声响，但偶尔会让你陷入黑暗。"
+    },
+    {
+      "type": "text",
+      "title": "尝试配方",
+      "text": "不妨试试不同的配料组合。想知道确切的用料，可以在配方查看器里查询。"
+    }
+  ]
+}

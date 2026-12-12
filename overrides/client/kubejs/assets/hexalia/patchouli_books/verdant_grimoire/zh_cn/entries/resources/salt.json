@@ -1,0 +1,51 @@
+{
+  "name": "盐",
+  "icon": "hexalia:salt",
+  "category": "hexalia:resources",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "text",
+      "title": "盐",
+      "text": "盐是 Hexalia 的基础材料，连接日常合成与仪式工作。它通常来自自然生长的植物，再经提炼供魔法使用。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:salt",
+      "title": "获取盐",
+      "anchor": "obtaining",
+      "text": "盐主要通过加工$(l:hexalia:resources/crops#saltsprout)盐苗草$(/l)获得，需使用$(l:hexalia:core_mechanics/mortar_and_pestle)研钵与研杵$(/l)。"
+    },
+    {
+      "type": "text",
+      "title": "仪式用途",
+      "anchor": "rituals",
+      "text": "盐在$(l:hexalia:core_mechanics/natures_ritual)自然仪式$(/l)中至关重要。仪式祭品通常需要盐，它是许多转化与工序的基础。"
+    },
+    {
+      "type": "text",
+      "title": "关于替代品",
+      "anchor": "tags",
+      "text": "盐的用法很灵活。带有通用盐标签的任何物品，都可在合成或仪式祭品中代替它，以便兼容其他来源。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:salt_block",
+      "title": "盐块",
+      "anchor": "salt_block",
+      "text": "压缩的盐可制成方块，大量使用时更便于存放和运输。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:salt_lamp",
+      "title": "盐灯",
+      "anchor": "salt_lamp",
+      "text": "用盐制成的光源，散发温暖的光芒，可随意放置，包括悬挂在上方。"
+    },
+    {
+      "type": "text",
+      "title": "关于净化",
+      "text": "盐也用于简单的转化，例如把原本无用的材料提炼成更实用的东西。"
+    }
+  ]
+}

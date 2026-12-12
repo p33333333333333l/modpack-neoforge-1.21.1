@@ -1,0 +1,38 @@
+{
+  "name": "药膏",
+  "icon": "hexalia:brambleguard_salve",
+  "category": "hexalia:content",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "text",
+      "title": "药膏",
+      "text": "用$(l:hexalia:core_mechanics/mortar_and_pestle)研钵与研杵$(/l)制成的药膏一用就生效，战斗中受了伤或在野外遇险时都能拿来应急。"
+    },
+    {
+      "type": "text",
+      "title": "用法",
+      "anchor": "use",
+      "text": "与精酿相比，药膏起效快，持续时间短，制备也很简单。最好在需要时再用。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:brambleguard_salve",
+      "title": "荆棘护体药膏",
+      "anchor": "brambleguard",
+      "text": "获得荆棘护体效果，提高护甲值，并免疫流血。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:menders_salve",
+      "title": "疗愈药膏",
+      "anchor": "menders",
+      "text": "短时间内获得生命恢复效果，逐渐恢复生命值。"
+    },
+    {
+      "type": "text",
+      "title": "制备",
+      "text": "研制药膏比调配复杂的混合物快得多。手头材料不多，或急着出门时，可以先备些药膏。"
+    }
+  ]
+}

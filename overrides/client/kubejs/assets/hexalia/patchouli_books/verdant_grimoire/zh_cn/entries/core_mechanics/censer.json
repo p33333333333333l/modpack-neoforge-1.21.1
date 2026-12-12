@@ -1,0 +1,79 @@
+{
+  "name": "焚香盘光环",
+  "icon": "hexalia:censer",
+  "category": "hexalia:core_mechanics",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "text",
+      "title": "焚香盘光环",
+      "text": "焚香盘能将两种$(l:hexalia:resources/herbs)药草$(/l)的功效凝成一种光环。每次向未点燃的焚香盘放入一株药草，再用打火石点燃有效的药草组合。点燃时，两株药草都会被消耗。"
+    },
+    {
+      "type": "text",
+      "title": "照看烟气",
+      "anchor": "use",
+      "text": "焚香盘会燃烧一段时间，效果覆盖周围区域。点燃前，可空手取出最后放入的药草。用锹可熄灭正在燃烧的焚香盘。"
+    },
+    {
+      "type": "text",
+      "title": "潮汐守卫",
+      "anchor": "tidewarden",
+      "text": "$(l:hexalia:resources/herbs#siren_kelp)塞壬海带$(/l) + $(l:hexalia:resources/herbs#spirit_bloom)灵魂花$(/l)$(br2)产生保护光环，给予抗性提升和缓降效果。"
+    },
+    {
+      "type": "text",
+      "title": "亡灵之纱",
+      "anchor": "undead_veil",
+      "text": "$(l:hexalia:resources/herbs#ghost_fern)幽灵蕨$(/l) + $(l:hexalia:resources/herbs#spirit_bloom)灵魂花$(/l)$(br2)使范围内的亡灵生物平静下来。"
+    },
+    {
+      "type": "text",
+      "title": "幽魅诱惑",
+      "anchor": "ethereal_grazing",
+      "text": "$(l:hexalia:resources/herbs#ghost_fern)幽灵蕨$(/l) + $(l:hexalia:resources/herbs#siren_kelp)塞壬海带$(/l)$(br2)促使附近同种类的动物繁殖。"
+    },
+    {
+      "type": "text",
+      "title": "矿工小憩",
+      "anchor": "miners_respite",
+      "text": "$(l:hexalia:resources/herbs#dreamshroom)萦梦菇$(/l) + $(l:hexalia:resources/herbs#spirit_bloom)灵魂花$(/l)$(br2)给予夜视和急迫 II，并可能修复受损的铁砧。"
+    },
+    {
+      "type": "text",
+      "title": "潮汐之忆",
+      "anchor": "tides_memory",
+      "text": "$(l:hexalia:resources/herbs#dreamshroom)萦梦菇$(/l) + $(l:hexalia:resources/herbs#siren_kelp)塞壬海带$(/l)$(br2)在大片水域中生成水产战利品，并可能召唤守卫者。"
+    },
+    {
+      "type": "text",
+      "title": "幽影漂移",
+      "anchor": "phantom_drift",
+      "text": "$(l:hexalia:resources/herbs#dreamshroom)萦梦菇$(/l) + $(l:hexalia:resources/herbs#ghost_fern)幽灵蕨$(/l)$(br2)把附近的物品送入范围内符合条件的容器。"
+    },
+    {
+      "type": "text",
+      "title": "衰败之花",
+      "anchor": "blighted_bloom",
+      "text": "$(l:hexalia:resources/herbs#witchweed)独脚金$(/l) + $(l:hexalia:resources/herbs#dreamshroom)萦梦菇$(/l)$(br2)蔓延菌丝，催生蘑菇，并可能把牛转化为哞菇。"
+    },
+    {
+      "type": "text",
+      "title": "潮汐牵引",
+      "anchor": "tidal_pull",
+      "text": "$(l:hexalia:resources/herbs#witchweed)独脚金$(/l) + $(l:hexalia:resources/herbs#siren_kelp)塞壬海带$(/l)$(br2)把附近的生物和物品拉向焚香盘，越靠近中心拉力越强，近距离同样有效。"
+    },
+    {
+      "type": "text",
+      "title": "凋零安宁",
+      "anchor": "withering_calm",
+      "text": "$(l:hexalia:resources/herbs#witchweed)独脚金$(/l) + $(l:hexalia:resources/herbs#ghost_fern)幽灵蕨$(/l)$(br2)施加凋零 II，并使受影响的非亡灵生物平静下来。"
+    },
+    {
+      "type": "text",
+      "title": "空洞光环",
+      "anchor": "hollow_aura",
+      "text": "$(l:hexalia:resources/herbs#witchweed)独脚金$(/l) + $(l:hexalia:resources/herbs#spirit_bloom)灵魂花$(/l)$(br2)清除范围内的增益和中性效果，有害效果保留。"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "name": "变异",
+  "icon": "hexalia:mutavis",
+  "category": "hexalia:core_mechanics",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "text",
+      "title": "变异",
+      "text": "易变之羽能唤醒兼容方块中潜藏的可能。对方块使用后，稍等片刻即可完成转化。"
+    },
+    {
+      "type": "text",
+      "title": "使用易变之羽",
+      "anchor": "usage",
+      "text": "把树脂、黏液球和任意一种捣碎的药草放入$(l:hexalia:core_mechanics/mortar_and_pestle)研钵与研杵$(/l)研磨。手持得到的易变之羽，对下方配方中列出的方块使用。"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:mutavis_from_mortar",
+      "layout": "mortar_and_pestle"
+    },
+    {
+      "type": "text",
+      "title": "范围变异",
+      "anchor": "area",
+      "text": "对$(l:hexalia:core_mechanics/enchanted_plants#morphora)化形花$(/l)使用易变之羽，变异会扩散到附近的兼容方块。每次成功转化都会消耗附近的草方块并留下砂土；失败则草方块保持原样。"
+    },
+    {
+      "type": "text",
+      "title": "关于结果",
+      "anchor": "results",
+      "text": "变异可以替换原方块，也可以把结果以物品形式产出。这一行为可通过配置调整，以适应不同的资源获取方式。"
+    },
+    {
+      "type": "text",
+      "title": "自动化",
+      "anchor": "automation",
+      "text": "发射器也能使用易变之羽。只要备足所需资源，就能自动变异方块或化形花。"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:andesite_from_mutation",
+      "layout": "mutation"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:blackstone_from_mutation",
+      "layout": "mutation"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:blue_ice_from_mutation",
+      "layout": "mutation"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:celestial_bloom_from_mutation",
+      "layout": "mutation"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:cottonwood_sapling_from_mutation",
+      "layout": "mutation"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:diorite_from_mutation",
+      "layout": "mutation"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:dreamshroom_from_mutation",
+      "layout": "mutation"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:ghost_fern_from_mutation",
+      "layout": "mutation"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:granite_from_mutation",
+      "layout": "mutation"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:lotus_flower_from_mutation",
+      "layout": "mutation"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:mud_from_mutation",
+      "layout": "mutation"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:packed_ice_from_mutation",
+      "layout": "mutation"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:podzol_from_mutation",
+      "layout": "mutation"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:red_sand_from_mutation",
+      "layout": "mutation"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:rooted_dirt_from_mutation",
+      "layout": "mutation"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:saltsprout_from_mutation",
+      "layout": "mutation"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:siren_kelp_from_mutation",
+      "layout": "mutation"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:spirit_bloom_from_mutation",
+      "layout": "mutation"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:tuff_from_mutation",
+      "layout": "mutation"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:willow_sapling_from_mutation",
+      "layout": "mutation"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:witchweed_from_mutation",
+      "layout": "mutation"
+    }
+  ]
+}

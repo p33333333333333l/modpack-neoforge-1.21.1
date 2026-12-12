@@ -1,5 +1,5 @@
 {
-  "advancements.aquamirae.survive_the_shipbreaker.description": "被碎船者正面击中后活下来",
+  "advancements.aquamirae.survive_the_shipbreaker.description": "被破船者正面击中后活下来",
   "advancements.aquamirae.survive_the_shipbreaker.title": "生死一线",
   "config.aquamirae.category.attributes": "属性",
   "config.aquamirae.category.world": "世界",
@@ -9,14 +9,14 @@
   "config.aquamirae.group.pirate_outpost": "海盗前哨站（结构）",
   "config.aquamirae.group.pirate_outpost.desc": "用船体部件搭建的设防塔楼，由掠夺者和卫道士占据，里面还有额外的战利品。",
   "config.aquamirae.group.pirate_shelter": "海盗避难所（结构）",
-  "config.aquamirae.group.pirate_shelter.desc": "掠夺者、卫道士和一条鳗鱼居住的地下避难所，里面藏着冰封箱子。",
+  "config.aquamirae.group.pirate_shelter.desc": "掠夺者、卫道士和一条鳗鱼居住的地下避难所，里面藏着冰冻箱子。",
   "config.aquamirae.group.pirate_ship": "海盗船（结构）",
   "config.aquamirae.group.pirate_ship.desc": "被冰冻的船只由掠夺者占据。船上的贝壳号角可以召唤科妮莉亚船长。",
   "config.aquamirae.option.attributes.desc": "设置此实体的基础属性。改动仅对新生成的实体生效。",
   "config.aquamirae.option.difficulty": "难度",
-  "config.aquamirae.option.difficulty.desc": "调整深渊之怒和深渊抗性的效果。\n\n§f原版§7：禁用这两项属性。原版和模组装备在冰之迷宫中均可正常使用。\n\n§f深海迷航§7：沿用 Aquamirae 的原有成长机制。缺少深渊之怒和深渊抗性时，冰之迷宫极难探索。随着进度推进，Aquamirae 的装备会越来越强。\n\n§f平衡§7：降低这两项属性的效果。大部分装备仍然有效，而 Aquamirae 的装备在对付本模组生物时依然更强。",
-  "config.aquamirae.option.ice_maze_biomes": "冰之迷宫生物群系",
-  "config.aquamirae.option.ice_maze_biomes.desc": "指定哪些生物群系或生物群系标签算作冰之迷宫。效果等同于用数据包修改 §f#aquamirae:ice_maze§7 标签。",
+  "config.aquamirae.option.difficulty.desc": "调整深海之怒和深海之韧的效果。\n\n§f原版§7：禁用这两项属性。原版和模组装备在寒冰迷宫中均可正常使用。\n\n§f深海迷航§7：沿用海灵物语的原有成长机制。缺少深海之怒和深海之韧时，寒冰迷宫极难探索。随着进度推进，海灵物语的装备会越来越强。\n\n§f平衡§7：降低这两项属性的效果。大部分装备仍然有效，而海灵物语的装备在对付本模组生物时依然更强。",
+  "config.aquamirae.option.ice_maze_biomes": "寒冰迷宫生物群系",
+  "config.aquamirae.option.ice_maze_biomes.desc": "指定哪些生物群系或生物群系标签算作寒冰迷宫。效果等同于用数据包修改 §f#aquamirae:ice_maze§7 标签。",
   "config.aquamirae.option.placement_separation": "生成位置偏移限制",
   "config.aquamirae.option.placement_separation.desc": "沿每个轴将每个生成区域内的候选位置范围缩小指定数量的区块。值越大，结构越靠近区域起点。",
   "config.aquamirae.option.placement_spacing": "结构生成间距",
@@ -29,6 +29,7 @@
   "config.aquamirae.option.terrible_fang_max_bonus": "最大加成",
   "config.aquamirae.option.terrible_fang_per_heart_bonus": "每颗心提供的加成",
   "item.aquamirae.maelstrom_vestige": "深涡遗痕",
+  "item.aquamirae.terrible_upgrade_smithing_template.additions_slot_description": "放入鳍",
   "tooltip.aquamirae.abyssal_amethyst": "长明于深渊中的一缕微光。",
   "tooltip.aquamirae.maelstrom_vestige": "一处不该被发现的地方留下的碎片。"
 }

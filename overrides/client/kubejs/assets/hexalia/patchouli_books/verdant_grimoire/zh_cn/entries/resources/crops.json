@@ -1,0 +1,71 @@
+{
+  "name": "农作物",
+  "icon": "hexalia:mandrake",
+  "category": "hexalia:resources",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "text",
+      "title": "农作物",
+      "text": "Hexalia 加入了遍布世界的独特作物，各自对应特定的环境与用途。它们是制作食物、辅助仪式和解锁特殊效果的关键。"
+    },
+    {
+      "type": "text",
+      "title": "作物分类",
+      "anchor": "types",
+      "text": "作物分为两类。$(br2)$(li)野生作物：在自然中发现，用种子栽培。$(li)特殊作物：需要灌注或仪式转化等特殊方法。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:mandrake",
+      "title": "曼德拉草",
+      "anchor": "mandrake",
+      "text": "一种不稳定的根茎，生长于草甸、白桦森林和繁花森林。它的尖啸在没有防护时十分危险，但很适合做成曼德拉草煲等丰盛的料理。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:sunfire_tomato",
+      "title": "阳炎西红柿",
+      "anchor": "sunfire_tomato",
+      "text": "生长于热带草原的暖地作物。常用于香辣料理，能带来短暂的速度与活力。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:chillberries",
+      "title": "寒莓",
+      "anchor": "chillberries",
+      "text": "生长于针叶林的耐寒浆果。可采收后重新种植，常用于制作抵御炎热的料理。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:saltsprout",
+      "title": "盐苗草",
+      "anchor": "saltsprout",
+      "text": "一种沙漠植物，可加工成盐，是仪式与魔法工作的关键材料。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:galeberries",
+      "title": "流风浆果",
+      "anchor": "galeberries",
+      "text": "流风浆果无法自然生长，需通过$(l:hexalia:core_mechanics/celestial_infusion)天穹仪式$(/l)获得。可以用来制作增强感知的食物。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:rabbage",
+      "title": "残暴卷心菜",
+      "anchor": "rabbage",
+      "text": "残暴卷心菜由$(l:hexalia:core_mechanics/natures_ritual)自然仪式$(/l)生成，既是资源也是工具，除了充饥，还有许多非常规的用法。"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:rabbage_seeds_from_ritual_table",
+      "layout": "ritual_table"
+    },
+    {
+      "type": "text",
+      "title": "关于栽培",
+      "text": "在野外找到作物后，记得留些种子带回家。自己种上一片，日后做饭、酿制和举行仪式就不必再四处寻找了。"
+    }
+  ]
+}

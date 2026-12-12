@@ -1,5 +1,7 @@
 {
   "item.mcgcore.guidebook": "MCG 指南手册",
+  "key.categories.mcgcore": "MCG 指南",
+  "key.mcgcore.lookup": "在 MCG 指南中查阅物品",
   "key.mcgcore.open": "打开 MCG 指南",
   "mcgcore.dialogue.continue": "[ 点击继续 ]"
 }

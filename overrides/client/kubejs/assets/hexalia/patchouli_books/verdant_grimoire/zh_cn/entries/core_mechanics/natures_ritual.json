@@ -1,0 +1,109 @@
+{
+  "name": "仪式",
+  "icon": "hexalia:ritual_table",
+  "category": "hexalia:core_mechanics",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "text",
+      "title": "通用仪式",
+      "text": "仪式台支持三种仪式：$(l:hexalia:core_mechanics/natures_ritual#crops)自然仪式$(/l)、$(l:hexalia:core_mechanics/natures_ritual#sacrifice)召唤$(/l)和$(l:hexalia:core_mechanics/celestial_infusion)天穹仪式$(/l)。每种都需要在仪式台上放催发物，并在撒过盐的仪式木堆中放祭品。"
+    },
+    {
+      "type": "text",
+      "title": "仪式场地",
+      "anchor": "structure",
+      "text": "把$(l:hexalia:blocks/ritual_brazier)仪式木堆$(/l)放在与仪式台同高、水平 8 格范围内，无需特定图案。每件祭品各占一个木堆，重复的也一样；给每个参与的木堆撒上$(l:hexalia:resources/salt)盐$(/l)，其他兼容的盐也可以。"
+    },
+    {
+      "type": "text",
+      "title": "准备",
+      "anchor": "preparation",
+      "text": "把配方的催发物放在仪式台上，祭品分别放进撒过盐的木堆。用$(l:hexalia:content/tools#hex_focus)巫能聚焦杖$(/l)右击布置好的仪式台即可开始。只有与配方匹配的木堆会参与。"
+    },
+    {
+      "type": "text",
+      "title": "献祭阶段",
+      "anchor": "activation",
+      "text": "献祭阶段会消耗选中的祭品及其盐，木堆本身保留。此后取消仪式，已消耗的祭品和盐不会退还。"
+    },
+    {
+      "type": "text",
+      "title": "自然仪式",
+      "anchor": "crops",
+      "text": "自然仪式需要附近有配方规定数量的成熟农作物，且在仪式成功前须保持成熟；成功后，选中的作物退回初始生长阶段，催发物变为产物。"
+    },
+    {
+      "type": "text",
+      "title": "自然仪式结果",
+      "anchor": "result",
+      "text": "作物能量只在自然仪式成功时扣除。若仪式在取走祭品后中止，祭品和盐已被消耗，但作物不会被重置。"
+    },
+    {
+      "type": "text",
+      "title": "召唤",
+      "anchor": "sacrifice",
+      "text": "召唤使用同一座仪式台和祭品，另需附近的成熟农作物和一个灵魂。取走祭品后，仪式会等待你用$(l:hexalia:content/tools#athame)仪式匕首$(/l)击杀附近的活物。召唤出生物后，选中的作物才会重置。"
+    },
+    {
+      "type": "text",
+      "title": "无法开始时",
+      "text": "检查催发物、分开摆放的祭品、兼容的盐，以及配方所需的能量来源。召唤要到献祭阶段之后才会要求用仪式匕首取得灵魂。天穹仪式需要在夜间进行，且附近有存活的天穹花。"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:air_node_from_ritual_table",
+      "layout": "ritual_table"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:astrylis_from_ritual_table",
+      "layout": "ritual_table"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:earth_node_from_ritual_table",
+      "layout": "ritual_table"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:fire_node_from_ritual_table",
+      "layout": "ritual_table"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:morphora_from_ritual_table",
+      "layout": "ritual_table"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:water_node_from_ritual_table",
+      "layout": "ritual_table"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:heartseed_from_ritual_table",
+      "layout": "ritual_table"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:cinderhew_from_ritual_table",
+      "layout": "ritual_table"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:sage_pendant_from_ritual_table",
+      "layout": "ritual_table"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:summon_silk_moth",
+      "layout": "ritual_table"
+    },
+    {
+      "type": "hexalia:recipe_page",
+      "recipe_id": "hexalia:summon_cacofey",
+      "layout": "ritual_table"
+    }
+  ]
+}

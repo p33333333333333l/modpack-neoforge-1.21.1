@@ -1,0 +1,68 @@
+{
+  "name": "药草",
+  "icon": "hexalia:spirit_bloom",
+  "category": "hexalia:resources",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "text",
+      "title": "药草",
+      "text": "药草是 Hexalia 中用于仪式、精酿、灌注和其他神秘技艺的魔法植物。有些会提炼成粉末或膏剂，有些则以原本的形态使用。"
+    },
+    {
+      "type": "text",
+      "title": "获取药草",
+      "anchor": "obtaining",
+      "text": "药草通常不会自然生长。对世界中特定的原版方块使用$(l:hexalia:core_mechanics/mutation)易变之羽$(/l)，隐藏的植物就会冒出来。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:spirit_bloom",
+      "title": "灵魂花",
+      "anchor": "spirit_bloom",
+      "text": "诞生于沼泽的植物，可提炼成灵魂粉末，常用于精酿和焚香盘的运作。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:dreamshroom",
+      "title": "萦梦菇",
+      "anchor": "dreamshroom",
+      "text": "一种罕见的真菌药草，与感知和行动的改变相关。可提炼成萦梦膏剂，用于与速度、视野和梦境相关的效果。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:ghost_fern",
+      "title": "幽灵蕨",
+      "anchor": "ghost_fern",
+      "text": "幽灵蕨可提炼出幽灵粉末，这种材料具有幽魂、安抚与空灵的特性。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:siren_kelp",
+      "title": "塞壬海带",
+      "anchor": "siren_kelp",
+      "text": "一种水生药草，可提炼成塞壬膏剂，用途多与水、水下增益和防火有关。$(br2)在水下找一块合适的土壤，把塞壬海带种在水源中。它不会自行蔓延。种在盈水泥土上后施用骨粉，才有机会在附近水下长出新株。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:witchweed",
+      "title": "独脚金",
+      "anchor": "witchweed",
+      "text": "一种天然药草，直接用作合成材料。形态朴素，却出现在许多基础的 Hexalia 配方中。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:lotus_blossom",
+      "title": "莲朵",
+      "anchor": "lotus_blossom",
+      "text": "一种罕见的花朵，直接用于合成和其他魔法工作。不需要事先提炼。"
+    },
+    {
+      "type": "spotlight",
+      "item": "hexalia:celestial_bloom",
+      "title": "天穹花",
+      "anchor": "celestial_bloom",
+      "text": "天穹花夜间开放，白天闭合。新鲜的花比枯萎的花更明亮。每次成功的$(l:hexalia:core_mechanics/celestial_infusion)天穹仪式$(/l)都会使所选的每朵花退化一阶：新鲜的花变为枯萎的花，枯萎的花再变为枯萎的灌木。"
+    }
+  ]
+}

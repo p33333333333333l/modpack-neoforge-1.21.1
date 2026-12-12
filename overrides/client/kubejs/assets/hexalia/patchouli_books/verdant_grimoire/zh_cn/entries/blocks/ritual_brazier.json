@@ -1,0 +1,19 @@
+{
+  "name": "仪式木堆",
+  "icon": "hexalia:ritual_brazier",
+  "category": "hexalia:core_mechanics",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "hexalia:ritual_brazier",
+      "title": "仪式木堆",
+      "text": "举行$(l:hexalia:core_mechanics/natures_ritual)自然仪式和召唤仪式$(/l)或$(l:hexalia:core_mechanics/celestial_infusion)天穹仪式$(/l)时，用仪式木堆摆放祭品。潜行时用$(l:hexalia:content/tools#athame)仪式匕首$(/l)右击木板即可制成木堆。"
+    },
+    {
+      "type": "text",
+      "title": "准备祭品",
+      "text": "每个木堆只放一份祭品，相同的材料也要分开放。接着给每个木堆撒上盐或其他兼容的盐。仪式会消耗祭品和盐，木堆可以重复使用。摆放方法见$(l:hexalia:core_mechanics/natures_ritual#structure)仪式的通用布局$(/l)。"
+    }
+  ]
+}
