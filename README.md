@@ -6,6 +6,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 
 截至 2026-12-12：
 
+- 从 `20261212-ee81e7a` 起，补充汉化随客户端更新，内测服已停止推送。官网下载包与正式附件逐字节一致，已核对 147 份译文和署名。本机已同步，重启后两条线路的游戏列表和网页地图均可访问。单人显示和进服提示待[首测](#首测清单)。
 - 本机客户端和新实例预设已用 Vanilla Ultra 0.9 替换 Stay True。已核对资源包文件和启用顺序，Create Ultra 2.8 优先。LabPBR 显示效果与帧时间待[首测](#首测清单)。
 - 双端移除 Harvest Sweep，收割、食物和燃料提示统一用 Quark。旧实例退出游戏后移出 `mods/harvestsweep-1.0.3-1.21.1-neoforge.jar`，客户端另按[物品提示说明](#功能与资源重叠)关闭重复提示。收割范围与提示显示待实测。
 - 本机客户端和内测服已移除 Sable: MaidRagdoll 及 RagdollLib。内测服已冷备并用原世界重启，游戏列表查询正常，女仆跟随登船待联测。其他旧实例请退出游戏，从 `mods/` 移出 `sablemaidragdoll-2.3.3-beta-hotfix.jar` 和 `sableragdolllib-1.6-beta.jar`。
@@ -27,7 +28,13 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 
 服务端安装脚本给新建的 `server.properties` 写入 `difficulty=normal`，已有实例需自行确认这一项；内测服已改为普通。移除 Moonlight 后，睡眠跳过夜晚的比例、Millager 野外戍民巡逻队和 Promaid 殉道坛生成沿用原版及各模组自身的默认值，已有世界保留这几项的存档值。
 
-进服时服务器会提示下载补充汉化包，接受后自动下载并启用，拒绝也能正常进服。这个包有 141 个命名空间、9,180 条简体中文条目。I18n 会自动更新，部分译名可能随资源包优先级变化。约 2,400 条合并自 CFPA 待合并 PR 和其他整合包的公开汉化，其余由本整合包自行翻译。包以 CC BY-NC-SA 4.0 发布，来源和许可见 [CREDITS](translations/zh_cn/CREDITS.md)。源文件在 `translations/zh_cn/`，单人游戏不会自动加载，需要时可从 Release 下载 `*-zh_cn-*.zip` 放进 `resourcepacks/`。
+新版客户端通过 `kubejs/assets/` 加载补充汉化。选择简体中文后，菜单、单人游戏和联机都能使用，无需另装资源包。旧实例请更新客户端；如果曾手动启用本整合包的 `*-zh_cn-*.zip`，升级后请停用旧包，避免它覆盖新译文。I18n 会自动更新，同名条目的译名取决于资源包优先级。
+
+保留模组自带的中文，包括进度高级提示里的「群组：stone」。只有自行补译时才按玩家理解玩法和操作的需要取舍，调试字段、内部 ID、条件名和命令参数不另作翻译。
+
+[补充汉化](translations/zh_cn/)含 147 个命名空间、9,924 个不以 `_` 开头的键。约 2,400 条译文来自 CFPA 和其他公开汉化，其余由本整合包自行翻译。译文以 CC BY-NC-SA 4.0 发布，来源和许可见 [CREDITS](translations/zh_cn/CREDITS.md)。
+
+Heracles 任务教程和 PackMenu 支持者页使用[客户端默认文件](overrides/client/configureddefaults/)。另有三本指南的正文尚未补译：Hexalia 和车万女仆的 Patchouli 手册分别有 32 和 55 个英文条目，Aquamirae 的 MCG 指南由独立目录管理，需先确认联网更新会不会覆盖译文。
 
 资源包从下到上依次为 Serilum Mod Translations（Collective 在非英文语言下联网下载的 Serilum 模组译文。原版读取启用列表时这个包还没下载，会把它从列表里删掉，所以整合包预置了它的 `data/serilum/translations/pack.mcmeta`，让它从首次启动起就处于启用状态。首次下载的译文要按 F3+T 或重启后才显示）、模组自带包、Vanilla Ultra、Create Ultra、机械动力附属汉化、Modded Swords x Punchy!、Hyper Punchy、Punchy Swimming Fix、Drigo 3D Lanterns、Just 3D Potions、Animated 3D Wind Charge、Fresh End Crystal、Itemed arrows、Waystones 材质、I18n 汉化、钠汉化、Explorer's Compass 结构汉化。Punchy Swimming Fix 只标了 1.21.9 以后的包格式，内容只有 Punchy 的动作文件；它和结构汉化一样预设为「不兼容仍启用」。
 
@@ -75,7 +82,7 @@ python3 -B verify_pack.py pack.lock.json server "$SERVER_INSTANCE"
 
 - 推送到 `main` 且改了 `pack.lock.json`、`overrides/`、`translations/`、`licenses/`、`tools/`、`verify_pack.py` 或 `.github/workflows/release.yml` 时，GitHub Actions 重新构建并更新滚动的 `latest` Release。推送 `v*` 标签会生成对应版本的 Release，也可以手动触发。
 - 本地构建用 `python3 -B tools/build_release.py`，产物在 `dist/`。
-- 补充汉化包随 Release 单独发布，文件名为 `modpack-neoforge-1.21.1-zh_cn-<SHA-1 前 12 位>.zip`。发布更新时保留旧汉化包，已有服务器配置仍可下载原版本。
+- 补充汉化和署名只随客户端 `.mrpack` 更新，不再生成独立汉化 ZIP 或服务端推送清单。保留历史汉化附件，供尚未升级的服务器使用。
 - 发布流程先运行 `python3 -B -m unittest discover -s tests`，构建后用 Java 21 从服务端 ZIP 安装到临时目录，按仓库清单校验服务端 JAR，并逐字节比对世界 `datapacks/` 下的 FTA 预设。任一步失败就停止发布。此步骤不启动游戏服。
 - Release 附带版本号的客户端 `.mrpack`、服务端 ZIP 和 Heracles 补丁 JAR，补丁的 MIT 许可证在 Release 正文。其余模组用官方下载地址。构建核对锁定的 SHA-256 和清单中已有的 SHA-512，再从实际下载的文件计算 `.mrpack` 索引所需的 SHA-1 和 SHA-512。
 - `main` 的 `latest` Release 额外提供固定文件名 `modpack-neoforge-1.21.1.mrpack`，内容与同次构建的带版本号附件完全相同。更新 Release 时清理旧整合包附件，保留旧包引用的补丁 JAR。[下载最新发布的客户端整合包](https://github.com/p33333333333333l/modpack-neoforge-1.21.1/releases/download/latest/modpack-neoforge-1.21.1.mrpack)
@@ -86,7 +93,8 @@ python3 -B verify_pack.py pack.lock.json server "$SERVER_INSTANCE"
 ## 服务器维护
 
 - 改配装前先冷备世界和 Vouch 数据。
-- 汉化包更新发布后，用新版服务端 ZIP 重新运行 `install_server.py`，或手动更新 `server.properties` 中的 `resource-pack`、`resource-pack-sha1`、`require-resource-pack` 和 `resource-pack-prompt`，然后重启服务器。
+- 停推旧版汉化前，先从官网下载新版 `.mrpack`，核对 `overrides/kubejs/assets/` 下的补充译文和 `overrides/kubejs/zh_cn-CREDITS.md`。通知玩家更新客户端后，停服并备份 `server.properties`。新版 `install_server.py` 升级时会清理指向本项目旧汉化附件的推送设置，保留服主自配的其他资源包。也可在确认 `resource-pack` 指向本项目旧汉化包后，手动删除 `resource-pack`、`resource-pack-sha1`、`require-resource-pack` 和 `resource-pack-prompt` 四项，再启动服务器。之后更新译文无需改服。
+- 临时实例升级验证通过：用新版服务端 ZIP 的安装器加 `--skip-neoforge` 升级，旧汉化的四项推送设置已清除，其他配置行逐字节不变，196 个服务端 JAR 和 FTA 预设均通过校验。此项未启动游戏服。
 - rcon 平时关闭，需要时临时打开，用完关闭并重启。
 - 专服冒烟测试要求到达 `Done` 后进程持续存活，游戏列表状态查询有响应。执行 `stop` 后各维度保存、进程以 `0` 退出、`level.dat` 非空。检查日志中是否有新增 `ERROR` 或 `FATAL`，已知启动和停服报错见[已知问题与补丁](#已知问题与补丁)。
 
@@ -220,7 +228,7 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 | Keep Some Inventory 2.0.1 | 不装 | 加载时强制 `keepInventory=true` 并改写死亡掉落，已移出收藏。改为 Curios 服务端 `keepCurios = "ON"`：死亡时保留饰品栏物品，其余照原版掉落。 |
 | Mandala's GUI - Dark mode 2.1 | 12-09 不装 | 用户决定，已移出收藏。格式号 64 没写兼容范围，游戏标为不兼容；只改原版界面，模组界面仍是浅色。 |
 | Pixlli V58 2D Foliage 128x（仅客户端） | 移除 | 实测帧率过低，已移出收藏。附属 Pixlli Emiores V2 未装。 |
-| Explorer's Compass 结构汉化 v3.3（仅客户端） | 启用 | 开启 `translateStructureNames` 后，能翻译内测服 247 个结构中的 152 个，原有语言包仅覆盖其中 1 个。 |
+| Explorer's Compass 结构汉化 v3.3（仅客户端） | 启用 | 开启 `translateStructureNames`。本机模组和数据包中查到 284 个结构定义，现有语言资源覆盖 164 个，补充汉化补齐其余 120 个。按文件核对，不代表世界实际注册或生成的结构数。 |
 | Translations for Sodium v9.3.0（仅客户端） | 替代钠汉化包 8.0 | Sodium 0.8.13 的 89 条英文键覆盖 88 条，旧包覆盖 73 条。旧包已移出清单和收藏。 |
 | 机械动力附属汉化包 2.0.1（仅客户端） | 低优先级启用 | 给 Sable 等 6 个模组补 330 条中文。放在其他外置包下方可保留已有译名。 |
 | Hopo Better Underwater Ruins 1.2.1b（双端） | 已装 | 新增 4 组水下遗迹，沉船间距从 24/4 改为 35/26，分布扩至海滩和河流。与现有文件无覆盖冲突。FTA 隔离服启停和重启无新增 `ERROR`，能定位水下城市、小遗迹和化石。对照中最近的沉船从 376 格变为 1,903 格。只影响新区块。 |
@@ -259,7 +267,7 @@ Quark 能覆盖实际需求且体验更好时，优先移除独立模组。只�
 - **物品提示**：新客户端预设由 Quark 显示食物和燃料信息。已有实例退出游戏，在 `config/appleskin-client.toml` 的 `[client]` 下把 `showFoodValuesInTooltip` 和 `showFoodValuesInTooltipAlways` 改为 `false`，在 `config/better-advanced-tooltips-client.toml` 中把 `fuel_tooltip` 改为 `false`。悬停食物和煤炭，开关 F3+H 检查食物、燃料提示各显示一次，手持食物时饥饿条仍有预览，高级提示仍能显示标签和组件。
 
 - **重复打包**：Kaleidoscope Lib 1.3.0 内嵌的 Resourceful Config 3.0.11 与双端独立 JAR 的 SHA-256 完全一致。客户端日志显示只选用了独立版。若精简，先在隔离实例移出独立版，确认两端仍加载 3.0.11、三个 Overhaul 模组依赖满足且能联机。Gliders、KubeJS、Fragmentum 分别内嵌 Player Animator、Better Advanced Tooltips、YACL，与独立文件版本或内容不同，日志也显示选用了独立版。
-- **汉化**：排除以 `_` 开头的键后，补充汉化与本机 I18n 有 127 个同名键，63 个译文不同。Waystones 材质包的 144 个中文键在 I18n 中都有，136 个译文不同，按预设 I18n 优先；移除材质包也会失去其模型和贴图。机械动力附属汉化与钠汉化共用 88 个键，预设优先用钠汉化。
+- **汉化**：排除以 `_` 开头的键后，补充汉化与本机 I18n 有 135 个同名键，71 个译文不同。Waystones 材质包的 144 个中文键在 I18n 中都有，136 个译文不同，按预设 I18n 优先；移除材质包也会失去其模型和贴图。机械动力附属汉化与钠汉化共用 88 个键，预设优先用钠汉化。
 - **外置资源包**：按 1.21.1 对照 14 个锁定资源包与本机 I18n，除语言文件外，Punchy Swimming Fix 和 Fresh End Crystal 共用 `assets/minecraft/punchy/compat/tuning_template.json`。Punchy 3.2b 的 `PunchyTuningConfig` 会读取多层配置并合并，游泳包未定义 `minecraft:end_crystal`。同开后待实测空手游泳和手持末影水晶，两种动作都正常才算通过。Vanilla Ultra 与 Create Ultra 重叠的 10 张贴图以 Create Ultra 为准。
 - **数据包**：本机和标准服务端的 FTA 预设哈希相同，分别用于单人和专服。其余三个外置包分别生成高塔、熊猫神殿和废弃传送门，需要手动启用。四包之间的 `data/` 文件没有同路径项；与客户端 JAR 根目录数据相比，仅 Hopo Better Ruined Portals 和 Lootr、Quark 共用 `minecraft:guarded_by_piglins` 方块标签，三方均追加条目，不替换整表。
 - **死亡与附魔**：Ghost 和 PlayerRevive 都监听死亡事件，待联测倒地、救援和最终死亡，确认掉落只结算一次。Jade Enchantment Table Info 看附魔台信息，Enchantment Descriptions 解释附魔效果，提示对象不同。
@@ -331,7 +339,7 @@ Quark 能覆盖实际需求且体验更好时，优先移除独立模组。只�
 13. **默认资源包**：用新构建的 `.mrpack` 新建一个实例，首次进主菜单时「选项 → 资源包」里已按预设顺序启用全部资源包，语言为简体中文，最大帧率为无限制，视场角为 100、界面尺寸为 5，多人游戏列表里有国内和海外两条丸子星线路，Explorer's Compass 结构汉化和 Punchy Swimming Fix 标为不兼容但仍启用；Punchy 资源包同开时游泳、末影水晶、灯笼、药水、风弹动作都正常；改几项视频设置和按键后用启动器更新同一实例，确认 `options.txt` 没有被预设覆盖。
 14. **Distant Horizons**：①用当前客户端清单（含 Colorwheel）开 Complementary Unbound 进世界，开关光影 3 次并切换维度，不出现 `DhApi$Delayed.configs` 报错，远景连续无大洞；②在 FTA 世界选 20 个点比较远景高度和走到该处的实际高度，90% 的点误差不超过 4 格；③专服两人进出后观察 30 分钟，DH 线程在全员退出 5 分钟后低于 1 核，否则改 `generation.plan DISABLED`，游玩 2 小时内存不持续上涨；④飞行器在 256 格外不被远景吞没，Chunky 预生成和 DH 生成先后运行都不崩，BlueMap 不缺块，用公开线路首次进服时远景能在合理时间内加载。
 15. **女仆自定义语音**：更新客户端并进服后，为女仆选 `felyne_cat`，互动确认播放猫叫。2026-12-10 用户在 `034a0f3` 客户端确认已生效。
-16. **补充汉化包**：语言为简体中文时进内测服，接受资源包提示后，「选项 → 资源包」顶部出现「整合包补充汉化」；Archeological、Hexalia、Punchy、Create: Things and Misc 的物品名和提示显示中文。对照接受和拒绝两种情况，确认 `block.create_things_and_misc.card_reader_on` 按优先级显示补充包的「读卡器」或 I18n 的「激活的读卡器」，拒绝提示也能进服。
+16. **补充汉化**：新实例选简体中文，不进服先看钠的「使用球形迷雾」和 Punchy 的「第三人称」。检查 PackMenu 支持者页、Heracles「任务入门」和 Quark 自动化设置的「饲料槽」。单人游戏里查看 Hexalia 创造栏、配方标签、探险家指南针的「草药师小屋」和「国王城堡」，确认没有英文回退、裸键或格式错误。停推后将内测服的服务器资源包设置为「询问」，首次进服和重连均不应提示下载或加载旧汉化包。复查上述中文，记录同名键 `block.create_things_and_misc.card_reader_on` 在单人和联机时是否显示一致。
 17. **容器整理**。在单人世界和联机服分别打开单箱和双箱，确认整理按钮悬停时只显示 Quark 的「整理容器」，点击后箱内物品正常排序。用新构建的 `.mrpack` 新建实例，首次启动后在「选项 → 按键」里确认「整理容器物品栏」和「整理玩家物品栏」已是鼠标中键，打开容器按中键能排序，世界里中键仍是选取方块；再用已有实例启动一次，确认预设不改写玩家保存过的键位。
 18. **Create Ultra**。新导入实例首次启动后确认 Create Ultra 已启用且光影使用 LabPBR。进入世界观察铜外壳、工业铁窗、传动轴与运行中的 Sable 飞行器，对比关闭资源包前后的反光和帧时间，确认无缺失贴图和异常闪烁。
     - **Vanilla Ultra**：确认资源包列表中 Create Ultra 位于 Vanilla Ultra 上方。保持 LabPBR 开启、POM 关闭，在同一时段、同一路线预热后对比开关 Vanilla Ultra 的帧时间和显存。木板、石材、铜块和红石火把的反光与纹理应对齐，无闪烁或明显卡顿增加。
