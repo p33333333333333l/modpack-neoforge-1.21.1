@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "minecraft:enchanting_table" },
+    { "item": "minecraft:lapis_lazuli" }
+  ],
+  "result": { "id": "quark:matrix_enchanter" }
+}

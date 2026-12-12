@@ -207,8 +207,12 @@ class BuildReleaseTests(unittest.TestCase):
                                  server.read(f"overrides/server/world/datapacks/{preset}"))
                 self.assertEqual(client.read("overrides/configureddefaults/config/promaid-common.toml"),
                                  server.read("overrides/server/config/promaid-common.toml"))
-                roads = "kubejs/server_scripts/country_roads.js"
-                self.assertEqual(client.read(f"overrides/{roads}"), server.read(f"overrides/server/{roads}"))
+                for shared in (
+                    "kubejs/server_scripts/country_roads.js",
+                    "kubejs/data/wanzi/recipe/matrix_enchanter.json",
+                    "kubejs/data/easymagic/tags/block/unaltered_enchanting_tables.json",
+                ):
+                    self.assertEqual(client.read(f"overrides/{shared}"), server.read(f"overrides/server/{shared}"))
                 self.assertNotIn("server-resource-pack.json", server.namelist())
                 self.assertFalse(any(name.endswith("/lang/zh_cn.json") for name in server.namelist()))
                 source = root / "translations/zh_cn"

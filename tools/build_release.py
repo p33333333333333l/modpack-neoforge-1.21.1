@@ -30,6 +30,9 @@ CLIENT_SHARED_FROM_SERVER = (
     (SERVER_PRESET, f"datapacks/{Path(SERVER_PRESET).name}"),
     ("config/promaid-common.toml", "configureddefaults/config/promaid-common.toml"),
     ("kubejs/server_scripts/country_roads.js", "kubejs/server_scripts/country_roads.js"),
+    ("kubejs/data/wanzi/recipe/matrix_enchanter.json", "kubejs/data/wanzi/recipe/matrix_enchanter.json"),
+    ("kubejs/data/easymagic/tags/block/unaltered_enchanting_tables.json",
+     "kubejs/data/easymagic/tags/block/unaltered_enchanting_tables.json"),
 )
 REQUIRED_OVERRIDES = {
     "client": ("configureddefaults/config/infiniterailways-common.toml",),
