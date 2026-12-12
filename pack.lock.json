@@ -163,24 +163,6 @@
   },
   {
    "side": "both",
-   "path": "mods/barehanded-neoforge-1.21.1-1.6.6.jar",
-   "sha256": "b3e177e5b082e00f0603c29c6b796d2539ec31d3864abe2149ea92366a14f05b",
-   "version": "1.6.6",
-   "source": {
-    "provider": "modrinth",
-    "project_id": "NnSJuVRa",
-    "version_id": "VvSHjZXg",
-    "url": "https://cdn.modrinth.com/data/NnSJuVRa/versions/VvSHjZXg/barehanded-neoforge-1.21.1-1.6.6.jar",
-    "release_url": "https://modrinth.com/mod/NnSJuVRa/version/VvSHjZXg",
-    "sha512": "5d0aacec55a37eb161761d7e3508aa8be17f4beaab6ec4f10e62c27df3f5e9e9c02a012561ccabde11808008d80d4489adba06fa34fe8ca95b989cca2584b049",
-    "official_hashes_verified": [
-     "sha1",
-     "sha512"
-    ]
-   }
-  },
-  {
-   "side": "both",
    "path": "mods/basicweapons-neoforge-2.1.5+1.21.1.jar",
    "sha256": "05f30bbe16b720751af95af294e9668dbbd5c068265580deb44c657a08ad068c",
    "version": "2.1.5+1.21.1",

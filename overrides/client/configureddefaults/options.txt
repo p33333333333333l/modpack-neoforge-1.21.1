@@ -62,13 +62,6 @@ key_key.stardewcraft.building_rotate:key.keyboard.r
 key_key.mcgcore.open:key.keyboard.h
 key_key.mcgcore.lookup:key.keyboard.g
 key_key.heracles.open_quests:key.keyboard.keypad.enter
-key_key.barehanded.rotate:key.keyboard.r
-key_key.barehanded.pivot:key.keyboard.left.alt
-key_key.barehanded.disassemble:key.keyboard.q
-key_key.barehanded.place_toggle:key.keyboard.x
-key_key.barehanded.grab:key.keyboard.g
-key_key.barehanded.pull:key.keyboard.minus
-key_key.barehanded.push:key.keyboard.equal
 key_key.trade_cycling.cycle_trades:key.keyboard.unknown
 key_keybinds.bettercombat.feint:key.keyboard.unknown
 key_keybinds.bettercombat.toggle_mine_with_weapons:key.keyboard.unknown
