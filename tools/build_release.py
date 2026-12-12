@@ -28,6 +28,7 @@ SERVER_PRESET = "world/datapacks/reterraforged-preset-1.21.1.zip"
 # Shared files kept once under overrides/server/ and copied into the client .mrpack at build time.
 CLIENT_SHARED_FROM_SERVER = (
     (SERVER_PRESET, f"datapacks/{Path(SERVER_PRESET).name}"),
+    ("config/infiniterailways-common.toml", "configureddefaults/config/infiniterailways-common.toml"),
     ("config/promaid-common.toml", "configureddefaults/config/promaid-common.toml"),
 )
 SIDE_NAMES = {"client": "仅客户端", "server": "仅服务端", "both": "双端"}

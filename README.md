@@ -6,8 +6,11 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 
 截至 2026-12-12：
 
+- 本机客户端和新实例预设已用 Vanilla Ultra 0.9 替换 Stay True。已核对资源包文件和启用顺序，Create Ultra 2.8 优先。LabPBR 显示效果与帧时间待[首测](#首测清单)。
 - 双端移除 Harvest Sweep，收割、食物和燃料提示统一用 Quark。旧实例退出游戏后移出 `mods/harvestsweep-1.0.3-1.21.1-neoforge.jar`，客户端另按[物品提示说明](#功能与资源重叠)关闭重复提示。收割范围与提示显示待实测。
-- 当前锁定清单共 263 条。196 个 JAR 为双端，47 个仅客户端，2 个仅服务端（Vouch、Heracles 官方版），另有 18 个客户端外置包。客户端应有 243 个 JAR 和 18 个锁定包，标准服务端应有 198 个 JAR。游戏内项目见首测清单。[锁定清单](pack.lock.json)
+- 本机客户端和内测服已移除 Sable: MaidRagdoll 及 RagdollLib。内测服已冷备并用原世界重启，游戏列表查询正常，女仆跟随登船待联测。其他旧实例请退出游戏，从 `mods/` 移出 `sablemaidragdoll-2.3.3-beta-hotfix.jar` 和 `sableragdolllib-1.6-beta.jar`。
+- 新客户端把远景处理设为 2 个工作线程，单人世界沿用专服的[铁路规划预设](#infinite-railways)，缩小首次扫描范围。已有实例保留原配置，帧时间和单人开图耗时待实测。
+- 当前锁定清单共 261 条。194 个 JAR 为双端，47 个仅客户端，2 个仅服务端（Vouch、Heracles 官方版），另有 18 个客户端外置包。客户端应有 241 个 JAR 和 18 个锁定包，标准服务端应有 196 个 JAR。游戏内项目见首测清单。[锁定清单](pack.lock.json)
 - 内测服已于 12-11 用 ReTerraForged: From the Ashes（FTA）重新开世界，全程使用收紧地表裂隙后的预设，旧世界已归档。登录需要正版验证和 Vouch 0.4.1 的本服独立密码。
 - BlueMap 移出标准服务端配装，内测服在清单之外单独保留一份，网页地图 `map.p3l.me` 已恢复。BlueMap 只在区域文件保存后更新，已保存的区块才会上地图，预生成的区块和玩家新走到的区域要等保存后才陆续上地图。带 BlueMap 的这次启动没有再触发看门狗。见[已知问题与补丁](#已知问题与补丁)。
 - 保留当前世界。12-12 已把出生点周围的预生成方块扩大到 2,000 格半径，63,001 个区块全部完整。扩圈后的游玩表现待验收。见[地形](#地形)、[卡顿](#卡顿)和[首测清单](#首测清单)。
@@ -24,15 +27,15 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 
 服务端安装脚本给新建的 `server.properties` 写入 `difficulty=normal`，已有实例需自行确认这一项；内测服已改为普通。移除 Moonlight 后，睡眠跳过夜晚的比例、Millager 野外戍民巡逻队和 Promaid 殉道坛生成沿用原版及各模组自身的默认值，已有世界保留这几项的存档值。
 
-进服时服务器会提示下载补充汉化包，接受后自动下载并启用，拒绝也能正常进服。这个包有 143 个命名空间、9,222 条简体中文条目。I18n 会自动更新，部分译名可能随资源包优先级变化。约 2,400 条合并自 CFPA 待合并 PR 和其他整合包的公开汉化，其余由本整合包自行翻译。包以 CC BY-NC-SA 4.0 发布，来源和许可见 [CREDITS](translations/zh_cn/CREDITS.md)。源文件在 `translations/zh_cn/`，单人游戏不会自动加载，需要时可从 Release 下载 `*-zh_cn-*.zip` 放进 `resourcepacks/`。
+进服时服务器会提示下载补充汉化包，接受后自动下载并启用，拒绝也能正常进服。这个包有 142 个命名空间、9,221 条简体中文条目。I18n 会自动更新，部分译名可能随资源包优先级变化。约 2,400 条合并自 CFPA 待合并 PR 和其他整合包的公开汉化，其余由本整合包自行翻译。包以 CC BY-NC-SA 4.0 发布，来源和许可见 [CREDITS](translations/zh_cn/CREDITS.md)。源文件在 `translations/zh_cn/`，单人游戏不会自动加载，需要时可从 Release 下载 `*-zh_cn-*.zip` 放进 `resourcepacks/`。
 
-资源包从下到上依次为 Serilum Mod Translations（Collective 在非英文语言下联网下载的 Serilum 模组译文。原版读取启用列表时这个包还没下载，会把它从列表里删掉，所以整合包预置了它的 `data/serilum/translations/pack.mcmeta`，让它从首次启动起就处于启用状态。首次下载的译文要按 F3+T 或重启后才显示）、模组自带包、Create Ultra、Stay True、机械动力附属汉化、Modded Swords x Punchy!、Hyper Punchy、Punchy Swimming Fix、Drigo 3D Lanterns、Just 3D Potions、Animated 3D Wind Charge、Fresh End Crystal、Itemed arrows、Waystones 材质、I18n 汉化、钠汉化、Explorer's Compass 结构汉化。Punchy Swimming Fix 只标了 1.21.9 以后的包格式，内容只有 Punchy 的动作文件；它和结构汉化一样预设为「不兼容仍启用」。
+资源包从下到上依次为 Serilum Mod Translations（Collective 在非英文语言下联网下载的 Serilum 模组译文。原版读取启用列表时这个包还没下载，会把它从列表里删掉，所以整合包预置了它的 `data/serilum/translations/pack.mcmeta`，让它从首次启动起就处于启用状态。首次下载的译文要按 F3+T 或重启后才显示）、模组自带包、Vanilla Ultra、Create Ultra、机械动力附属汉化、Modded Swords x Punchy!、Hyper Punchy、Punchy Swimming Fix、Drigo 3D Lanterns、Just 3D Potions、Animated 3D Wind Charge、Fresh End Crystal、Itemed arrows、Waystones 材质、I18n 汉化、钠汉化、Explorer's Compass 结构汉化。Punchy Swimming Fix 只标了 1.21.9 以后的包格式，内容只有 Punchy 的动作文件；它和结构汉化一样预设为「不兼容仍启用」。
 
-新实例的 Complementary Unbound 预设使用 LabPBR（`RP_MODE=3`），关闭视差遮蔽映射（POM）。已有实例下载 Create Ultra 并按上述顺序启用，再到「视频设置 → 光影包 → 光影包设置」将「资源包支持」设为 LabPBR。
+新实例的 Complementary Unbound 预设使用 LabPBR（`RP_MODE=3`），关闭视差遮蔽映射（POM）。已有实例移除 Stay True，下载 Vanilla Ultra 和 Create Ultra 并按上述顺序启用，再到「视频设置 → 光影包 → 光影包设置」将「资源包支持」设为 LabPBR。
 
 | 包 | 版本 | 用途 |
 |---|---|---|
-| [Stay True](https://www.curseforge.com/minecraft/texture-packs/stay-true/files/5493450) | 1.21 | 原版风格的方块材质与变体 |
+| [Vanilla Ultra](https://modrinth.com/resourcepack/vanilla-ultra-pbr/version/khI6BGOg) | 0.9 | 原版方块的 LabPBR 材质 |
 | [Itemed arrows](https://modrinth.com/resourcepack/7ZutAWfU/version/vz0L4dTc) | 2 | 射出的箭显示成物品图标的样子 |
 | [Fresh Waystones](https://modrinth.com/resourcepack/BcyGAwlg/version/p9SyNNXU) | 3.4 | Waystones 外观 |
 | [Modded Swords x Punchy!](https://modrinth.com/resourcepack/dJ0eaUH6/version/uAIEPgpB) | 1.5.2 | 模组剑的 Punchy 握持动作 |
@@ -75,7 +78,7 @@ python3 -B verify_pack.py pack.lock.json server "$SERVER_INSTANCE"
 - Release 附带版本号的客户端 `.mrpack`、服务端 ZIP 和 Heracles 补丁 JAR，补丁的 MIT 许可证在 Release 正文。其余模组用官方下载地址。构建核对锁定的 SHA-256 和清单中已有的 SHA-512，再从实际下载的文件计算 `.mrpack` 索引所需的 SHA-1 和 SHA-512。
 - `main` 的 `latest` Release 额外提供固定文件名 `modpack-neoforge-1.21.1.mrpack`，内容与同次构建的带版本号附件完全相同。更新 Release 时清理旧整合包附件，保留旧包引用的补丁 JAR。[下载最新发布的客户端整合包](https://github.com/p33333333333333l/modpack-neoforge-1.21.1/releases/download/latest/modpack-neoforge-1.21.1.mrpack)
 - 构建从 `latest` 下载并校验 Heracles 补丁。发布时保留摘要相同的补丁附件，补丁内容有变化时使用新文件名。若误删 `latest`，先恢复 Release 及补丁 JAR，再触发构建。
-- 两端预置文件按实例根目录的相对路径放入 `overrides/client/` 或 `overrides/server/`。构建前会检查两端共用的 FTA 预设和 `promaid-common.toml`，缺失、同名目录或符号链接都会中止构建。
+- 两端预置文件按实例根目录的相对路径放入 `overrides/client/` 或 `overrides/server/`。构建前会检查两端共用的 FTA 预设、`infiniterailways-common.toml` 和 `promaid-common.toml`，缺失、同名目录或符号链接都会中止构建。
 - CurseForge CDN 优先用 `edge.forgecdn.net`。Spice of Life: Carrot Edition 的 `/files/7374/098/` 曾返回 403，改用 `edge.forgecdn.net/files/7374/98/` 可下载。
 
 ## 服务器维护
@@ -121,6 +124,11 @@ Create: Infinite Railways 0.3.1 和前置 Railways Untold 1.2.2 装在两端，�
 | `useMainLines` | false | 主干线按半径 30000 设计，缩到 8000 后一条都规划不出来。关闭后相邻车站直连。 |
 | `maxConnectDist` | 4000 | 相邻车站直连的最远距离。 |
 | `avoidStructures` | false | 开启后要逐个核对约 9 万个结构，预计 6 小时以上。 |
+| `backgroundThreads` | 4 | 扫描与寻路用 4 个后台线程，替代自动分配。 |
+
+构建时把专服配置放入客户端的 `configureddefaults/config/`。单人首次规划半径从 30,000 格降至 8,000 格，按半径平方估算，覆盖面积约为原来的 7%。这是范围变化，不代表耗时同比缩短。线路随探索分批规划，不再主动绕开非村庄结构。联机仍由专服决定线路。
+
+已有实例不会覆盖 `config/infiniterailways-common.toml`。要沿用新预设，先退出游戏，备份单人存档和原配置，再用新版包中 `configureddefaults/config/` 下的同名文件替换它。这个改动会影响该实例所有单人世界后续规划的线路，想保留旧规划规则请另建实例。
 
 - 规划在后台线程运行，结果随停服存盘，重启不用重扫。
 - 12-11 新世界首次联机后完成第一轮规划，当时站名数据有 5 条，后续探索时仍观察到规划线程。出生点周围 1,000 格半径内，新旧世界每千个完整区块分别有 115 和 119 个含轨道方块，单计 Create 轨道则是 17 和 4 个。统计含地下轨道，地表线路是否连通仍需试车。
@@ -141,6 +149,8 @@ Create: Infinite Railways 0.3.1 和前置 Railways Untold 1.2.2 装在两端，�
 12-10 移除 FurniCraft 后复查了 02:27–03:39 的日志，期间一名玩家在线约 65 分钟。日志里的 35 条 `SERVER_STALL` 都停在 `waitUntilNextTick`，每条前约 10 秒都有 Multiplayer Server Pause 的 `Saving and pausing game...`。这是唯一在线玩家打开暂停菜单后服务端按 `pauseWhenAllPlayersPaused = true` 暂停，不是卡顿。真正落后只有 03:32 一次 `Can't keep up`，落后 2.9 秒（58 tick）。之后无人在线的 10 小时里，服务端进程 CPU 约 0.3 核，DH 线程没有空转，符合首测 14③ 的空闲条件；有人在线时的内存增长还没观察。
 
 Diorama 提示改用处理器绘图时，影响的是客户端帧率。
+
+新客户端仍默认关闭 Distant Horizons 渲染。开启后，远景处理使用 2 个工作线程，减少与游戏争用 CPU，代价是远景补齐更慢。已有实例可退出游戏后，在 `config/DistantHorizons.toml` 的 `[common.multiThreading]` 下把 `numberOfThreads` 改为 `2`，记下原值以便恢复。对照测试时保持光影、视距和路线相同，开启远景后比较帧时间尖峰和远景补齐耗时；只有尖峰减少且未出现持续空洞才算通过。
 
 12-10 线程转储显示，玩家进服后 Country Roads 的 `CountryRoads-scan` 线程会长时间占满 CPU。它为规划道路反复计算村庄和结构位置，每次都调用 FTA 的地形计算，结果不跨会话保存，每次进服都重算。扫描线程数默认是 CPU 核心数的一半，可用 `-Dcountryroads.scanThreads` 调整。
 
@@ -164,9 +174,15 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 
 | 项目 | 决定 | 依据 |
 |---|---|---|
+| Sable: MaidRagdoll 2.3.3-beta-hotfix、RagdollLib 1.6-beta | 12-12 已移除 | 不再使用女仆布娃娃效果。其余模组未声明依赖这两个项目，保留 Sable、车万女仆和 `tlm_sablecompat`。 |
 | Create Ultra 2.8 | 客户端默认启用 | 发行支持 1.21.1，已有的 Create、Iris 与 Colorwheel 满足渲染要求。2.8 修正工业铁窗和飞行器贴图错位。采用 LabPBR，飞行器和机械材质待实测。[发行说明](https://modrinth.com/resourcepack/create-ultra-pbr/version/JYLtWbwN) |
-| UltimaCraft PBR 1.9 | 暂不装 | 贴图按 UltimaCraft 主包绘制。和 Stay True 叠加时，多处法线或高光会套在不同的底图上。1.9 支持 1.21.1，附带的 OptiFine 专用材质不会由 Iris 加载。[项目说明](https://modrinth.com/resourcepack/ultimacraft-pbr) |
+| [Vanilla Ultra 0.9](https://modrinth.com/resourcepack/vanilla-ultra-pbr/version/khI6BGOg) | 客户端默认启用 | Vanilla Ultra 支持 1.21.1，主要沿用原版底图，针对 Complementary 的 LabPBR 制作，可关闭 POM。方块法线和高光贴图中 2,211 张为 32×32。与 Create Ultra 2.8 有 10 张同名但内容不同的铜块和红石火把贴图，由上方的 Create Ultra 覆盖。项目页未列公开问题追踪器。 |
+| [SPBR Legacy 261207](https://modrinth.com/resourcepack/spbr/version/btgV0mwV) | 低分辨率备选，未启用 | 支持 1.21.1 和 LabPBR，1,973 张方块法线和高光贴图中 1,957 张宽 16 像素，但另有灯笼和药水模型与现有包重叠。社区曾在 1.21.1、Iris 1.8.1 下报告[下界岩视差异常](https://github.com/ShulkerSakura/SPBR/issues/15)，该问题已关闭，本包关闭 POM，未实机复现。 |
+| UltimaCraft PBR 1.9 | 暂不装 | 贴图按 UltimaCraft 主包绘制。和 Vanilla Ultra 叠加时，多处法线或高光会套在不同的底图上。1.9 支持 1.21.1，附带的 OptiFine 专用材质不会由 Iris 加载。[项目说明](https://modrinth.com/resourcepack/ultimacraft-pbr) |
 | Super Powers 1.72.1 | 12-11 移除 | 用户决定，已移出双端清单、内测服和收藏，并删除配套的 `kubejs/data` 命令回显规避脚本。 |
+| WebDisplaysTogether 1.08 + MCEF 2.1.6-1.21.1 | 12-11 暂不装 | 用户决定，改查替代方案。NeoForge 1.21.1 1.08 存在客户端启动崩溃（`OverlayMixin` 找不到 `Gui.screenWidth`）和放置键盘崩溃，公开问题 [#3](https://github.com/He-Horatio/WebDisplaysTogether/issues/3) 未修；专服需手动部署 `mods/mcef-libraries`、Xvfb 及系统库，并由服务端运行无头 Chromium 与 FFmpeg 软编码推流，负载高且无 macOS 编解码构建；另有无头服务端渲染进程崩溃白屏报告（[#1](https://github.com/He-Horatio/WebDisplaysTogether/issues/1)）。均未在收藏中。 |
+| WaterFrames 3.0.0-alpha.2 + WATERMeDIA 3.0.4 + WATERMeDIA: Binaries 3.0.4 | 12-11 已收藏待正式版 | 多人看视频首选替代方案，已加入 Axolotl 收藏夹（主模组归 `Neoforge 1.21.1`，两项前置归 `lib`），等 WaterFrames 3.0 正式版再联测。双端装 WaterFrames 与 WATERMeDIA（专服仅跑轻量同步时钟，默认关闭文件服务器），仅客户端装 Binaries（约 152.5 MB，内置 FFmpeg 9.0.3，不再需要 VLC 或 CreativeCore，支持 Win/Linux x64 & ARM64/macOS）。原生支持 B 站（无 Cookie 480p，填 Cookie 最高 1080p/8K）、YouTube（按需下载校验 `yt-dlp`）、Twitch/Kick/直链与直播流；3.0.0-alpha.1 已修 Create 动态结构崩溃（[#294](https://github.com/SrRapero720/waterframes/issues/294)），3.0.0-alpha.2 补了 Sable 立体声兼容。风险：WaterFrames 3.0 仍为 alpha，NeoForge 1.21.1 有 3.x 无声（[#315](https://github.com/SrRapero720/waterframes/issues/315)）和空播放列表加链接崩溃（[#307](https://github.com/SrRapero720/waterframes/issues/307)）未关闭；与默认光影 Complementary Unbound r5.10.1 的显色/过曝及 Create/Sable 联动待实测。2.1.23 正式版依赖旧版 WATERMeDIA 2.1.x 与系统 VLC（Linux 沙盒不兼容、Windows D3D11VA 硬解易静默闪退、Create 列车装电视崩存档），不建议选。 |
+| Block Cinema 0.3.0 / WebDisplays 1.21.1 社区移植 | 12-11 不推荐 | 多人看视频备选调研，未在收藏中。Block Cinema 0.3.0（仅 CurseForge、ARR 闭源，发布约 1 个月）支持 YouTube/Twitch/自建 Jellyfin/直链实时同步且专服免装 MCEF，但不支持 B 站且客户端仍依赖 MCEF 2.1.6。WebDisplays Fork 2.6.0（要求非官方 MCEF 2.2.0）与 WebDisplays REMASTER 2.1.0 无真正的多人进度同步；WebDisplay Improved 4.0.0 网页播放仅支持 Windows 64 位。 |
 | Raise Sound Limit Simplified 1.1.18（客户端） | 按需联测 | NeoForge 1.21.1 无外置硬前置。提高并发声源上限，并把部分声音处理移出渲染线程。1.1.17 修过声音重载线程问题，1.1.18 调整了并发数据结构。社区曾报告 NeoForge 1.21.1 正常退出时崩溃（[#29](https://github.com/RelativityMC/raise-sound-limit-simplified/issues/29)）。只有密集音效下出现掉音或帧时间尖峰时再单独测，检查连续重载资源、退出游戏和女仆自定义语音。 |
 | Dynamic Surroundings 0.4.9（OreCruncher，客户端） | 可选氛围模组 | 有 NeoForge 1.21.1 构建，无外置硬前置。环境音与 Ambient Environment 有重叠，脚步与 Presence Footsteps 有重叠。社区曾报告与本包同版本 Sable 2.0.6 的机械结构碰撞时卡顿（[#185](https://github.com/OreCruncher/DynamicSurroundingsFabric/issues/185)），作者称修复已随 0.4.7 发布，0.4.9 又限制了密集声源的空间计算。若试装，先用 Low 预设，关闭重复的环境音和脚步模块，并关闭 Enhanced Sound Processing 来隔离女仆语音测试，再以 Sable 碰撞场景比较帧时间。尚未在本包实测。 |
 | YuelingsPack 1.1（汉化资源包） | 不装 | 59 MB 中大部分是所属整合包的菜单背景图，对本包有用的只有 Create: Things and Misc 的译文。这部分改为合并 Miracles-Journey-I18N 的译文并自行补译，放进补充汉化包。 |
@@ -208,7 +224,7 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 | Hopo Better Underwater Ruins 1.2.1b（双端） | 已装 | 新增 4 组水下遗迹，沉船间距从 24/4 改为 35/26，分布扩至海滩和河流。与现有文件无覆盖冲突。FTA 隔离服启停和重启无新增 `ERROR`，能定位水下城市、小遗迹和化石。对照中最近的沉船从 376 格变为 1,903 格。只影响新区块。 |
 | Better Chorus Trees 1.1.0.0（双端） | 已装 | 替换 `minecraft:blocks/chorus_flower`，砍茎会掉紫颂花。无同表覆盖，与 Hopo 水下遗迹通过 FTA 隔离服启停测试。 |
 | Fresh Animations 1.11.2 + Extensions 1.10.2 | 12-09 不装 | 用户决定，已移出收藏。要加 EMF 3.3.16 和 ETF 7.2.9（仅客户端）。EMF 有两个和本包相关的未关闭问题：玩家站在 Sable 物理结构上进入视距时动作冻结（[#552](https://github.com/Traben-0/Entity_Model_Features/issues/552)，最新 Sable 仍复现，触发条件是 Player Extensions），Create 仓库管理员帽子错位（[#541](https://github.com/Traben-0/Entity_Model_Features/issues/541)）。 |
-| 3D Skin Layers 1.11.4（仅客户端） | 12-09 装上 | 替代 Fresh Animations，让玩家皮肤外层立体化，不需要 EMF。3D Skin Layers 有一个和 Sable 相关的未关闭问题：Sable Ragdolls 布娃娃状态下外层显示异常（[#330](https://github.com/tr7zw/3d-Skin-Layers/issues/330)），本包没装玩家布娃娃，只装了女仆布娃娃。Sable 的多个崩溃报告里出现 3D Skin Layers，但都不是它引起的。 |
+| 3D Skin Layers 1.11.4（仅客户端） | 12-09 装上 | 替代 Fresh Animations，让玩家皮肤外层立体化，不需要 EMF。3D Skin Layers 有一个和 Sable 相关的未关闭问题：Sable Ragdolls 布娃娃状态下外层显示异常（[#330](https://github.com/tr7zw/3d-Skin-Layers/issues/330)），本包未安装该玩家布娃娃模组。Sable 的多个崩溃报告里出现 3D Skin Layers，但都不是它引起的。 |
 | Wavey Capes 1.11.3 | 12-09 移除 | 用户决定，已移出收藏。 |
 | Default Options 21.1.8（仅客户端） | 移除 | 用户反馈主菜单崩溃，日志有 NVIDIA Xid 31，时间与首次启用光影和 128x 材质重合，模组是否为主因未单独验证。已移除预置和收藏，Balm 留给 Waystones。 |
 | Analog Audio 0.1.6（内嵌 AnalogLib 0.1.1、LampLib 0.1.0） | 双端移除 | 用户决定，已移出收藏。无其他模组依赖这两个库。内测服重启仅记录缺失，旧世界中该模组的方块和物品会消失。 |
@@ -218,7 +234,6 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 | Modefite 1.0.1+1.21.1（仅客户端） | 12-10 待定 | 把 1.21.4 的物品模型定义移植到 1.21.1，上面一半 3D 包靠它。NeoForge 原生，无前置，GPL-3.0；NeoForge 1.21.1 只有 2026-05-12 这一版，5 个客户端 Mixin，其中一个改手持物品渲染，和 Punchy 改同一处。公开问题里没有 NeoForge 1.21.1 的崩溃；作者提示部分包自带的核心着色器会让资源重载失败。 |
 | Don't Punch My TACZ 0.5.3-beta.1 | 不装 | 自动把 Create 土豆加农炮、伸缩手、建造之杖等加进 Punchy 黑名单，beta 版。先实测这几样物品，出问题再在 Punchy（F8）里手动拉黑。 |
 | Immersive Interfaces 0.8（[Modrinth](https://modrinth.com/resourcepack/3sV1gvyJ)，仅客户端） | 12-10 不装 | 用户决定，已移出收藏。0.8 是最后一个标 1.21.1 的版本，格式 15–97。重绘原版界面，模组界面不变，和 Mandala's GUI 不装的理由相同。它改写 `rendertype_text` 等核心着色器，并用 `zh_cn.json` 把箱子等容器标题换成私用区字形来画插图。GitHub 有 50 多个未关闭问题，其中 1.21.1 NeoForge 上容器里堆叠数字被物品图标挡住（[#95](https://github.com/Shrimpsnail/Immersive-Interfaces/issues/95)），箱子界面和其他模组冲突时错乱（[#96](https://github.com/Shrimpsnail/Immersive-Interfaces/issues/96)），开光影时文字出现条纹（[#85](https://github.com/Shrimpsnail/Immersive-Interfaces/issues/85)）。与现有包只有 Hyper Punchy 的外语文件和图集文件重叠，图集会合并。都是社区反馈，未实机复现。 |
-| Stay True（[CurseForge](https://www.curseforge.com/minecraft/texture-packs/stay-true)，仅客户端） | 12-10 装 `Stay_True_1.21.zip` | 用户决定，排在模组自带包之上、其他资源包之下，Punchy 和 3D 包可覆盖它。还替换了草和树叶的群系颜色图（`colormap/grass.png`、`foliage.png`）。原版风格的方块材质，作者未出 1.21.1 专版，`Stay_True_1.21.zip` 的格式 34 适用于 1.21.1。改 141 个原版方块状态（随机朝向和变体），与现有资源包无重叠。包里 1,422 个连接纹理文件需要 OptiFine 或 Continuity，本包没有这两者，会被忽略，基础材质不受影响。CurseForge 没有公开 issue 区。 |
 | Slightly Improved Font 1.1.6（[CurseForge](https://www.curseforge.com/minecraft/texture-packs/slightly-improved-font)，仅客户端） | 12-10 不装 | 用户决定，已移出收藏。latvian.dev 制作。只替换 5 张字体贴图（英文、带重音字母、非拉丁欧洲文字、灾厄村民字母、附魔文字），格式 15–9999。中文字形不变，中英混排时英文会换成新字形。与现有资源包和模组无文件重叠。 |
 | Better Lanterns、Ray's 3D Rails / Ladders 等 3D 资源包 | 未装 | Pixlli 已移除，可重新评估这些包。3D Crops 仍使用 1.21.4 格式，Better 3D Beds 仍需要 EMF。 |
 | Fancy Block Particles Renewed 21.1.6.0 | 12-09 暂缓 | NeoForge 上有方块变黑（[#54](https://github.com/Hantonik/FancyBlockParticles/issues/54)）和渲染不安全导致崩溃（[#74](https://github.com/Hantonik/FancyBlockParticles/issues/74)）的未关闭报告，Sable 本身也改粒子。 |
@@ -234,10 +249,24 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 
 ### 功能与资源重叠
 
+12-12 静态核对：锁定清单 261 个文件的 SHA-256 各不相同。本机客户端 241 个 JAR 和 18 个外置包通过校验。Ponderer 和 PondererLib 虽来自同一项目，但前者明确要求后者 ≥ 0.1.2。Heracles 官方版与补丁版分端使用。
+
 Quark 能覆盖实际需求且体验更好时，优先移除独立模组。只重叠部分功能时，先核对移除后会失去什么。
 
 - **收割**：使用 Quark 的 `Simple Harvest` 和 `Hoe Harvesting`，普通锄和高级锄半径分别为 2 和 3。不再提供 Harvest Sweep 的条带收割、背包补种和甘蔗收割功能。单人和联机分别用空手和锄头右键成熟小麦，检查收割范围、掉落、补种和耐久是否正常，另测模组作物。
 - **物品提示**：新客户端预设由 Quark 显示食物和燃料信息。已有实例退出游戏，在 `config/appleskin-client.toml` 的 `[client]` 下把 `showFoodValuesInTooltip` 和 `showFoodValuesInTooltipAlways` 改为 `false`，在 `config/better-advanced-tooltips-client.toml` 中把 `fuel_tooltip` 改为 `false`。悬停食物和煤炭，开关 F3+H 检查食物、燃料提示各显示一次，手持食物时饥饿条仍有预览，高级提示仍能显示标签和组件。
+
+- **重复打包**：Kaleidoscope Lib 1.3.0 内嵌的 Resourceful Config 3.0.11 与双端独立 JAR 的 SHA-256 完全一致。客户端日志显示只选用了独立版。若精简，先在隔离实例移出独立版，确认两端仍加载 3.0.11、三个 Overhaul 模组依赖满足且能联机。Gliders、KubeJS、Fragmentum 分别内嵌 Player Animator、Better Advanced Tooltips、YACL，与独立文件版本或内容不同，日志也显示选用了独立版。
+- **汉化**：排除以 `_` 开头的键后，补充汉化与本机 I18n 有 127 个同名键，63 个译文不同。Waystones 材质包的 144 个中文键在 I18n 中都有，136 个译文不同，按预设 I18n 优先；移除材质包也会失去其模型和贴图。机械动力附属汉化与钠汉化共用 88 个键，预设优先用钠汉化。
+- **外置资源包**：按 1.21.1 对照 14 个锁定资源包与本机 I18n，除语言文件外，Punchy Swimming Fix 和 Fresh End Crystal 共用 `assets/minecraft/punchy/compat/tuning_template.json`。Punchy 3.2b 的 `PunchyTuningConfig` 会读取多层配置并合并，游泳包未定义 `minecraft:end_crystal`。同开后待实测空手游泳和手持末影水晶，两种动作都正常才算通过。Vanilla Ultra 与 Create Ultra 重叠的 10 张贴图以 Create Ultra 为准。
+- **数据包**：本机和标准服务端的 FTA 预设哈希相同，分别用于单人和专服。其余三个外置包分别生成高塔、熊猫神殿和废弃传送门，需要手动启用。四包之间的 `data/` 文件没有同路径项；与客户端 JAR 根目录数据相比，仅 Hopo Better Ruined Portals 和 Lootr、Quark 共用 `minecraft:guarded_by_piglins` 方块标签，三方均追加条目，不替换整表。
+- **死亡与附魔**：Ghost 和 PlayerRevive 都监听死亡事件，待联测倒地、救援和最终死亡，确认掉落只结算一次。Jade Enchantment Table Info 看附魔台信息，Enchantment Descriptions 解释附魔效果，提示对象不同。
+- **远景**：Distant Horizons 3.4.1 处理远景地形，Separate Sable Render Distance 2.1.1-beta 延长 Sable 物理结构的显示距离。两者都带 `assets/distanthorizons/shaders/apply/blaze/frag.fsh`，内容不同。客户端日志确认后者已加载，未确认实际使用哪一份着色器。开启远景后，待检查飞行器跨越原版视距时是否消失或闪烁。
+- **结构**：Towers of the Wild、Formations 和 Explorify 都有塔；Hopo、Aquamirae 和 Moog's Ocean Structures 都增加海上探索内容。主题相似不表示建筑相同。BOSA 和 Aquamirae 则确实同名定义了 `pirate_outpost` 和 `pirate_shelter` 两个结构集。若 BOSA 的版本生效，间距分别固定为 18 和 30 个区块，并混入 BOSA 变体。待在隔离世界核对生效的结构集和间距，再调生成密度。
+- **配方**：本机模组和外置数据包根目录下的 6,501 份 `data/*/recipe/` JSON 没有重复 ID。按完整 JSON 内容比对，Archeological 的蓝色与紫色水生石岩画配方相同。待用 REI 对照输入和产物。两个酒馆系列模组都能合成蓝色吊灯，但一个用锁链和灵魂灯笼，另一个用黄色吊灯和蓝色染料。
+- **手臂动画**：12-12 客户端日志中，抽查的 204 条 `Duplicate client extensions registration` 新旧对象标识相同，都是 `cocktail_decor` 自身的 `DecorArmAnimation`，没有证据表明是两个模组争用。待重连后检查手持蜂蜜瓶等物品的动作。
+- **改键界面**：Controlling 和 Raw's Visual Keybinder 都能筛选按键、标出冲突，前者扩展原版列表，后者另有键盘布局和预设。若只用可视化界面，可先单独停用 Controlling，复测搜索、冲突提示和重启后改键是否保留。
+- **任务与按键**：本机 `options.txt` 将 Starfield 的任务日志、Heracles 任务和 Diorama 路点都绑定到 `U`。两个任务入口不代表任务内容相同。待进世界按 `U` 检查实际响应，再分别改键确认三个界面能独立打开。
 
 ### 已装但有风险
 
@@ -248,17 +277,16 @@ Quark 能覆盖实际需求且体验更好时，优先移除独立模组。只�
 | Spider Overhaul 0.1.0 | 声明 Minecraft `[1.21]`，能加载，内容待确认。 |
 | More Fossils 3.0.1（双端） | 注入世界生成，与 FTA 的兼容待确认。 |
 | Village Spawn Point 6.1 | 有历史卡顿报告 [#3876](https://github.com/Serilum/.issue-tracker/issues/3876)。 |
-| Sable: MaidRagdoll 2.3.3-beta-hotfix + RagdollLib 1.6-beta | 和 tlm_sablecompat 都改女仆实体，beta 两天三版。RagdollLib 的 Jade 插件在专服报一条加载客户端类的错误，不影响运行。 |
 | Bigger Better Statue 1.0.0 | 引用客户端渲染类的 Mixin 放在通用段，专服放雕像时可能报 invalid dist。 |
 | Liubai 1.0.3（仅客户端） | 剔除实体、方块实体和粒子渲染，要和 Create、Sodium、Iris 一起看画面。 |
 | Punchy! 3.2b + Better Combat Punchy Fix 1.0.1（仅客户端） | 闭源，只在 Discord 收问题，已有 3.2c（12-08，只写了"常规修复"）。待看与 Vintage Animations、Spyglass Improvements 同屏时手部动作是否冲突；Create 的土豆加农炮、伸缩手、建造之杖手持时是否错位；Better Combat 武器的攻击动作由谁接管。不要装 Hold My Items，Punchy 会报冲突。 |
 
 ## 已知问题与补丁
 
-- **容器整理按钮重叠**。Tidy Pockets 1.3.0 的整理按钮与 Quark 4.1-489 重叠，已从客户端清单移除，容器整理统一使用 Quark。已有实例退出游戏后，从 `mods/` 移出 `tidypockets-1.3.0-1.21.1-neoforge.jar`。如果曾关闭 Quark 的容器整理，在 `config/quark-common.toml` 的 `[management.inventory_sorting]` 中将 `"Enable Chests"` 改回 `true`。
-- **玩家手种金合欢树苗后立即掉落（待复现）**：现场 F3 截图显示地块是 `minecraft:grass_block`，且属于 `#minecraft:dirt`，符合原版树苗的土壤条件。待在原地重试，并在新放的原版草方块和泥土上手种同一种树苗，确认问题是否仍可复现及是否只出现在原地。
-- **Heracles 2.0.3**（Odyssey Quests）官方客户端在同步任务时因 `Heracles.getRegistryAccess` 空指针断开。上游修复尚未发布。客户端用补丁版，只把 `HeraclesNeoForgeClient.class` 换为上游修复，专服仍用官方版。新版发布后换回官方版。[#292](https://github.com/terrarium-earth/Heracles/issues/292) · [上游提交 0f71ee8](https://github.com/terrarium-earth/Heracles/commit/0f71ee807a8e6fd1189a90085b0ff13995dc99bb)
 - **打开藏宝图后客户端闪退**。12-12 两份崩溃报告均显示，客户端处理 `ClientboundMapItemDataPacket` 时，Civillis 2.0.1 的 `CivilMapMoonlightClientMixin` 加载 `CustomMapData$Type` 失败。Target Dummy Dependency Fix 1.5 的兼容桩注册了 `moonlight` 模组 ID，导致 Civillis 启用了需要真实 Moonlight 地图 API 的联动。服务端和锁定清单已移除训练假人与兼容补丁。已有客户端退出游戏后，把 `dummmmmmy-1.21-2.1.2-neoforge.jar` 和 `target_dummy_dependency_fix-1.21.1-neoforge-1.5.jar` 移出 `mods/`。联测需确认已有玩家可重连、普通地图和藏宝图可以显示，两名玩家同时在线时保持连接。
+- **容器整理按钮重叠**。Tidy Pockets 1.3.0 的整理按钮与 Quark 4.1-489 重叠，已从客户端清单移除，容器整理统一使用 Quark。已有实例退出游戏后，从 `mods/` 移出 `tidypockets-1.3.0-1.21.1-neoforge.jar`。如果曾关闭 Quark 的容器整理，在 `config/quark-common.toml` 的 `[management.inventory_sorting]` 中将 `"Enable Chests"` 改回 `true`。
+- **多种树苗手种后掉落（玩家反馈，根因待确认）**。旧世界的现场截图确认金合欢树苗种在原版草方块上。12-12 核对了内测服全部 201 个锁定 JAR 的 SHA-256，另有已记录的 BlueMap。相同服务端模组配装的隔离平坦世界里，命令放置的金合欢、橡树和白桦树苗均经受住相邻方块更新。用模拟玩家调用物品放置时，三种树苗都消耗了一个物品并成功放在草方块上，约两秒后仍在原地。这个测试覆盖服务端的物品放置，普通玩家的完整右键流程和当前世界的复现位置待验证。首测时用主手在复现点和附近新铺的原版草方块各种一次，记录维度、坐标、物品消耗和掉落情况。
+- **Heracles 2.0.3**（Odyssey Quests）官方客户端在同步任务时因 `Heracles.getRegistryAccess` 空指针断开。上游修复尚未发布。客户端用补丁版，只把 `HeraclesNeoForgeClient.class` 换为上游修复，专服仍用官方版。新版发布后换回官方版。[#292](https://github.com/terrarium-earth/Heracles/issues/292) · [上游提交 0f71ee8](https://github.com/terrarium-earth/Heracles/commit/0f71ee807a8e6fd1189a90085b0ff13995dc99bb)
 - **Modded Swords x Punchy! 1.5.2**：包内 `vtaw_Longswords.json` 的大写字母不符合资源路径要求。客户端日志已确认这条兼容定义被跳过。保留锁定的原版 ZIP，其他剑的握持动作按首测清单确认。
 - **BluemapCreateEntityAddon 1.3.0-5.7** 把整段弯轨或坡轨画在起点高清瓦片，起点离开加载范围后整段消失，调高 `hires-slider-default` 无效。内测服用 `createentityaddon-1.3.0-5.7-tileclip2.jar` 按瓦片分画。本地 225 块瓦片渲染耗时 25.8 秒（原版 25.7 秒），近景和斜视角均能看到完整双线。换 JAR 后重启专服，再用 `bluemap force-update <地图 ID>` 重画瓦片。修复已提交上游 [PR #16](https://github.com/BeneHenke/BluemapCreateEntityAddon/pull/16)（基于 1.4.0 分支重写，待合并），上游发布后换回官方版。[#15](https://github.com/BeneHenke/BluemapCreateEntityAddon/issues/15)
 - **Create Stuff 'N Additions 2.1.5a** 默认禁用踏云附魔效果。服务端预置 `config/create-stuff-additions.toml` 已设 `enableAboveCloudEnchant=true`，修改后要重启，服务器会同步配置。
@@ -287,7 +315,7 @@ Quark 能覆盖实际需求且体验更好时，优先移除独立模组。只�
 下列事项待玩家验证。专服启停按[服务器维护](#服务器维护)验收，已有的隔离服结果见[安装](#安装)和[选装取舍](#选装取舍)。
 
 1. **卡顿。** 沿曾触发卡顿的路线走进 1,000 至 2,000 格的新覆盖区，确认无 `Can't keep up` 或看门狗报告。离开 2,000 格预生成方块后的新区块另测。
-2. **铁路**：出生点附近的车站和轨道完整，斜向石桥不缺件，初始列车能开到相邻车站。
+2. **铁路**：新实例首次启动后核对上表配置。用新旧预设在同一台机器上分别新建同种子的单人 FTA 世界，比较首次规划耗时和期间的卡顿次数，确认规划更快、卡顿不增加。检查出生点附近的车站和轨道完整，斜向石桥不缺件，初始列车能开到相邻车站。
 3. **两人联测** 检查 Waystones 能否按权限传送，以及保存后重连是否正常。
 4. **地图和配方**：Diorama 能新建并显示路点；REI 能找到原版箱子配方，材料齐全时能填入工作台。
 5. **客户端外观**：逐个启用资源包和 Complementary Unbound 光影，光影设置的菜单、选项和悬停说明都显示中文；Spyglass Improvements 的缩放、遮罩、`Z` 键和设置界面；SelectiveBounds 的边界显示；Punchy 与 Better Combat、Vintage Animations、望远镜同用时动作不重复、不错位。3D Skin Layers 开着光影时不闪烁、不穿模；ItemPhysic 的掉落物在 Sable 飞行器甲板上、水流里和 Create 传送带旁表现正常，水流仍能把物品冲进收集口。
@@ -295,12 +323,13 @@ Quark 能覆盖实际需求且体验更好时，优先移除独立模组。只�
 7. **数据包**：在单人 FTA 世界导入 Towers Regular、Hopo Better Ruined Portals、Panda Temple，确认重开后仍启用，并能用 `/locate` 定位三类结构。隔离服另补测废弃传送门定位。
 8. **死亡流程**：Ghost 1.4.0 和 PlayerRevive 2.1.3 都监听 `LivingDeathEvent`。验证图腾和倒地的触发顺序、救援过程，死亡掉落只结算一次。
 9. **村庄选址**：`/locate structure` 找出生点附近的村庄，确认没建在陡坡上、没被农田的水淹。
-10. **[已装但有风险](#已装但有风险)** 表里各项。
-11. **女仆和其他新装模组**：女仆在 Sable 物理结构上被推、坠落、死亡时布娃娃正常；用凿子做放大雕像，专服不报 invalid dist；Liubai 在 Create 机器和烟花附近画面不缺块；Stronger Farmland 的耕地被踩不退化；MoreMaidTask、Maid Function Extension 可用（后者要在 TLM 配置里开启函数调用）。
+10. **兼容性**：检查[功能与资源重叠](#功能与资源重叠)中的待测组合和[已装但有风险](#已装但有风险)表里各项。
+11. **女仆和其他新装模组**：进服后让女仆跟随玩家登上和离开 Sable 飞行器，确认移动正常、无闪退；用凿子做放大雕像，专服不报 invalid dist；Liubai 在 Create 机器和烟花附近画面不缺块；Stronger Farmland 的耕地被踩不退化；MoreMaidTask、Maid Function Extension 可用（后者要在 TLM 配置里开启函数调用）。
 12. **单人完整度**：新实例创建单人世界，拖入 4 个数据包（含 FTA 预设），确认能进入世界、地形与内测服一致（岛屿和 576 格高度）、Moog's 结构和水下遗迹能 `/locate`、退出重进不报错；同一客户端再进内测服无注册表不一致提示。
 13. **默认资源包**：用新构建的 `.mrpack` 新建一个实例，首次进主菜单时「选项 → 资源包」里已按预设顺序启用全部资源包，语言为简体中文，最大帧率为无限制，视场角为 100、界面尺寸为 5，多人游戏列表里有国内和海外两条丸子星线路，Explorer's Compass 结构汉化和 Punchy Swimming Fix 标为不兼容但仍启用；Punchy 资源包同开时游泳、末影水晶、灯笼、药水、风弹动作都正常；改几项视频设置和按键后用启动器更新同一实例，确认 `options.txt` 没有被预设覆盖。
 14. **Distant Horizons**：①用当前客户端清单（含 Colorwheel）开 Complementary Unbound 进世界，开关光影 3 次并切换维度，不出现 `DhApi$Delayed.configs` 报错，远景连续无大洞；②在 FTA 世界选 20 个点比较远景高度和走到该处的实际高度，90% 的点误差不超过 4 格；③专服两人进出后观察 30 分钟，DH 线程在全员退出 5 分钟后低于 1 核，否则改 `generation.plan DISABLED`，游玩 2 小时内存不持续上涨；④飞行器在 256 格外不被远景吞没，Chunky 预生成和 DH 生成先后运行都不崩，BlueMap 不缺块，用公开线路首次进服时远景能在合理时间内加载。
 15. **女仆自定义语音**：更新客户端并进服后，为女仆选 `felyne_cat`，互动确认播放猫叫。2026-12-10 用户在 `034a0f3` 客户端确认已生效。
-16. **补充汉化包**：语言为简体中文时进内测服，接受资源包提示后，「选项 → 资源包」顶部出现「整合包补充汉化」；Archeological、Hexalia、Punchy、Create: Things and Misc 的物品名和提示显示中文，原有 I18n 译文不变；拒绝提示也能进服。
+16. **补充汉化包**：语言为简体中文时进内测服，接受资源包提示后，「选项 → 资源包」顶部出现「整合包补充汉化」；Archeological、Hexalia、Punchy、Create: Things and Misc 的物品名和提示显示中文。对照接受和拒绝两种情况，确认 `block.create_things_and_misc.card_reader_on` 按优先级显示补充包的「读卡器」或 I18n 的「激活的读卡器」，拒绝提示也能进服。
 17. **容器整理**。在单人世界和联机服分别打开单箱和双箱，确认整理按钮悬停时只显示 Quark 的「整理容器」，点击后箱内物品正常排序。用新构建的 `.mrpack` 新建实例，首次启动后在「选项 → 按键」里确认「整理容器物品栏」和「整理玩家物品栏」已是鼠标中键，打开容器按中键能排序，世界里中键仍是选取方块；再用已有实例启动一次，确认预设不改写玩家保存过的键位。
 18. **Create Ultra**。新导入实例首次启动后确认 Create Ultra 已启用且光影使用 LabPBR。进入世界观察铜外壳、工业铁窗、传动轴与运行中的 Sable 飞行器，对比关闭资源包前后的反光和帧时间，确认无缺失贴图和异常闪烁。
+    - **Vanilla Ultra**：确认资源包列表中 Create Ultra 位于 Vanilla Ultra 上方。保持 LabPBR 开启、POM 关闭，在同一时段、同一路线预热后对比开关 Vanilla Ultra 的帧时间和显存。木板、石材、铜块和红石火把的反光与纹理应对齐，无闪烁或明显卡顿增加。

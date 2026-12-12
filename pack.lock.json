@@ -1938,42 +1938,6 @@
   },
   {
    "side": "both",
-   "path": "mods/sablemaidragdoll-2.3.3-beta-hotfix.jar",
-   "sha256": "076d3d71b94764a3a648309a0e87719f4e7c7fc2df5075de149d17e604a31ed2",
-   "version": "2.3.3-beta-hotfix",
-   "source": {
-    "provider": "modrinth",
-    "project_id": "r5FiA2D0",
-    "version_id": "jxX8sVoS",
-    "url": "https://cdn.modrinth.com/data/r5FiA2D0/versions/jxX8sVoS/sablemaidragdoll-2.3.3-beta-hotfix.jar",
-    "release_url": "https://modrinth.com/mod/r5FiA2D0/version/jxX8sVoS",
-    "sha512": "4c731053ecda79098d7ae3e71d132b4c0d5e416c7dd3c1c470689ff0d78fd9d0c8602def90e237c4f75603b36cbafa3897bd71e0b259a177f71b24ca245e549b",
-    "official_hashes_verified": [
-     "sha1",
-     "sha512"
-    ]
-   }
-  },
-  {
-   "side": "both",
-   "path": "mods/sableragdolllib-1.6-beta.jar",
-   "sha256": "003da3822eada555a677bfb3e94fa5833d0b9a3c26f22c2d80f07e04cec65a39",
-   "version": "1.6-beta",
-   "source": {
-    "provider": "modrinth",
-    "project_id": "laaQDxZz",
-    "version_id": "pRVWhM2N",
-    "url": "https://cdn.modrinth.com/data/laaQDxZz/versions/pRVWhM2N/sableragdolllib-1.6-beta.jar",
-    "release_url": "https://modrinth.com/mod/laaQDxZz/version/pRVWhM2N",
-    "sha512": "661379b4eeeed17ac29068d4cda3e437a14d7a40b303ddee83e4c825c9ffdb76992cfa407e930111f51cec9acec4ec7b2e1c549cd2ebcadd3aa692079b652177",
-    "official_hashes_verified": [
-     "sha1",
-     "sha512"
-    ]
-   }
-  },
-  {
-   "side": "both",
    "path": "mods/spyglass_improvements-1.5.7+mc1.21+neoforge.jar",
    "sha256": "2f078a00115c23d22c791b526ca939c5b57cc022eebb0371d91b0bb12ee9dd5c",
    "version": "1.5.7+mc1.21+neoforge",
@@ -4219,16 +4183,20 @@
   },
   {
    "side": "client",
-   "path": "resourcepacks/Stay_True_1.21.zip",
-   "sha256": "4ba60e5e757d90386f94a37964fef50b1d02bc4987d8cbeb77f47c0f1eeadf4c",
-   "version": "1.21",
+   "path": "resourcepacks/Vanilla_Ultra_0.9.zip",
+   "sha256": "be7e42498623272d4034707542a6d3a50da1a7ddda4a24cd5c5e83d3963d9ff5",
+   "version": "0.9",
    "source": {
-    "provider": "curseforge",
-    "project_id": 353554,
-    "file_id": 5493450,
-    "download_url": "https://edge.forgecdn.net/files/5493/450/Stay_True_1.21.zip",
-    "sha512": "bfb70d2c05ed1021801a168de3abbe271c4af391e2aef7c59936569b448eb004027b12fd595c69ca50547c76bcf6ca7246e73fa97c0ac20f5b9cb09e644b4503",
-    "official_hashes_verified": []
+    "provider": "modrinth",
+    "project_id": "ZIrjFidN",
+    "version_id": "khI6BGOg",
+    "url": "https://cdn.modrinth.com/data/ZIrjFidN/versions/khI6BGOg/Vanilla_Ultra_0.9.zip",
+    "release_url": "https://modrinth.com/resourcepack/vanilla-ultra-pbr/version/khI6BGOg",
+    "sha512": "808a3d68565e046347e7292a9602eddc5f0303c1abbd72d5d54d5d9f026d80d1032d409cf317f707ef958d0084d9770cec65f87d3751520a2fc8a7f9571f48b8",
+    "official_hashes_verified": [
+     "sha1",
+     "sha512"
+    ]
    }
   },
   {
