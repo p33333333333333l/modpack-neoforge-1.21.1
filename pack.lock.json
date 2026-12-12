@@ -2937,7 +2937,28 @@
    }
   },
   {
-   "side": "both",
+   "side": "client",
+   "path": "mods/RoughlyEnoughItems-16.0.799-neoforge.jar",
+   "sha256": "f9ff6644aff899a6f75dd1fe583116d5fc79beb7b4186aa53aaa76ff4bd65720",
+   "version": "16.0.799+neoforge",
+   "source": {
+    "provider": "github",
+    "repository": "p33333333333333l/modpack-neoforge-1.21.1",
+    "release_tag": "latest",
+    "url": "https://github.com/p33333333333333l/modpack-neoforge-1.21.1/releases/download/latest/RoughlyEnoughItems-16.0.799-neoforge-tagfix1.jar",
+    "upstream": {
+     "provider": "modrinth",
+     "project_id": "nfn13YXA",
+     "version_id": "b8gfS9Je"
+    },
+    "patch_tool": "tools/PatchReiTags.java",
+    "sha1": "0a86433b878da2bfed79d429551e0454a0bf5183",
+    "sha512": "3ec06f54a7525f843a06357b2eb4e4e6524a3861a60a85e3b59e28212c149be08ea83bae916594961a19804d497f74c4b2e921e4207357f83e2dec10fb6dcb53",
+    "license": "licenses/REI-MIT.txt"
+   }
+  },
+  {
+   "side": "server",
    "path": "mods/RoughlyEnoughItems-16.0.799-neoforge.jar",
    "sha256": "dae9610fd6da7bbd55c7836fcce4bb25e86e7bd000d383c9caa54b506141e2ee",
    "version": "16.0.799+neoforge",

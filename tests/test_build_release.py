@@ -305,6 +305,13 @@ class BuildReleaseTests(unittest.TestCase):
                 notes = build_release.release_notes(entries, baseline, "v1", "c.mrpack", "s.zip")
             self.assertIn("<summary>Custom-Apache-2.0</summary>", notes)
             self.assertIn("Apache License", notes)
+            self.assertIn("上游补丁提交 `deadbeef`", notes)
+            entries[0]["source"]["patch_tool"] = "tools/PatchReiTags.java"
+            del entries[0]["source"]["upstream"]["patch_commit"]
+            with patch.object(build_release, "ROOT", root):
+                notes = build_release.release_notes(entries, baseline, "v1", "c.mrpack", "s.zip")
+            self.assertIn("整合包补丁 `tools/PatchReiTags.java`", notes)
+            self.assertNotIn("上游补丁提交", notes)
 
 
 if __name__ == "__main__":

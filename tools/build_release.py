@@ -188,7 +188,9 @@ def release_notes(entries, baseline, version, client_asset, server_asset):
         lines += ["", "## 随包发布的补丁版", ""]
         for entry, asset in hosted:
             upstream = entry["source"].get("upstream", {})
-            lines.append(f"- `{asset}`（{SIDE_NAMES[entry['side']]}）：上游补丁提交 `{upstream.get('patch_commit', '?')}`，"
+            tool = entry["source"].get("patch_tool")
+            origin = f"整合包补丁 `{tool}`" if tool else f"上游补丁提交 `{upstream.get('patch_commit', '?')}`"
+            lines.append(f"- `{asset}`（{SIDE_NAMES[entry['side']]}）：{origin}，"
                          "导入 `.mrpack` 时启动器会自动下载，不用手动放。上游许可证全文：")
             license_path = ROOT / entry["source"]["license"]
             license_text = license_path.read_text(encoding="utf-8").strip()
