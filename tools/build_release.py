@@ -29,6 +29,7 @@ SERVER_PRESET = "world/datapacks/reterraforged-preset-1.21.1.zip"
 CLIENT_SHARED_FROM_SERVER = (
     (SERVER_PRESET, f"datapacks/{Path(SERVER_PRESET).name}"),
     ("config/promaid-common.toml", "configureddefaults/config/promaid-common.toml"),
+    ("kubejs/server_scripts/country_roads.js", "kubejs/server_scripts/country_roads.js"),
 )
 REQUIRED_OVERRIDES = {
     "client": ("configureddefaults/config/infiniterailways-common.toml",),

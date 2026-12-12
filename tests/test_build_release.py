@@ -207,6 +207,8 @@ class BuildReleaseTests(unittest.TestCase):
                                  server.read(f"overrides/server/world/datapacks/{preset}"))
                 self.assertEqual(client.read("overrides/configureddefaults/config/promaid-common.toml"),
                                  server.read("overrides/server/config/promaid-common.toml"))
+                roads = "kubejs/server_scripts/country_roads.js"
+                self.assertEqual(client.read(f"overrides/{roads}"), server.read(f"overrides/server/{roads}"))
                 self.assertNotIn("server-resource-pack.json", server.namelist())
                 self.assertFalse(any(name.endswith("/lang/zh_cn.json") for name in server.namelist()))
                 source = root / "translations/zh_cn"

@@ -6,15 +6,19 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 
 截至 2026-12-12：
 
+- [REI 提示遮挡补丁](#已知问题与补丁)已在本机背包界面实测通过：展开原版配方书后，「压缩盒」的说明能完整显示。工作台界面待[首测](#首测清单)。
+- 新客户端的[默认按键](overrides/client/configureddefaults/options.txt)已与本机核对，167 项一致。已有实例保留玩家键位，首次启动和升级效果待[首测](#首测清单)。
+- 12-12 内测服已用全新随机种子和新版 [FTA 预设](#地形)重新开图。启动日志确认平原和草原垂直缩放均为 `0.55`。已读档核对，新出生点周围半径 2,000 格的方形区域内，63,001 个区块全部为 `full`。地表落差和洞口数量待[首测](#首测清单)。
+- 内测服已部署[道路自动补绘](#已知问题与补丁)，玩家无需更新客户端。出生点附近的石桥、村道和另外三段断路已接通，重启后游戏列表和网页地图正常。已核对存档，待[进服步行验收](#首测清单)。预生成完成不代表所有道路都已铺好，旧路仍可能错位。
+- 本地构建的客户端和专服包均包含同一份补绘脚本。官网版 `20261212-ee81e7a` 尚未包含脚本，本机未找到原客户端实例，单人世界待实测。
 - 从 `20261212-ee81e7a` 起，补充汉化随客户端更新，内测服已停止推送。官网下载包与正式附件逐字节一致，已核对 147 份译文和署名。本机已同步，重启后两条线路的游戏列表和网页地图均可访问。单人显示和进服提示待[首测](#首测清单)。
 - 本机客户端和新实例预设已用 Vanilla Ultra 0.9 替换 Stay True。已核对资源包文件和启用顺序，Create Ultra 2.8 优先。LabPBR 显示效果与帧时间待[首测](#首测清单)。
 - 双端移除 Harvest Sweep，收割、食物和燃料提示统一用 Quark。旧实例退出游戏后移出 `mods/harvestsweep-1.0.3-1.21.1-neoforge.jar`，客户端另按[物品提示说明](#功能与资源重叠)关闭重复提示。收割范围与提示显示待实测。
 - 本机客户端和内测服已移除 Sable: MaidRagdoll 及 RagdollLib。内测服已冷备并用原世界重启，游戏列表查询正常，女仆跟随登船待联测。其他旧实例请退出游戏，从 `mods/` 移出 `sablemaidragdoll-2.3.3-beta-hotfix.jar` 和 `sableragdolllib-1.6-beta.jar`。
 - 新客户端让远景处理和铁路规划后台线程自动按硬件分配；单人世界沿用专服的铁路规划范围预设，缩小首次扫描范围。已有实例保留原配置，帧时间和单人开图耗时待实测。
 - 当前锁定清单共 261 条。194 个 JAR 为双端，47 个仅客户端，2 个仅服务端（Vouch、Heracles 官方版），另有 18 个客户端外置包。客户端应有 241 个 JAR 和 18 个锁定包，标准服务端应有 196 个 JAR。游戏内项目见首测清单。[锁定清单](pack.lock.json)
-- 内测服已于 12-11 用 ReTerraForged: From the Ashes（FTA）重新开世界，全程使用收紧地表裂隙后的预设，旧世界已归档。登录需要正版验证和 Vouch 0.4.1 的本服独立密码。
+- 登录需要正版验证和 Vouch 0.4.1 的本服独立密码，换图保留原登录数据。
 - BlueMap 移出标准服务端配装，内测服在清单之外单独保留一份，网页地图 `map.p3l.me` 已恢复。BlueMap 只在区域文件保存后更新，已保存的区块才会上地图，预生成的区块和玩家新走到的区域要等保存后才陆续上地图。带 BlueMap 的这次启动没有再触发看门狗。见[已知问题与补丁](#已知问题与补丁)。
-- 保留当前世界。12-12 已把出生点周围的预生成方块扩大到 2,000 格半径，63,001 个区块全部完整。扩圈后的游玩表现待验收。见[地形](#地形)、[卡顿](#卡顿)和[首测清单](#首测清单)。
 - 12-12 因藏宝图闪退，内测服和锁定清单已移除训练假人及其兼容补丁。已有客户端更新时也需移出两个旧 JAR。重连和地图显示待联测。见[已知问题与补丁](#已知问题与补丁)。
 
 ## 安装
@@ -24,7 +28,9 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 - **客户端**用 Axolotl Launcher 或 Prism Launcher 导入 `.mrpack`，启动器会下载模组及 Heracles 补丁。部分启动器可能限制 CurseForge 下载，含此类链接的包不能上传到 Modrinth 网站。
 - **服务端**用 Python 3.8+，解压 ZIP 后运行 `python3 -B install_server.py /path/to/server`。脚本校验 NeoForge 安装器后执行，再下载并校验模组、复制配置和地形数据包。升级前先停服并备份，移出不在当前服务端清单中的 JAR。`--force` 会覆盖同名预置文件。接受 Minecraft EULA 后可加 `--accept-eula` 写入同意记录。详见 Release 说明。
 
-新实例预设启用资源包，语言为简体中文，最大帧率为无限制。为减轻帧率压力，渲染距离 10、模拟距离 8、粒子「减少」、生物群系过渡 1、关闭实体阴影、云为「快速」。视场角默认 100，界面尺寸默认 5（窗口放不下时游戏自动降到最大可用档）。默认开启高级提示框（物品提示显示物品 ID 和耐久，等同按 F3+H）。原版会把 `advancedItemTooltips` 写进每个实例的 `options.txt`，所以这项只对新实例生效，已有实例按一次 F3+H 即可。Distant Horizons 默认不渲染（「Distant Horizons 设置 → 启用渲染」可打开）。光影默认开启 Complementary Unbound，设置按维护者当前配置预置（`configureddefaults/config/iris.properties` 和 `configureddefaults/shaderpacks/ComplementaryUnbound_r5.10.1.zip.txt`）：阴影渲染距离 32，日月样式 `SUN_MOON_STYLE_DEFINE=1`，资源包支持与视差映射详见下文，其余为光影默认值。显卡吃力时可在「视频设置 → 光影包」关闭。Complementary Unbound 自带的语言文件只有英文，许可也不允许整合包改动光影包内容，所以光影设置的中文放在 `kubejs/assets/minecraft/lang/zh_cn.json`。这份译文是本整合包自己翻译的，KubeJS 会把它作为常驻资源加载，Iris 查找选项名时会优先用游戏语言表里的条目，所以不用改光影包，玩家也不用做任何操作。光影更新后运行 `python3 tools/shader_lang.py <光影包 zip>` 检查有没有缺漏或多余的键。Diorama 地图按维护者当前设置预置（`configureddefaults/diorama/config.json`）：左上角 96 像素方形小地图、锁定北向，显示指南针、坐标和生物群系，雷达显示玩家、生物和掉落物头像，死亡点、床位置和路点都会标出。多人游戏列表预置「丸子星（国内线路）」`mc.p3l.me` 和「丸子星（海外线路）」`mc-global.p3l.me`（`configureddefaults/servers.dat`）。Quark 的「整理容器物品栏」和「整理玩家物品栏」默认绑定鼠标中键（`configureddefaults/options.txt` 里的 `key_quark.keybind.sort_container` 和 `key_quark.keybind.sort_player`）。它们与原版选取方块同键，改键界面会标红，但功能不冲突：整理只在容器界面生效，世界里中键仍是选取方块。键位和上面的视频设置不同，NeoForge 在模组加载完成后会重新读取 `key_` 开头的条目，所以新实例首次启动就带上这两个绑定；已有实例的 `options.txt` 里这两行已被游戏保存为 `key.keyboard.unknown`，预设不会覆盖，需要玩家自己改键，或删掉这两行后重启。这些预设由 Configured Defaults 在实例没有对应文件时写入，`options.txt` 缺的项会补上，更新整合包不会覆盖玩家改过的设置。
+新实例预设启用资源包，语言为简体中文，最大帧率为无限制。为减轻帧率压力，渲染距离 10、模拟距离 8、粒子「减少」、生物群系过渡 1、关闭实体阴影、云为「快速」。视场角默认 100，界面尺寸默认 5（窗口放不下时游戏自动降到最大可用档）。默认开启高级提示框（物品提示显示物品 ID 和耐久，等同按 F3+H）。原版会把 `advancedItemTooltips` 写进每个实例的 `options.txt`，所以这项只对新实例生效，已有实例按一次 F3+H 即可。Distant Horizons 默认不渲染（「Distant Horizons 设置 → 启用渲染」可打开）。光影默认开启 Complementary Unbound，设置按维护者当前配置预置（`configureddefaults/config/iris.properties` 和 `configureddefaults/shaderpacks/ComplementaryUnbound_r5.10.1.zip.txt`）：阴影渲染距离 32，日月样式 `SUN_MOON_STYLE_DEFINE=1`，资源包支持与视差映射详见下文，其余为光影默认值。显卡吃力时可在「视频设置 → 光影包」关闭。Complementary Unbound 自带的语言文件只有英文，许可也不允许整合包改动光影包内容，所以光影设置的中文放在 `kubejs/assets/minecraft/lang/zh_cn.json`。这份译文是本整合包自己翻译的，KubeJS 会把它作为常驻资源加载，Iris 查找选项名时会优先用游戏语言表里的条目，所以不用改光影包，玩家也不用做任何操作。光影更新后运行 `python3 tools/shader_lang.py <光影包 zip>` 检查有没有缺漏或多余的键。Diorama 地图按维护者当前设置预置（`configureddefaults/diorama/config.json`）：左上角 96 像素方形小地图、锁定北向，显示指南针、坐标和生物群系，雷达显示玩家、生物和掉落物头像，死亡点、床位置和路点都会标出。多人游戏列表预置「丸子星（国内线路）」`mc.p3l.me` 和「丸子星（海外线路）」`mc-global.p3l.me`（`configureddefaults/servers.dat`）。这些预设由 Configured Defaults 在实例没有对应文件时写入，`options.txt` 缺的项会补上，更新整合包不会覆盖玩家改过的设置。
+
+新实例使用[整合包默认按键](overrides/client/configureddefaults/options.txt)。左 Ctrl 疾跑，`M` 打开地图，`N` 打开路点列表，小键盘 `+` 新建路点，`B` 切换提灯。切换光影默认未绑定。鼠标中键在世界里选取方块，在容器界面整理容器或玩家物品栏。改键界面可能标红，但这两个场景不冲突。已有实例想采用整套新键位，请先退出游戏，备份实例根目录的 `options.txt`，只将其中以 `key_` 开头的行替换为新版 `configureddefaults/options.txt` 中的同类行，保留其余设置。
 
 服务端安装脚本给新建的 `server.properties` 写入 `difficulty=normal`，已有实例需自行确认这一项；内测服已改为普通。移除 Moonlight 后，睡眠跳过夜晚的比例、Millager 野外戍民巡逻队和 Promaid 殉道坛生成沿用原版及各模组自身的默认值，已有世界保留这几项的存档值。
 
@@ -63,7 +69,7 @@ Heracles 任务教程和 PackMenu 支持者页使用[客户端默认文件](over
 
 I18n 汉化包由 I18n Update Mod 在运行时生成，不计入锁定清单的外置包。
 
-实例根目录 `datapacks/` 里的 4 个 ZIP 需手动启用，其中 `reterraforged-preset-1.21.1.zip` 是与内测服相同的 FTA 地形预设。单人新世界在「创建世界 → 更多 → 数据包」拖入 ZIP，世界类型保持默认，专服放进世界目录的 `datapacks/`。已有世界只在新区块生成这些结构。FTA 隔离服已验证三个包共同加载、重启和退出正常，能定位高塔和熊猫神殿。废弃传送门定位及单人导入见[首测清单](#首测清单)。
+实例根目录 `datapacks/` 里的 4 个 ZIP 需手动启用，其中 `reterraforged-preset-1.21.1.zip` 是新世界用的 FTA 地形预设。单人新世界在「创建世界 → 更多 → 数据包」拖入 ZIP，世界类型保持默认，专服放进世界目录的 `datapacks/`。已有世界只在新区块生成这些结构。FTA 隔离服已验证三个包共同加载、重启和退出正常，能定位高塔和熊猫神殿。废弃传送门定位及单人导入见[首测清单](#首测清单)。
 
 服务端安装器先核对手动安装项，再将需要更新的模组下载到临时目录。整批校验通过后才替换 JAR，替换或最终校验失败时尝试恢复原 JAR。回滚不包括 NeoForge、配置和世界，升级前仍需停服备份。
 
@@ -83,11 +89,11 @@ python3 -B verify_pack.py pack.lock.json server "$SERVER_INSTANCE"
 - 推送到 `main` 且改了 `pack.lock.json`、`overrides/`、`translations/`、`licenses/`、`tools/`、`verify_pack.py` 或 `.github/workflows/release.yml` 时，GitHub Actions 重新构建并更新滚动的 `latest` Release。推送 `v*` 标签会生成对应版本的 Release，也可以手动触发。
 - 本地构建用 `python3 -B tools/build_release.py`，产物在 `dist/`。
 - 补充汉化和署名只随客户端 `.mrpack` 更新，不再生成独立汉化 ZIP 或服务端推送清单。保留历史汉化附件，供尚未升级的服务器使用。
-- 发布流程先运行 `python3 -B -m unittest discover -s tests`，构建后用 Java 21 从服务端 ZIP 安装到临时目录，按仓库清单校验服务端 JAR，并逐字节比对世界 `datapacks/` 下的 FTA 预设。任一步失败就停止发布。此步骤不启动游戏服。
+- 发布流程先运行 `python3 -B -m unittest discover -s tests` 和 `node tests/test_country_roads.js`，构建后用 Java 21 从服务端 ZIP 安装到临时目录，按仓库清单校验服务端 JAR，并逐字节比对 FTA 预设和道路补绘脚本。任一步失败就停止发布。此步骤不启动游戏服。
 - Release 附带版本号的客户端 `.mrpack`、服务端 ZIP 和 Heracles 补丁 JAR，补丁的 MIT 许可证在 Release 正文。其余模组用官方下载地址。构建核对锁定的 SHA-256 和清单中已有的 SHA-512，再从实际下载的文件计算 `.mrpack` 索引所需的 SHA-1 和 SHA-512。
 - `main` 的 `latest` Release 额外提供固定文件名 `modpack-neoforge-1.21.1.mrpack`，内容与同次构建的带版本号附件完全相同。更新 Release 时清理旧整合包附件，保留旧包引用的补丁 JAR。[下载最新发布的客户端整合包](https://github.com/p33333333333333l/modpack-neoforge-1.21.1/releases/download/latest/modpack-neoforge-1.21.1.mrpack)
 - 构建从 `latest` 下载并校验 Heracles 补丁。发布时保留摘要相同的补丁附件，补丁内容有变化时使用新文件名。若误删 `latest`，先恢复 Release 及补丁 JAR，再触发构建。
-- 两端预置文件按实例根目录的相对路径放入 `overrides/client/` 或 `overrides/server/`。构建前会检查两端各自的铁路配置，以及共用的 FTA 预设和 `promaid-common.toml`，缺失、同名目录或符号链接都会中止构建。
+- 两端预置文件按实例根目录的相对路径放入 `overrides/client/` 或 `overrides/server/`。构建前会检查两端各自的铁路配置，以及共用的 FTA 预设、`promaid-common.toml` 和 `kubejs/server_scripts/country_roads.js`，缺失、同名目录或符号链接都会中止构建。
 - CurseForge CDN 优先用 `edge.forgecdn.net`。Spice of Life: Carrot Edition 的 `/files/7374/098/` 曾返回 403，改用 `edge.forgecdn.net/files/7374/98/` 可下载。
 
 ## 服务器维护
@@ -103,7 +109,8 @@ python3 -B verify_pack.py pack.lock.json server "$SERVER_INSTANCE"
 主世界用 ReTerraForged: From the Ashes（FTA）0.0.36，双端安装。客户端装它是为了单人世界也用同一套地形，联机时不依赖客户端这一份。预设是 [fta-isles-v2](presets/reterraforged/fta-isles-v2.json)，世界高度 576（Y-64 到 Y511）。
 
 - **预设只在世界第一次启动前生效**：专服把数据包 [reterraforged-preset-1.21.1.zip](overrides/server/world/datapacks/reterraforged-preset-1.21.1.zip) 放进世界的 `datapacks/`，`level-type` 保持 `minecraft:normal`。单人用实例 `datapacks/` 里的同一个文件（构建时从服务端这份复制进 `.mrpack`，仓库不另存），在创建世界时拖入。
-- **地表裂隙收紧。** 数据包为平原、向日葵平原、积雪平原、草甸、热带草原和热带草原高原配置了 `neoforge:remove_carvers`，用于移除峡谷雕刻器（`minecraft:canyon`）。全局峡谷概率降至 `0.005`，传统洞穴雕刻器降至 `0.07`，面条洞穴（`noodle.json`）限制在 `Y < 48`。启动日志确认了两个概率值，群系修饰器是否实际生效待验证。以两个世界各自出生点为中心，同口径扫描 1,000 格半径内的 15,876 个完整区块，高度图识别的连片深沟候选从 245 处降到 47 处，平坦群系从 59 处降到 3 处。高度图会把部分坡地地形识别成深沟，两个世界的种子也不同。新世界扩大到 2,000 格半径后，平原内仍有 12 处候选。
+- **平地起伏。** 新世界将 FTA 的 `plains` 和 `steppe` 垂直缩放从 `1.0` 调到 `0.55`，保留山地、河流和群岛参数。旧世界升级时保留原地形包，避免新旧区块交界处出现落差。
+- **地表裂隙。** 平原、向日葵平原、积雪平原、草甸、热带草原和热带草原高原的 `neoforge:remove_carvers` 现在同时限制峡谷（`minecraft:canyon`）和普通洞穴（`minecraft:cave`），保留深层洞穴。全局峡谷概率仍为 `0.005`，传统洞穴概率 `0.07`，面条洞穴限制在 `Y < 48`。内测服原预设只在上述群系移除峡谷，出生点周围 2,000 格内的平原仍有 12 处疑似深沟，部分可能是坡地。新版群系规则和实际高度差待[首测](#首测清单)。
 - **首次启动慢**：12-09 的 FTA 世界第一次启动到 `Done` 用了 494 秒，主要是 Country Roads 扫描道路时调用 FTA 的地形计算，之后重启约 6 秒。12-11 的新世界第一次启动用了 27.6 秒，之后两次重启约 9 秒。
 - **Millager**：`command_post_scan_radius` 从 6 改为 2。它在主线程同步取区块，FTA 测试服上触发过 60 秒看门狗崩溃。
 
@@ -120,7 +127,7 @@ python3 -B verify_pack.py pack.lock.json server "$SERVER_INSTANCE"
 
 这组耗时反映两套方案的整体表现，FTA 默认预设也更平缓。
 
-内测服保留当前世界。对照新旧数据包，河流、群岛和大陆设置一致，改动集中在洞穴与峡谷。出生点周围 1,000 格半径内，水面占比旧世界为 13.2%，新世界为 77.7%。旧样本有 57,280 列河流群系，新样本没有河流群系。以 20,000 格为面积门槛，新旧样本分别有 5 块和 2 块连片陆地达到门槛，其中含贴边地块。新世界扩大到 2,000 格半径后，水面占比降到 57.6%，河流和冻河群系共 26,448 列，最大连片陆地在扫描框内就超过 430 万格，另有两座超过 16 万格且完全落在扫描框内的岛。出生点附近偏海的布局符合种子差异，尚未做同种子对照生成。
+新世界沿用河流、群岛和大陆设置，但种子已变，旧世界的水面占比和岛屿分布不再适用。
 
 改世界高度要同步改生成好的文件：`dimension_type/overworld.json` 和 `noise_settings/overworld.json` 的高度，`density_function/overworld/depth.json` 的梯度终点，以及洞穴 `spaghetti_2d.json` 的上限（`noodle.json` 已封顶在 `Y < 48`）。专服不能导出预设，要用客户端预设界面的 Export As Datapack。
 
@@ -152,7 +159,9 @@ Create: Infinite Railways 0.3.1 和前置 Railways Untold 1.2.2 装在两端，�
 
 12-09（旧世界）无人在线时用 Chunky 预生成出生点周围 1,500 格，43 分钟完成 35,721 个区块。预生成期间 3 次 `Can't keep up`，最长落后 19 秒。覆盖范围内的实际游玩表现待联测。见[首测清单](#首测清单)。
 
-12-11 首轮预生成覆盖出生点周围 1,000 格半径。玩家走出该范围后，日志出现 28 次 `Can't keep up`，最长落后 53.9 秒。线程转储显示主线程在原版刷怪阶段同步等区块生成到 `full`（`NaturalSpawner` → `ChunkGenerator.getMobsAt` → `StructureManager.fillStartsForStructure` → `Level.getChunk`）。12-12 用 Chunky 扩到 2,000 格半径，33 分 18 秒完成，之后从存档核对方块内的 63,001 个区块均为 `minecraft:full` 且带地表高度图。扩圈后的游玩表现待实测。
+旧世界玩家走出预生成范围后，日志出现 28 次 `Can't keep up`，最长落后 53.9 秒。线程转储显示主线程在原版刷怪阶段同步等区块生成到 `full`（`NaturalSpawner` → `ChunkGenerator.getMobsAt` → `StructureManager.fillStartsForStructure` → `Level.getChunk`）。新世界首次探索时仍可能遇到生成卡顿。
+
+上一张地图预生成到 103 个区块时，Chunky 进度停了约 4 分 36 秒。线程转储显示区块生成线程在 `RoadNetwork.plansNear` 等道路规划，主线程在 `waitUntilNextTick`。Country Roads 报告未找到路线后，Chunky 自行恢复生成。判断预生成是否继续，以 Chunky 自己的区块计数为准，不能只看远景模组的超时提示。
 
 12-10 内测服反复卡顿的主因是 Ketket's FurniCraft 每 tick 序列化全部实体，已移除，见[选装取舍](#选装取舍)。
 
@@ -276,7 +285,7 @@ Quark 能覆盖实际需求且体验更好时，优先移除独立模组。只�
 - **配方**：本机模组和外置数据包根目录下的 6,501 份 `data/*/recipe/` JSON 没有重复 ID。按完整 JSON 内容比对，Archeological 的蓝色与紫色水生石岩画配方相同。待用 REI 对照输入和产物。两个酒馆系列模组都能合成蓝色吊灯，但一个用锁链和灵魂灯笼，另一个用黄色吊灯和蓝色染料。
 - **手臂动画**：12-12 客户端日志中，抽查的 204 条 `Duplicate client extensions registration` 新旧对象标识相同，都是 `cocktail_decor` 自身的 `DecorArmAnimation`，没有证据表明是两个模组争用。待重连后检查手持蜂蜜瓶等物品的动作。
 - **改键界面**：Controlling 和 Raw's Visual Keybinder 都能筛选按键、标出冲突，前者扩展原版列表，后者另有键盘布局和预设。若只用可视化界面，可先单独停用 Controlling，复测搜索、冲突提示和重启后改键是否保留。
-- **任务与按键**：本机 `options.txt` 将 Starfield 的任务日志、Heracles 任务和 Diorama 路点都绑定到 `U`。两个任务入口不代表任务内容相同。待进世界按 `U` 检查实际响应，再分别改键确认三个界面能独立打开。
+- **任务与按键**：`U` 打开星野牧歌任务日志，小键盘回车打开 Heracles 任务，主键盘 `0` 打开 Ponderer 功能页。星野牧歌的表情轮盘和女仆语音聊天共用反引号键，待进世界检查是否会同时触发。
 
 ### 已装但有风险
 
@@ -293,6 +302,7 @@ Quark 能覆盖实际需求且体验更好时，优先移除独立模组。只�
 
 ## 已知问题与补丁
 
+- **配方书按钮遮住 REI 物品说明（背包已验证）**。REI 16.0.799 在容器前景阶段绘制提示，随后原版配方书绘制分类标签和绿色筛选按钮的底图时关闭深度测试，盖住了部分文字。新构建的 `.mrpack` 已包含[客户端脚本](overrides/client/kubejs/client_scripts/rei_recipe_book.js)，只在背包或工作台展开配方书时，把右侧物品提示延后到界面画完再显示。本机日志确认脚本已加载，玩家复测背包中的「压缩盒」时说明完整可见。`node tests/test_rei_recipe_book.js` 模拟验证了开关配方书、切换界面和提示只绘制一次。旧客户端可先点绿色书本收起配方书。若补丁导致提示消失，退出游戏后移出 `kubejs/client_scripts/rei_recipe_book.js` 再启动。
 - **打开藏宝图后客户端闪退**。12-12 两份崩溃报告均显示，客户端处理 `ClientboundMapItemDataPacket` 时，Civillis 2.0.1 的 `CivilMapMoonlightClientMixin` 加载 `CustomMapData$Type` 失败。Target Dummy Dependency Fix 1.5 的兼容桩注册了 `moonlight` 模组 ID，导致 Civillis 启用了需要真实 Moonlight 地图 API 的联动。服务端和锁定清单已移除训练假人与兼容补丁。已有客户端退出游戏后，把 `dummmmmmy-1.21-2.1.2-neoforge.jar` 和 `target_dummy_dependency_fix-1.21.1-neoforge-1.5.jar` 移出 `mods/`。联测需确认已有玩家可重连、普通地图和藏宝图可以显示，两名玩家同时在线时保持连接。
 - **容器整理按钮重叠**。Tidy Pockets 1.3.0 的整理按钮与 Quark 4.1-489 重叠，已从客户端清单移除，容器整理统一使用 Quark。已有实例退出游戏后，从 `mods/` 移出 `tidypockets-1.3.0-1.21.1-neoforge.jar`。如果曾关闭 Quark 的容器整理，在 `config/quark-common.toml` 的 `[management.inventory_sorting]` 中将 `"Enable Chests"` 改回 `true`。
 - **多种树苗手种后掉落（玩家反馈，根因待确认）**。旧世界的现场截图确认金合欢树苗种在原版草方块上。12-12 核对了内测服全部 201 个锁定 JAR 的 SHA-256，另有已记录的 BlueMap。相同服务端模组配装的隔离平坦世界里，命令放置的金合欢、橡树和白桦树苗均经受住相邻方块更新。用模拟玩家调用物品放置时，三种树苗都消耗了一个物品并成功放在草方块上，约两秒后仍在原地。这个测试覆盖服务端的物品放置，普通玩家的完整右键流程和当前世界的复现位置待验证。首测时用主手在复现点和附近新铺的原版草方块各种一次，记录维度、坐标、物品消耗和掉落情况。
@@ -302,7 +312,15 @@ Quark 能覆盖实际需求且体验更好时，优先移除独立模组。只�
 - **Create Stuff 'N Additions 2.1.5a** 默认禁用踏云附魔效果。服务端预置 `config/create-stuff-additions.toml` 已设 `enableAboveCloudEnchant=true`，修改后要重启，服务器会同步配置。
 - **Relics 0.12.13 和 Create Stuff 'N Additions 2.1.5a** 在隔离专服启动时各报一次 `invalid dist DEDICATED_SERVER`。Relics 尝试加载客户端 `Screen`，Create Stuff 'N Additions 尝试加载 `AbstractClientPlayer`。两处模组注入（Mixin）被跳过，专服仍到达 `Done`。
 - **隔离专服的数据加载**：Create Factory 0.7b 的三条焦糖配方引用未安装的可选联动模组 Create Confectionery，读取失败后被跳过。启动日志还记录了其他配方、标签、战利品表和数据包路径的加载错误，受影响内容待逐项联测。启动时主线程在第一个游戏刻之前会停约 10 秒，`SERVER_STALL` 由 StardewCraft 的诊断打印，堆栈落在 Promaid 1.4.0 扫描外部蓝图（`BlueprintFileIo.scanExternalBlueprints`），与 Starfield Pastoral 无关；新世界三次启动各出现一次，有无 BlueMap 都一样。移除 BlueMap 后，状态查询和存档正常完成。
-- **Country Roads 1.0.0-beta.10**：隔离服在建档后不久执行 `stop`，尚未完成的道路补绘任务报 `CancellationException: world closed`。首轮日志确认 13 个维度保存成功，并生成了非空的 `level.dat`。
+- **Country Roads 1.0.0-beta.10 断路**：专服开启 `deferAll` 后，地形可能先于道路生成。模组只会[定期重查仍在延后列表里的区块](https://github.com/ProfetGit/country-roads/blob/b90b3c767315b1109c6ba9803825902991b9a9a2/src/main/java/io/github/profetgit/countryroads/retro/Retrofit.java#L110-L124)。如果区块已经加载，既没有处理记录也不在列表里，路面就可能一直缺一整段。
+  - **整合包**：专服和单人世界共用[自动补绘脚本](overrides/server/kubejs/server_scripts/country_roads.js)。每 5 刻检查一行，轮流检查主世界出生点和玩家周围各 9×9 个区块，只把已加载且漏掉的区块交回模组。玩家无需执行命令或重进。保留 `roadsInOldChunks` 开关和模组对建筑、居住时间的检查，不强制加载区块。已有处理记录（含空记录）的地方不重画，也不延长原版村道。地形规划尚未完成时仍需等待。
+  - **隔离专服验证**：同种子新世界模拟丢失待办记录后，脚本自动重新提交区块。停服读档核对，X=−482 和 −481 两列从 Z=975 到 992 连续，缺口内 16 行都有路面。两处高差为 1 格，上坡需要跳跃。
+  - **旧图限制**：在隔离服加载修复前的区域文件，分别用内测服后续保存的地形缓存和同种子新世界的缓存复测。两次都补出了桥面，但北端与原路相差约 5 格，南端至少相差 1.5 格。原因未确认。脚本不修改模组规划的高度，也不拆改已生成的桥头。旧图升级前请备份，在副本里核对桥面两端，不能只看道路标记。
+  - **内测服这张图**：X≈−481 的石桥有两处各 16 格的缺口。Z=1008 至 1023 后来自行补齐，Z=976 至 991 仍缺路面和标记。已单独补齐后者和道路标记，用半砖缓坡接通山路和原版村道尽头，增设护栏和照明。主路与村道支路的存档检查均通过，最大相邻高差 0.5625 格。
+  - **全图核查范围**：12-12 部署前扫描主世界 76,119 条区块记录。63,293 个完整区块中，52 个有道路标记，548 个处理过但无道路，62,657 个仍在延后队列，36 个既无记录也不在队列。检查了已标记的 1,940 列路面及区块边界。未把延后区块当作断路，也未强制加载全图。日志中另有一对村庄规划失败，不能据此认定两村间曾经有路。
+  - **错位与接驳**：隔离副本中，出生点周围漏掉的 30 个区块处理完后，Z=848 的规划路面比旧路头偏西 14 格。内测服按原路头接通北坡、西坡及东南铁路桥旁三段，在 5 个区块补齐 196 列路面，另给会生成错位路段的区块保留空处理记录。副本比对确认只改动天然方块、植被和空气，未改动轨道或方块实体。新路与两端相邻高差最大 0.5 格，头顶两格净空，重启后 6 个区块回读一致。补绘脚本只重新提交漏掉的区块，不会纠正偏移或重新处理空记录。
+  - **待复查**：重启后原石桥及两端的地表和道路标记没有变化。原先漏掉的 36 个区块中，5 个已随接驳修复，出生点外围另有 25 个尚未读到处理记录，远处 6 个待加载后核对。这些区块不一定有路。等玩家走近、规划结束并保存后，再查道路标记和实际接头。
+- **Country Roads 停服**：隔离服在建档后不久执行 `stop`，尚未完成的道路补绘任务报 `CancellationException: world closed`。首轮日志确认 13 个维度保存成功，并生成了非空的 `level.dat`。
 - **BlueMap 5.7、Country Roads 1.0.0-beta.10 与 FTA 0.0.36**：隔离服重启时打印 `Done` 后，BlueMap 的 `onServerStarted` 在主线程同步保存区块。线程转储显示区块生成线程在 `RoadNetwork.plansNear` 等待道路计划，扫描线程仍在计算地形。约 60 秒后看门狗终止进程，退出码为 1。5.4 至 5.6 同样会在这个回调同步存档。世界副本仅移除 BlueMap 后，通过状态查询和保存退出。需要网页地图的部署应先在存档副本验证重启、状态查询和保存退出。已有标准实例升级前，将 `bluemap-5.7-neoforge.jar` 移出 `mods/`。12-11 新世界带 BlueMap 启动了一次，BlueMap 在 `Done` 后 16 秒加载完成，没有再触发看门狗；只观察了一次，原因未查。
   - Country Roads 的源码解释了为什么已有 `deferAll=true` 仍会卡住。已保存到洞穴雕刻阶段的区块会绕过道路延后登记，继续生成地物时仍可能同步等待道路规划。两秒放行只覆盖 `ServerChunkCache` 的取区块调用，BlueMap 触发的 `ChunkMap.saveAllChunks` 直接等待区块，绕过了这项保护。[延后登记源码](https://github.com/ProfetGit/country-roads/blob/b90b3c767315b1109c6ba9803825902991b9a9a2/src/main/java/io/github/profetgit/countryroads/mixin/ChunkGateMixin.java#L38-L44) · [等待保护源码](https://github.com/ProfetGit/country-roads/blob/b90b3c767315b1109c6ba9803825902991b9a9a2/src/main/java/io/github/profetgit/countryroads/mixin/ChunkWaitMixin.java#L31-L65)
 - **Touhou Little Maid Promaid 1.4.0** 默认开启内置日语语音（`jarPackEnabled`），在系统消息、排班和亲昵台词时播放，优先级高于车万女仆语音包，播放时还会静音原生语音包，玩家切换的语音包听起来像没生效。联机时由服务端决定是否播放，单人用实例自己的配置，所以两端都预置了 `config/promaid-common.toml`，其中 `jarPackEnabled=false`：专服在 `overrides/server/config/`，客户端在构建 `.mrpack` 时复用服务端这份并放进 `configureddefaults/config/`（实例没有这个文件时才写入，仓库不另存）。关闭后，没装语音包的玩家听车万女仆自带的默认语音。改专服配置后要重启。
@@ -324,22 +342,25 @@ Quark 能覆盖实际需求且体验更好时，优先移除独立模组。只�
 
 下列事项待玩家验证。专服启停按[服务器维护](#服务器维护)验收，已有的隔离服结果见[安装](#安装)和[选装取舍](#选装取舍)。
 
-1. **卡顿。** 沿曾触发卡顿的路线走进 1,000 至 2,000 格的新覆盖区，确认无 `Can't keep up` 或看门狗报告。离开 2,000 格预生成方块后的新区块另测。
+1. **卡顿。** 沿曾触发卡顿的路线探索新世界，分别记录首次生成和再次经过时有无 `Can't keep up` 或看门狗报告。
 2. **铁路**：新实例首次启动后核对上表配置。用新旧预设在同一台机器上分别新建同种子的单人 FTA 世界，比较首次规划耗时和期间的卡顿次数，确认规划更快、卡顿不增加。检查出生点附近的车站和轨道完整，斜向石桥不缺件，初始列车能开到相邻车站。
 3. **两人联测** 检查 Waystones 能否按权限传送，以及保存后重连是否正常。
-4. **地图和配方**：Diorama 能新建并显示路点；REI 能找到原版箱子配方，材料齐全时能填入工作台。
+4. **地图和配方**：Diorama 能新建并显示路点；REI 能找到原版箱子配方，材料齐全时能填入工作台。在工作台展开配方书，悬停右侧 REI 的「压缩盒」，让提示框横跨分类标签和绿色筛选按钮，确认文字完整且只显示一次。收起配方书后再检查 REI 和背包格内的提示，移开鼠标后应消失。
 5. **客户端外观**：逐个启用资源包和 Complementary Unbound 光影，光影设置的菜单、选项和悬停说明都显示中文；Spyglass Improvements 的缩放、遮罩、`Z` 键和设置界面；SelectiveBounds 的边界显示；Punchy 与 Better Combat、Vintage Animations、望远镜同用时动作不重复、不错位。3D Skin Layers 开着光影时不闪烁、不穿模；ItemPhysic 的掉落物在 Sable 飞行器甲板上、水流里和 Create 传送带旁表现正常，水流仍能把物品冲进收集口。
 6. **改键界面**：Controlling 和 Raw's Visual Keybinder 都能打开、搜索和改键。
 7. **数据包**：在单人 FTA 世界导入 Towers Regular、Hopo Better Ruined Portals、Panda Temple，确认重开后仍启用，并能用 `/locate` 定位三类结构。隔离服另补测废弃传送门定位。
 8. **死亡流程**：Ghost 1.4.0 和 PlayerRevive 2.1.3 都监听 `LivingDeathEvent`。验证图腾和倒地的触发顺序、救援过程，死亡掉落只结算一次。
-9. **村庄选址**：`/locate structure` 找出生点附近的村庄，确认没建在陡坡上、没被农田的水淹。
+9. **村庄选址和道路**：检查出生点附近村庄的陡坡和农田水流。关闭自动跳跃，从山路（−486，960）走到桥对岸（−481，1052），再从村道（−476，967）走到桥上（−481，987）。两条路线都应能双向步行，不用跳跃或垫方块。重进后检查路面、护栏和照明。
+   - 沿北坡（−554，847）到（−557，864）、西坡（−560，872）到（−577，905）、东南铁路桥旁（−360，1151）到（−352，1166）双向步行。关闭自动跳跃应能走过接头，重进后不出现平行断头路，桥旁轨道应保持原样。
+   - 在新单人世界和专服分别到出生点以外的村庄附近探索。遇到按区块边界截断的路，在附近等规划结束，不重登、不运行命令。核对缺口是否接通、存档重进是否保留、已改建的路段是否原样保留。若仍断路，记录坐标和 `countryroads:road_columns` 是缺失、为空还是已有道路记录。
 10. **兼容性**：检查[功能与资源重叠](#功能与资源重叠)中的待测组合和[已装但有风险](#已装但有风险)表里各项。
 11. **女仆和其他新装模组**：进服后让女仆跟随玩家登上和离开 Sable 飞行器，确认移动正常、无闪退；用凿子做放大雕像，专服不报 invalid dist；Liubai 在 Create 机器和烟花附近画面不缺块；Stronger Farmland 的耕地被踩不退化；MoreMaidTask、Maid Function Extension 可用（后者要在 TLM 配置里开启函数调用）。
-12. **单人完整度**：新实例创建单人世界，拖入 4 个数据包（含 FTA 预设），确认能进入世界、地形与内测服一致（岛屿和 576 格高度）、Moog's 结构和水下遗迹能 `/locate`、退出重进不报错；同一客户端再进内测服无注册表不一致提示。
+12. **单人完整度**：新实例创建单人世界，拖入 4 个数据包（含 FTA 预设），确认能进入世界、保留岛屿和 576 格高度、Moog's 结构和水下遗迹能 `/locate`、退出重进不报错；同一客户端再进内测服无注册表不一致提示。
+    - **平地对照**：新旧预设分别用同一种子开图，在相同坐标选取至少 20 块 32×32 的平原或草原，排除树木和建筑。比较每块地最高与最低地面的落差，检查深沟和洞口。落差中位数下降、深沟和洞口总数不增加，且河岸和山脚无明显断层才通过。
 13. **默认资源包**：用新构建的 `.mrpack` 新建一个实例，首次进主菜单时「选项 → 资源包」里已按预设顺序启用全部资源包，语言为简体中文，最大帧率为无限制，视场角为 100、界面尺寸为 5，多人游戏列表里有国内和海外两条丸子星线路，Explorer's Compass 结构汉化和 Punchy Swimming Fix 标为不兼容但仍启用；Punchy 资源包同开时游泳、末影水晶、灯笼、药水、风弹动作都正常；改几项视频设置和按键后用启动器更新同一实例，确认 `options.txt` 没有被预设覆盖。
 14. **Distant Horizons**：①用当前客户端清单（含 Colorwheel）开 Complementary Unbound 进世界，开关光影 3 次并切换维度，不出现 `DhApi$Delayed.configs` 报错，远景连续无大洞；②在 FTA 世界选 20 个点比较远景高度和走到该处的实际高度，90% 的点误差不超过 4 格；③专服两人进出后观察 30 分钟，DH 线程在全员退出 5 分钟后低于 1 核，否则改 `generation.plan DISABLED`，游玩 2 小时内存不持续上涨；④飞行器在 256 格外不被远景吞没，Chunky 预生成和 DH 生成先后运行都不崩，BlueMap 不缺块，用公开线路首次进服时远景能在合理时间内加载。
 15. **女仆自定义语音**：更新客户端并进服后，为女仆选 `felyne_cat`，互动确认播放猫叫。2026-12-10 用户在 `034a0f3` 客户端确认已生效。
 16. **补充汉化**：新实例选简体中文，不进服先看钠的「使用球形迷雾」和 Punchy 的「第三人称」。检查 PackMenu 支持者页、Heracles「任务入门」和 Quark 自动化设置的「饲料槽」。单人游戏里查看 Hexalia 创造栏、配方标签、探险家指南针的「草药师小屋」和「国王城堡」，确认没有英文回退、裸键或格式错误。停推后将内测服的服务器资源包设置为「询问」，首次进服和重连均不应提示下载或加载旧汉化包。复查上述中文，记录同名键 `block.create_things_and_misc.card_reader_on` 在单人和联机时是否显示一致。
-17. **容器整理**。在单人世界和联机服分别打开单箱和双箱，确认整理按钮悬停时只显示 Quark 的「整理容器」，点击后箱内物品正常排序。用新构建的 `.mrpack` 新建实例，首次启动后在「选项 → 按键」里确认「整理容器物品栏」和「整理玩家物品栏」已是鼠标中键，打开容器按中键能排序，世界里中键仍是选取方块；再用已有实例启动一次，确认预设不改写玩家保存过的键位。
+17. **默认按键与容器整理**。用新构建的 `.mrpack` 新建实例，首次启动后确认左 Ctrl 疾跑、`N` 打开路点列表、小键盘 `+` 新建路点、`B` 切换提灯，切换光影未绑定。确认 `U` 和小键盘回车能分别打开两个任务界面。在单人世界和联机服分别打开单箱和双箱，确认整理按钮悬停时只显示 Quark 的「整理容器」，点击后箱内物品正常排序。鼠标中键能整理容器和玩家物品栏，在世界里仍能选取方块。已有实例升级后应保留玩家保存过的键位。
 18. **Create Ultra**。新导入实例首次启动后确认 Create Ultra 已启用且光影使用 LabPBR。进入世界观察铜外壳、工业铁窗、传动轴与运行中的 Sable 飞行器，对比关闭资源包前后的反光和帧时间，确认无缺失贴图和异常闪烁。
     - **Vanilla Ultra**：确认资源包列表中 Create Ultra 位于 Vanilla Ultra 上方。保持 LabPBR 开启、POM 关闭，在同一时段、同一路线预热后对比开关 Vanilla Ultra 的帧时间和显存。木板、石材、铜块和红石火把的反光与纹理应对齐，无闪烁或明显卡顿增加。

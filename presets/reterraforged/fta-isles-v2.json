@@ -196,7 +196,7 @@
     "plains": {
       "baseScale": 1.0,
       "horizontalScale": 1.0,
-      "verticalScale": 1.0,
+      "verticalScale": 0.55,
       "weight": 3.0
     },
     "plateau": {
@@ -208,7 +208,7 @@
     "steppe": {
       "baseScale": 1.0,
       "horizontalScale": 1.0,
-      "verticalScale": 1.0,
+      "verticalScale": 0.55,
       "weight": 1.0
     },
     "torridonian": {
