@@ -6,17 +6,18 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 
 截至 2026-12-12：
 
+- 本机客户端和内测服已加装 Quark Oddities。[官网客户端](https://mc.p3l.me/downloads/latest.mrpack) `20261212-1b4f727` 与发布附件一致，其他玩家请更新后再进服。隔离服已确认七项功能开启，[背包和两种附魔台的配方](#已知问题与补丁)已核对。内测服重启后两条线路的游戏列表和网页地图正常。背包存取、死亡结算和附魔界面待[联测](#首测清单)。
 - [REI 提示遮挡补丁](#已知问题与补丁)已在本机背包界面实测通过：展开原版配方书后，「压缩盒」的说明能完整显示。工作台界面待[首测](#首测清单)。
 - 新客户端的[默认按键](overrides/client/configureddefaults/options.txt)已与本机核对，167 项一致。已有实例保留玩家键位，首次启动和升级效果待[首测](#首测清单)。
 - 12-12 内测服已用全新随机种子和新版 [FTA 预设](#地形)重新开图。启动日志确认平原和草原垂直缩放均为 `0.55`。已读档核对，新出生点周围半径 2,000 格的方形区域内，63,001 个区块全部为 `full`。地表落差和洞口数量待[首测](#首测清单)。
 - 内测服已部署[道路自动补绘](#已知问题与补丁)，玩家无需更新客户端。出生点附近的石桥、村道和另外三段断路已接通，重启后游戏列表和网页地图正常。已核对存档，待[进服步行验收](#首测清单)。预生成完成不代表所有道路都已铺好，旧路仍可能错位。
-- 本地构建的客户端和专服包均包含同一份补绘脚本。官网版 `20261212-ee81e7a` 尚未包含脚本，本机未找到原客户端实例，单人世界待实测。
+- 官网客户端和专服包均包含同一份道路补绘脚本，单人世界待实测。
 - 从 `20261212-ee81e7a` 起，补充汉化随客户端更新，内测服已停止推送。官网下载包与正式附件逐字节一致，已核对 147 份译文和署名。本机已同步，重启后两条线路的游戏列表和网页地图均可访问。单人显示和进服提示待[首测](#首测清单)。
 - 本机客户端和新实例预设已用 Vanilla Ultra 0.9 替换 Stay True。已核对资源包文件和启用顺序，Create Ultra 2.8 优先。LabPBR 显示效果与帧时间待[首测](#首测清单)。
 - 双端移除 Harvest Sweep，收割、食物和燃料提示统一用 Quark。旧实例退出游戏后移出 `mods/harvestsweep-1.0.3-1.21.1-neoforge.jar`，客户端另按[物品提示说明](#功能与资源重叠)关闭重复提示。收割范围与提示显示待实测。
 - 本机客户端和内测服已移除 Sable: MaidRagdoll 及 RagdollLib。内测服已冷备并用原世界重启，游戏列表查询正常，女仆跟随登船待联测。其他旧实例请退出游戏，从 `mods/` 移出 `sablemaidragdoll-2.3.3-beta-hotfix.jar` 和 `sableragdolllib-1.6-beta.jar`。
 - 新客户端让远景处理和铁路规划后台线程自动按硬件分配；单人世界沿用专服的铁路规划范围预设，缩小首次扫描范围。已有实例保留原配置，帧时间和单人开图耗时待实测。
-- 当前锁定清单共 261 条。194 个 JAR 为双端，47 个仅客户端，2 个仅服务端（Vouch、Heracles 官方版），另有 18 个客户端外置包。客户端应有 241 个 JAR 和 18 个锁定包，标准服务端应有 196 个 JAR。游戏内项目见首测清单。[锁定清单](pack.lock.json)
+- 当前锁定清单共 262 条。195 个 JAR 为双端，47 个仅客户端，2 个仅服务端（Vouch、Heracles 官方版），另有 18 个客户端外置包。客户端应有 242 个 JAR 和 18 个锁定包，标准服务端应有 197 个 JAR。游戏内项目见首测清单。[锁定清单](pack.lock.json)
 - 登录需要正版验证和 Vouch 0.4.1 的本服独立密码，换图保留原登录数据。
 - BlueMap 移出标准服务端配装，内测服在清单之外单独保留一份，网页地图 `map.p3l.me` 已恢复。BlueMap 只在区域文件保存后更新，已保存的区块才会上地图，预生成的区块和玩家新走到的区域要等保存后才陆续上地图。带 BlueMap 的这次启动没有再触发看门狗。见[已知问题与补丁](#已知问题与补丁)。
 - 12-12 因藏宝图闪退，内测服和锁定清单已移除训练假人及其兼容补丁。已有客户端更新时也需移出两个旧 JAR。重连和地图显示待联测。见[已知问题与补丁](#已知问题与补丁)。
@@ -93,14 +94,14 @@ python3 -B verify_pack.py pack.lock.json server "$SERVER_INSTANCE"
 - Release 附带版本号的客户端 `.mrpack`、服务端 ZIP 和 Heracles 补丁 JAR，补丁的 MIT 许可证在 Release 正文。其余模组用官方下载地址。构建核对锁定的 SHA-256 和清单中已有的 SHA-512，再从实际下载的文件计算 `.mrpack` 索引所需的 SHA-1 和 SHA-512。
 - `main` 的 `latest` Release 额外提供固定文件名 `modpack-neoforge-1.21.1.mrpack`，内容与同次构建的带版本号附件完全相同。更新 Release 时清理旧整合包附件，保留旧包引用的补丁 JAR。[下载最新发布的客户端整合包](https://github.com/p33333333333333l/modpack-neoforge-1.21.1/releases/download/latest/modpack-neoforge-1.21.1.mrpack)
 - 构建从 `latest` 下载并校验 Heracles 补丁。发布时保留摘要相同的补丁附件，补丁内容有变化时使用新文件名。若误删 `latest`，先恢复 Release 及补丁 JAR，再触发构建。
-- 两端预置文件按实例根目录的相对路径放入 `overrides/client/` 或 `overrides/server/`。构建前会检查两端各自的铁路配置，以及共用的 FTA 预设、`promaid-common.toml` 和 `kubejs/server_scripts/country_roads.js`，缺失、同名目录或符号链接都会中止构建。
+- 两端预置文件按实例根目录的相对路径放入 `overrides/client/` 或 `overrides/server/`。构建前会检查两端各自的铁路配置，以及共用的 FTA 预设、`promaid-common.toml`、道路补绘脚本、矩阵附魔台配方和 Easy Magic 排除标签，缺失、同名目录或符号链接都会中止构建。
 - CurseForge CDN 优先用 `edge.forgecdn.net`。Spice of Life: Carrot Edition 的 `/files/7374/098/` 曾返回 403，改用 `edge.forgecdn.net/files/7374/98/` 可下载。
 
 ## 服务器维护
 
 - 改配装前先冷备世界和 Vouch 数据。
 - 停推旧版汉化前，先从官网下载新版 `.mrpack`，核对 `overrides/kubejs/assets/` 下的补充译文和 `overrides/kubejs/zh_cn-CREDITS.md`。通知玩家更新客户端后，停服并备份 `server.properties`。新版 `install_server.py` 升级时会清理指向本项目旧汉化附件的推送设置，保留服主自配的其他资源包。也可在确认 `resource-pack` 指向本项目旧汉化包后，手动删除 `resource-pack`、`resource-pack-sha1`、`require-resource-pack` 和 `resource-pack-prompt` 四项，再启动服务器。之后更新译文无需改服。
-- 临时实例升级验证通过：用新版服务端 ZIP 的安装器加 `--skip-neoforge` 升级，旧汉化的四项推送设置已清除，其他配置行逐字节不变，196 个服务端 JAR 和 FTA 预设均通过校验。此项未启动游戏服。
+- 临时实例升级验证通过：用服务端 ZIP 的安装器加 `--skip-neoforge` 升级，旧汉化的四项推送设置已清除，其他配置行逐字节不变，当时的服务端 JAR 和 FTA 预设均通过校验。此项未启动游戏服。
 - rcon 平时关闭，需要时临时打开，用完关闭并重启。
 - 专服冒烟测试要求到达 `Done` 后进程持续存活，游戏列表状态查询有响应。执行 `stop` 后各维度保存、进程以 `0` 退出、`level.dat` 非空。检查日志中是否有新增 `ERROR` 或 `FATAL`，已知启动和停服报错见[已知问题与补丁](#已知问题与补丁)。
 
@@ -193,6 +194,7 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 
 | 项目 | 决定 | 依据 |
 |---|---|---|
+| Quark Oddities 1.21.1 | 双端全开 | 收藏中已有 Oddities、Quark 和 Zeta。Oddities 要求安装 Quark，不限具体版本。沿用 [Quark 4.1-489](https://modrinth.com/mod/qnQsVE2z/version/PVhkl2hW)、[Zeta 1.1-41](https://modrinth.com/mod/MVARlG2f/version/K1ud4eOu)（≥ 1 且 < 1.2）和 Quark 内嵌的 Biolith 3.0.14（≥ 3.0.0 且 < 3.1.0）。NeoForge 21.1.268 满足 Quark 和 Zeta 中较高的下限 21.1.252，无需另装库。 |
 | Sable: MaidRagdoll 2.3.3-beta-hotfix、RagdollLib 1.6-beta | 12-12 已移除 | 不再使用女仆布娃娃效果。其余模组未声明依赖这两个项目，保留 Sable、车万女仆和 `tlm_sablecompat`。 |
 | Create Ultra 2.8 | 客户端默认启用 | 发行支持 1.21.1，已有的 Create、Iris 与 Colorwheel 满足渲染要求。2.8 修正工业铁窗和飞行器贴图错位。采用 LabPBR，飞行器和机械材质待实测。[发行说明](https://modrinth.com/resourcepack/create-ultra-pbr/version/JYLtWbwN) |
 | [Vanilla Ultra 0.9](https://modrinth.com/resourcepack/vanilla-ultra-pbr/version/khI6BGOg) | 客户端默认启用 | Vanilla Ultra 支持 1.21.1，主要沿用原版底图，针对 Complementary 的 LabPBR 制作，可关闭 POM。方块法线和高光贴图中 2,211 张为 32×32。与 Create Ultra 2.8 有 10 张同名但内容不同的铜块和红石火把贴图，由上方的 Create Ultra 覆盖。项目页未列公开问题追踪器。 |
@@ -234,7 +236,7 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 | Better Combat Particle、Even Better Enchants | 技术阻断 | 只有 Fabric 版，或必需前置只有 Fabric 版。 |
 | Create Deep Seas / `irisflw` | 不装 | 与包内的 Colorwheel 冲突。Colorwheel 1.3.3 和 Colorwheel Patcher 1.0.5 已锁定为仅客户端。 |
 | Better Trees 1.9.3 | 不装 | 与地形数据包有 14 个同名 `configured_feature`。 |
-| Keep Some Inventory 2.0.1 | 不装 | 加载时强制 `keepInventory=true` 并改写死亡掉落，已移出收藏。改为 Curios 服务端 `keepCurios = "ON"`：死亡时保留饰品栏物品，其余照原版掉落。 |
+| Keep Some Inventory 2.0.1 | 不装 | 加载时强制 `keepInventory=true` 并改写死亡掉落，已移出收藏。Curios 服务端 `keepCurios = "ON"` 保留饰品栏物品，其余掉落由 Quark 留存图腾按条件收纳。 |
 | Mandala's GUI - Dark mode 2.1 | 12-09 不装 | 用户决定，已移出收藏。格式号 64 没写兼容范围，游戏标为不兼容；只改原版界面，模组界面仍是浅色。 |
 | Pixlli V58 2D Foliage 128x（仅客户端） | 移除 | 实测帧率过低，已移出收藏。附属 Pixlli Emiores V2 未装。 |
 | Explorer's Compass 结构汉化 v3.3（仅客户端） | 启用 | 开启 `translateStructureNames`。本机模组和数据包中查到 284 个结构定义，现有语言资源覆盖 164 个，补充汉化补齐其余 120 个。按文件核对，不代表世界实际注册或生成的结构数。 |
@@ -268,7 +270,7 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 
 ### 功能与资源重叠
 
-12-12 静态核对：锁定清单 261 个文件的 SHA-256 各不相同。本机客户端 241 个 JAR 和 18 个外置包通过校验。Ponderer 和 PondererLib 虽来自同一项目，但前者明确要求后者 ≥ 0.1.2。Heracles 官方版与补丁版分端使用。
+12-12 静态核对：锁定清单 262 个文件的 SHA-256 各不相同。本机客户端 242 个 JAR 和 18 个外置包通过校验。Ponderer 和 PondererLib 虽来自同一项目，但前者明确要求后者 ≥ 0.1.2。Heracles 官方版与补丁版分端使用。
 
 Quark 能覆盖实际需求且体验更好时，优先移除独立模组。只重叠部分功能时，先核对移除后会失去什么。
 
@@ -279,7 +281,8 @@ Quark 能覆盖实际需求且体验更好时，优先移除独立模组。只�
 - **汉化**：排除以 `_` 开头的键后，补充汉化与本机 I18n 有 135 个同名键，71 个译文不同。Waystones 材质包的 144 个中文键在 I18n 中都有，136 个译文不同，按预设 I18n 优先；移除材质包也会失去其模型和贴图。机械动力附属汉化与钠汉化共用 88 个键，预设优先用钠汉化。
 - **外置资源包**：按 1.21.1 对照 14 个锁定资源包与本机 I18n，除语言文件外，Punchy Swimming Fix 和 Fresh End Crystal 共用 `assets/minecraft/punchy/compat/tuning_template.json`。Punchy 3.2b 的 `PunchyTuningConfig` 会读取多层配置并合并，游泳包未定义 `minecraft:end_crystal`。同开后待实测空手游泳和手持末影水晶，两种动作都正常才算通过。Vanilla Ultra 与 Create Ultra 重叠的 10 张贴图以 Create Ultra 为准。
 - **数据包**：本机和标准服务端的 FTA 预设哈希相同，分别用于单人和专服。其余三个外置包分别生成高塔、熊猫神殿和废弃传送门，需要手动启用。四包之间的 `data/` 文件没有同路径项；与客户端 JAR 根目录数据相比，仅 Hopo Better Ruined Portals 和 Lootr、Quark 共用 `minecraft:guarded_by_piglins` 方块标签，三方均追加条目，不替换整表。
-- **死亡与附魔**：Ghost 和 PlayerRevive 都监听死亡事件，待联测倒地、救援和最终死亡，确认掉落只结算一次。Jade Enchantment Table Info 看附魔台信息，Enchantment Descriptions 解释附魔效果，提示对象不同。
+- **死亡**：Quark 留存图腾默认允许其他玩家取物。被其他玩家击杀时不生成图腾；再次死亡会打散旧图腾，物品落地。与 Ghost、PlayerRevive、Curios 的结算顺序待[联测](#首测清单)。
+- **附魔**：普通附魔台用 Easy Magic，矩阵附魔台用 Quark。Jade Enchantment Table Info 看附魔台信息，Enchantment Descriptions 解释附魔效果，提示对象不同。
 - **远景**：Distant Horizons 3.4.1 处理远景地形，Separate Sable Render Distance 2.1.1-beta 延长 Sable 物理结构的显示距离。两者都带 `assets/distanthorizons/shaders/apply/blaze/frag.fsh`，内容不同。客户端日志确认后者已加载，未确认实际使用哪一份着色器。开启远景后，待检查飞行器跨越原版视距时是否消失或闪烁。
 - **结构**：Towers of the Wild、Formations 和 Explorify 都有塔；Hopo、Aquamirae 和 Moog's Ocean Structures 都增加海上探索内容。主题相似不表示建筑相同。BOSA 和 Aquamirae 则确实同名定义了 `pirate_outpost` 和 `pirate_shelter` 两个结构集。若 BOSA 的版本生效，间距分别固定为 18 和 30 个区块，并混入 BOSA 变体。待在隔离世界核对生效的结构集和间距，再调生成密度。
 - **配方**：本机模组和外置数据包根目录下的 6,501 份 `data/*/recipe/` JSON 没有重复 ID。按完整 JSON 内容比对，Archeological 的蓝色与紫色水生石岩画配方相同。待用 REI 对照输入和产物。两个酒馆系列模组都能合成蓝色吊灯，但一个用锁链和灵魂灯笼，另一个用黄色吊灯和蓝色染料。
@@ -291,6 +294,8 @@ Quark 能覆盖实际需求且体验更好时，优先移除独立模组。只�
 
 | 项目 | 待排除的风险 |
 |---|---|
+| Quark Oddities 1.21.1 | 其他整合包在 NeoForge 21.1.230 上报告过[关闭背包界面后丢物品](https://github.com/VazkiiMods/Quark/issues/5658)。另有[留存图腾离开区块后消失](https://github.com/VazkiiMods/Quark/issues/5372)的报告，原作者后来未再复现。两项均未在本包实测，先用普通物品联测。 |
+| Quark 4.1-489 及前置 | 发行说明要求与 Zeta 1.1-41 配套。社区报告过 [1.21.1 客户端按键注册时崩溃](https://github.com/VazkiiMods/Zeta/issues/83)，触发组合未定；内嵌的 [Biolith 3.0.14](https://github.com/TerraformersMC/Biolith/issues/73) 有切换单人存档时沿用上个世界群系数据的报告。首测检查客户端启动和连续换图，专服启动成功不能排除这两项。 |
 | Starfield Pastoral 0.6.3fix2 | 主线程在 `MutantBugLairService.ensureRewardChest` 同步取区块，旧测试触发过两次看门狗，[#19](https://github.com/ChangQingElysium/Starfield-Pastoral/issues/19) 未修。 |
 | Satisfying Buttons 1.1.2 | 有第二次进世界时崩溃的报告，已关闭但未注明修复版本。[#7](https://github.com/txnitxnichopper/SatisfyingButtons/issues/7) |
 | Spider Overhaul 0.1.0 | 声明 Minecraft `[1.21]`，能加载，内容待确认。 |
@@ -302,6 +307,8 @@ Quark 能覆盖实际需求且体验更好时，优先移除独立模组。只�
 
 ## 已知问题与补丁
 
+- **Quark 背包**。只开 `oddities` 和 `Backpack` 不够，双端还要安装 [Quark Oddities 1.21.1](https://modrinth.com/mod/qeEEslrN/version/GKlsdzEg)。隔离服加装并重启后，配方管理器中有 `backpack`、无 `backpack_no_hide`。工作台左右两列各放 3 张皮革，中列从上到下放劫掠兽皮、木箱、铁锭。背包占胸甲栏，增加 27 格，清空后才能卸下。
+- **矩阵附魔台**。隔离服实测 Easy Magic 21.1.4 会接管普通附魔台，也会替换直接放置的矩阵台。现用[无序配方](overrides/server/kubejs/data/wanzi/recipe/matrix_enchanter.json)将普通附魔台加 1 颗青金石做成矩阵台，并用[排除标签](overrides/server/kubejs/data/easymagic/tags/block/unaltered_enchanting_tables.json)保留矩阵台。复测配方产出 1 个 `quark:matrix_enchanter`，放置目标仍是 Quark 方块；普通台仍由 Easy Magic 接管。
 - **配方书按钮遮住 REI 物品说明（背包已验证）**。REI 16.0.799 在容器前景阶段绘制提示，随后原版配方书绘制分类标签和绿色筛选按钮的底图时关闭深度测试，盖住了部分文字。新构建的 `.mrpack` 已包含[客户端脚本](overrides/client/kubejs/client_scripts/rei_recipe_book.js)，只在背包或工作台展开配方书时，把右侧物品提示延后到界面画完再显示。本机日志确认脚本已加载，玩家复测背包中的「压缩盒」时说明完整可见。`node tests/test_rei_recipe_book.js` 模拟验证了开关配方书、切换界面和提示只绘制一次。旧客户端可先点绿色书本收起配方书。若补丁导致提示消失，退出游戏后移出 `kubejs/client_scripts/rei_recipe_book.js` 再启动。
 - **打开藏宝图后客户端闪退**。12-12 两份崩溃报告均显示，客户端处理 `ClientboundMapItemDataPacket` 时，Civillis 2.0.1 的 `CivilMapMoonlightClientMixin` 加载 `CustomMapData$Type` 失败。Target Dummy Dependency Fix 1.5 的兼容桩注册了 `moonlight` 模组 ID，导致 Civillis 启用了需要真实 Moonlight 地图 API 的联动。服务端和锁定清单已移除训练假人与兼容补丁。已有客户端退出游戏后，把 `dummmmmmy-1.21-2.1.2-neoforge.jar` 和 `target_dummy_dependency_fix-1.21.1-neoforge-1.5.jar` 移出 `mods/`。联测需确认已有玩家可重连、普通地图和藏宝图可以显示，两名玩家同时在线时保持连接。
 - **容器整理按钮重叠**。Tidy Pockets 1.3.0 的整理按钮与 Quark 4.1-489 重叠，已从客户端清单移除，容器整理统一使用 Quark。已有实例退出游戏后，从 `mods/` 移出 `tidypockets-1.3.0-1.21.1-neoforge.jar`。如果曾关闭 Quark 的容器整理，在 `config/quark-common.toml` 的 `[management.inventory_sorting]` 中将 `"Enable Chests"` 改回 `true`。
@@ -349,7 +356,7 @@ Quark 能覆盖实际需求且体验更好时，优先移除独立模组。只�
 5. **客户端外观**：逐个启用资源包和 Complementary Unbound 光影，光影设置的菜单、选项和悬停说明都显示中文；Spyglass Improvements 的缩放、遮罩、`Z` 键和设置界面；SelectiveBounds 的边界显示；Punchy 与 Better Combat、Vintage Animations、望远镜同用时动作不重复、不错位。3D Skin Layers 开着光影时不闪烁、不穿模；ItemPhysic 的掉落物在 Sable 飞行器甲板上、水流里和 Create 传送带旁表现正常，水流仍能把物品冲进收集口。
 6. **改键界面**：Controlling 和 Raw's Visual Keybinder 都能打开、搜索和改键。
 7. **数据包**：在单人 FTA 世界导入 Towers Regular、Hopo Better Ruined Portals、Panda Temple，确认重开后仍启用，并能用 `/locate` 定位三类结构。隔离服另补测废弃传送门定位。
-8. **死亡流程**：Ghost 1.4.0 和 PlayerRevive 2.1.3 都监听 `LivingDeathEvent`。验证图腾和倒地的触发顺序、救援过程，死亡掉落只结算一次。
+8. **死亡流程**：两人用少量可丢弃的物品测试 Ghost 1.4.0、PlayerRevive 2.1.3、Curios 和 Quark 留存图腾。倒地获救不生成图腾；非 PvP 最终死亡只结算一次，核对饰品、背包和内容物无重复或丢失。再测他人领取、连续死亡及 PvP 例外。
 9. **村庄选址和道路**：检查出生点附近村庄的陡坡和农田水流。关闭自动跳跃，从山路（−486，960）走到桥对岸（−481，1052），再从村道（−476，967）走到桥上（−481，987）。两条路线都应能双向步行，不用跳跃或垫方块。重进后检查路面、护栏和照明。
    - 沿北坡（−554，847）到（−557，864）、西坡（−560，872）到（−577，905）、东南铁路桥旁（−360，1151）到（−352，1166）双向步行。关闭自动跳跃应能走过接头，重进后不出现平行断头路，桥旁轨道应保持原样。
    - 在新单人世界和专服分别到出生点以外的村庄附近探索。遇到按区块边界截断的路，在附近等规划结束，不重登、不运行命令。核对缺口是否接通、存档重进是否保留、已改建的路段是否原样保留。若仍断路，记录坐标和 `countryroads:road_columns` 是缺失、为空还是已有道路记录。
@@ -364,3 +371,4 @@ Quark 能覆盖实际需求且体验更好时，优先移除独立模组。只�
 17. **默认按键与容器整理**。用新构建的 `.mrpack` 新建实例，首次启动后确认左 Ctrl 疾跑、`N` 打开路点列表、小键盘 `+` 新建路点、`B` 切换提灯，切换光影未绑定。确认 `U` 和小键盘回车能分别打开两个任务界面。在单人世界和联机服分别打开单箱和双箱，确认整理按钮悬停时只显示 Quark 的「整理容器」，点击后箱内物品正常排序。鼠标中键能整理容器和玩家物品栏，在世界里仍能选取方块。已有实例升级后应保留玩家保存过的键位。
 18. **Create Ultra**。新导入实例首次启动后确认 Create Ultra 已启用且光影使用 LabPBR。进入世界观察铜外壳、工业铁窗、传动轴与运行中的 Sable 飞行器，对比关闭资源包前后的反光和帧时间，确认无缺失贴图和异常闪烁。
     - **Vanilla Ultra**：确认资源包列表中 Create Ultra 位于 Vanilla Ultra 上方。保持 LabPBR 开启、POM 关闭，在同一时段、同一路线预热后对比开关 Vanilla Ultra 的帧时间和显存。木板、石材、铜块和红石火把的反光与纹理应对齐，无闪烁或明显卡顿增加。
+19. **Quark Oddities**。隔离服七个模块均已启用，内测服和隔离服均加载 7,419 条配方。单人和联机分别在 REI 查背包并合成，穿戴后多 27 格。放入普通物品，反复开关背包和饰品界面，重连后物品应仍在，清空后可卸下。分别放置普通台和矩阵台，确认能用两套界面完成附魔、材料只扣一次，放在矩阵台里的物品[读档后仍在](https://github.com/VazkiiMods/Quark/issues/5520)。用板条箱、铜管道和磁铁测试存取、输送和移动，检查物品数量不变；放置并交互小土豆，确认重连后仍在。按第 8 项测试留存图腾，补测离开区块再返回，确认物品仍能取回。
