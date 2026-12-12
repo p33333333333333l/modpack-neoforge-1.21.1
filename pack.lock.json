@@ -2838,6 +2838,24 @@
   },
   {
    "side": "both",
+   "path": "mods/rejei-1.1.0.jar",
+   "sha256": "d99f8d74b90720fc3dcce98a274a99f75736dfaa7fff9985d2a76e7a6b91357d",
+   "version": "1.1.0",
+   "source": {
+    "provider": "modrinth",
+    "project_id": "7wEDGkiK",
+    "version_id": "L8myjqHL",
+    "url": "https://cdn.modrinth.com/data/7wEDGkiK/versions/L8myjqHL/rejei-1.1.0.jar",
+    "release_url": "https://modrinth.com/mod/7wEDGkiK/version/L8myjqHL",
+    "sha512": "487c54ab58fd593f37e8e2521e41188adc573e89c131d6a200c35a30789e4b8c00abf33a7b63b738c07683abb7e0bb1bc6ae9c1914761ede14a97c9f7c3eb1d9",
+    "official_hashes_verified": [
+     "sha1",
+     "sha512"
+    ]
+   }
+  },
+  {
+   "side": "both",
    "path": "mods/relics-1.21.1-0.12.13.jar",
    "sha256": "342d0664969b58cc5ab621a468af97be5b4c3384823c398e6a8ee47c8e5423fd",
    "version": "0.12.13",
