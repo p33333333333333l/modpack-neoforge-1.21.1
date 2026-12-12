@@ -6,7 +6,8 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 
 截至 2026-12-12：
 
-- 当前锁定清单共 264 条。197 个 JAR 为双端，47 个仅客户端，2 个仅服务端（Vouch、Heracles 官方版），另有 18 个客户端外置包。客户端应有 244 个 JAR 和 18 个锁定包，标准服务端应有 199 个 JAR。游戏内项目见首测清单。[锁定清单](pack.lock.json)
+- 双端移除 Harvest Sweep，收割、食物和燃料提示统一用 Quark。旧实例退出游戏后移出 `mods/harvestsweep-1.0.3-1.21.1-neoforge.jar`，客户端另按[物品提示说明](#功能与资源重叠)关闭重复提示。收割范围与提示显示待实测。
+- 当前锁定清单共 263 条。196 个 JAR 为双端，47 个仅客户端，2 个仅服务端（Vouch、Heracles 官方版），另有 18 个客户端外置包。客户端应有 243 个 JAR 和 18 个锁定包，标准服务端应有 198 个 JAR。游戏内项目见首测清单。[锁定清单](pack.lock.json)
 - 内测服已于 12-11 用 ReTerraForged: From the Ashes（FTA）重新开世界，全程使用收紧地表裂隙后的预设，旧世界已归档。登录需要正版验证和 Vouch 0.4.1 的本服独立密码。
 - BlueMap 移出标准服务端配装，内测服在清单之外单独保留一份，网页地图 `map.p3l.me` 已恢复。BlueMap 只在区域文件保存后更新，已保存的区块才会上地图，预生成的区块和玩家新走到的区域要等保存后才陆续上地图。带 BlueMap 的这次启动没有再触发看门狗。见[已知问题与补丁](#已知问题与补丁)。
 - 保留当前世界。12-12 已把出生点周围的预生成方块扩大到 2,000 格半径，63,001 个区块全部完整。扩圈后的游玩表现待验收。见[地形](#地形)、[卡顿](#卡顿)和[首测清单](#首测清单)。
@@ -23,7 +24,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 
 服务端安装脚本给新建的 `server.properties` 写入 `difficulty=normal`，已有实例需自行确认这一项；内测服已改为普通。移除 Moonlight 后，睡眠跳过夜晚的比例、Millager 野外戍民巡逻队和 Promaid 殉道坛生成沿用原版及各模组自身的默认值，已有世界保留这几项的存档值。
 
-进服时服务器会提示下载补充汉化包，接受后自动下载并启用，拒绝也能正常进服。这个包补上 144 个命名空间中 I18n 和其他汉化包都没有的 9,284 条简体中文，不覆盖已有译文。约 2,400 条合并自 CFPA 待合并 PR 和其他整合包的公开汉化，其余由本整合包自行翻译。包以 CC BY-NC-SA 4.0 发布，来源和许可见 [CREDITS](translations/zh_cn/CREDITS.md)。源文件在 `translations/zh_cn/`，单人游戏不会自动加载，需要时可从 Release 下载 `*-zh_cn-*.zip` 放进 `resourcepacks/`。
+进服时服务器会提示下载补充汉化包，接受后自动下载并启用，拒绝也能正常进服。这个包有 143 个命名空间、9,222 条简体中文条目。I18n 会自动更新，部分译名可能随资源包优先级变化。约 2,400 条合并自 CFPA 待合并 PR 和其他整合包的公开汉化，其余由本整合包自行翻译。包以 CC BY-NC-SA 4.0 发布，来源和许可见 [CREDITS](translations/zh_cn/CREDITS.md)。源文件在 `translations/zh_cn/`，单人游戏不会自动加载，需要时可从 Release 下载 `*-zh_cn-*.zip` 放进 `resourcepacks/`。
 
 资源包从下到上依次为 Serilum Mod Translations（Collective 在非英文语言下联网下载的 Serilum 模组译文。原版读取启用列表时这个包还没下载，会把它从列表里删掉，所以整合包预置了它的 `data/serilum/translations/pack.mcmeta`，让它从首次启动起就处于启用状态。首次下载的译文要按 F3+T 或重启后才显示）、模组自带包、Create Ultra、Stay True、机械动力附属汉化、Modded Swords x Punchy!、Hyper Punchy、Punchy Swimming Fix、Drigo 3D Lanterns、Just 3D Potions、Animated 3D Wind Charge、Fresh End Crystal、Itemed arrows、Waystones 材质、I18n 汉化、钠汉化、Explorer's Compass 结构汉化。Punchy Swimming Fix 只标了 1.21.9 以后的包格式，内容只有 Punchy 的动作文件；它和结构汉化一样预设为「不兼容仍启用」。
 
@@ -230,6 +231,13 @@ Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 | Create: Let The Adventure Begin 4.1.1（双端） | 12-09 加入 | 纯数据包，33 种 Create 风格结构和 1 个附魔，GPL-3.0。FTA 隔离服验证：加载、6 类结构 `/locate` 可定位、重启正常，新增错误只是远距离 `/locate` 引起的停顿诊断。只有英文和俄文。 |
 | Withering Heights | 不装 | 1.21.1 只有 2024-10 的 beta，Forge 专用，已移出收藏。 |
 | ImmediatelyFast、EntityCulling、More Culling 等帧率模组 | 暂不装 | Liubai 已做实体、方块实体和粒子剔除，先用 spark 定位瓶颈再决定。 |
+
+### 功能与资源重叠
+
+Quark 能覆盖实际需求且体验更好时，优先移除独立模组。只重叠部分功能时，先核对移除后会失去什么。
+
+- **收割**：使用 Quark 的 `Simple Harvest` 和 `Hoe Harvesting`，普通锄和高级锄半径分别为 2 和 3。不再提供 Harvest Sweep 的条带收割、背包补种和甘蔗收割功能。单人和联机分别用空手和锄头右键成熟小麦，检查收割范围、掉落、补种和耐久是否正常，另测模组作物。
+- **物品提示**：新客户端预设由 Quark 显示食物和燃料信息。已有实例退出游戏，在 `config/appleskin-client.toml` 的 `[client]` 下把 `showFoodValuesInTooltip` 和 `showFoodValuesInTooltipAlways` 改为 `false`，在 `config/better-advanced-tooltips-client.toml` 中把 `fuel_tooltip` 改为 `false`。悬停食物和煤炭，开关 F3+H 检查食物、燃料提示各显示一次，手持食物时饥饿条仍有预览，高级提示仍能显示标签和组件。
 
 ### 已装但有风险
 

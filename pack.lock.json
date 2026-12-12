@@ -1569,25 +1569,6 @@
   },
   {
    "side": "both",
-   "path": "mods/harvestsweep-1.0.3-1.21.1-neoforge.jar",
-   "sha256": "5b3de3bd4bae160edb02959094f97a49b4d494a970f61fbc9791b0d47324587b",
-   "version": "1.0.3",
-   "source": {
-    "provider": "curseforge",
-    "project_id": 1844526,
-    "file_id": 10032323,
-    "release_url": "https://www.curseforge.com/minecraft/mc-mods/harvest-sweep/files/10032323",
-    "filename": "harvestsweep-1.0.3-1.21.1-neoforge.jar",
-    "download_url": "https://mediafilez.forgecdn.net/files/10032/323/harvestsweep-1.0.3-1.21.1-neoforge.jar",
-    "sha512": "43c6105291e60aa71b107fe601658f37660ad235a95f6248f4383554ca0cc657436a82944d1f940c6fab7443f47a908f7b384516c2d193591e70ccfb2fcfa128",
-    "sha1": "9e301cf727483a89cf44e59656e03d8fb6f6b66a",
-    "official_hashes_verified": [
-     "sha1"
-    ]
-   }
-  },
-  {
-   "side": "both",
    "path": "mods/havingablast-0.2.17-1.21.1-neoforge.jar",
    "sha256": "4ede2e93a093072a146d6fdf1124dacb18107eefc5915a3576a094b7e017ea4f",
    "version": "0.2.17",
