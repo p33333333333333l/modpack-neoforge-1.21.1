@@ -53,12 +53,11 @@ jobs:
           shopt -s nullglob
           client=(dist/*.mrpack)
           server=(dist/*-server-*.zip)
-          translation=(dist/*-zh_cn-*.zip)
-          [[ ${#client[@]} -eq 1 && ${#server[@]} -eq 1 && ${#translation[@]} -eq 1 ]]
+          [[ ${#client[@]} -eq 1 && ${#server[@]} -eq 1 ]]
           notes=dist/RELEASE_NOTES.md
           # RELEASE_NOTES.md becomes the release body, not an asset.
           extras=(dist/*.jar)
-          assets=("${client[0]}" "${server[0]}" "${translation[0]}" "${extras[@]}")
+          assets=("${client[0]}" "${server[0]}" "${extras[@]}")
           commit=$(git rev-parse HEAD)
 
           if [[ "$GITHUB_REF_TYPE" == tag ]]; then

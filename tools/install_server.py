@@ -5,7 +5,6 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 import hashlib
 from http.client import HTTPException
-import json
 import os
 from pathlib import Path
 import re
@@ -273,50 +272,29 @@ def apply_overrides(instance, files, force):
 
 
 DEFAULT_SERVER_PROPERTIES = b"level-type=minecraft:normal\nlevel-name=world\ndifficulty=normal\n"
-RESOURCE_PACK_PROMPT = {"text": "整合包补充汉化，接受后显示中文"}
+LEGACY_TRANSLATION_URL = re.compile(
+    rf"https://github\.com{re.escape(GITHUB_PREFIX)}[A-Za-z0-9][A-Za-z0-9._-]*/"
+    r"modpack-neoforge-1\.21\.1-zh_cn-[0-9a-f]{12}\.zip"
+)
+LEGACY_TRANSLATION_KEYS = {"resource-pack", "resource-pack-sha1", "require-resource-pack", "resource-pack-prompt"}
 
 
-def resource_pack_properties():
-    path = BUNDLE / "server-resource-pack.json"
-    if regular_file_mode(path) is None:
-        return {}
-    data = json.loads(path.read_text(encoding="utf-8"))
-    if (not isinstance(data, dict) or not isinstance(data.get("url"), str) or not data["url"]
-            or not isinstance(data.get("sha1"), str) or not re.fullmatch(r"[0-9a-f]{40}", data["sha1"])):
-        raise ValueError(f"invalid resource pack URL or SHA-1 in {path.name}")
-    return {
-        "resource-pack": data["url"],
-        "resource-pack-sha1": data["sha1"],
-        "require-resource-pack": "false",
-        "resource-pack-prompt": json.dumps(RESOURCE_PACK_PROMPT, ensure_ascii=False, separators=(",", ":")),
-    }
-
-
-def escape_property(value):
-    # Java's Unicode escapes represent UTF-16 code units, including surrogate pairs.
-    encoded = value.encode("utf-16-be")
-    result = []
-    for index in range(0, len(encoded), 2):
-        code = (encoded[index] << 8) | encoded[index + 1]
-        char = chr(code)
-        if not 32 <= code <= 126:
-            result.append(f"\\u{code:04x}")
-        elif char in "\\:=#!" or (index == 0 and char == " "):
-            result.append("\\" + char)
-        else:
-            result.append(char)
-    return "".join(result).encode("ascii")
+def unescape_property(value):
+    escapes = {"t": "\t", "n": "\n", "r": "\r", "f": "\f", "u": "\0"}
+    return re.sub(r"\\(?:u([0-9a-fA-F]{4})|(.))",
+                  lambda item: chr(int(item[1], 16)) if item[1] else escapes.get(item[2], item[2]),
+                  value.decode("latin-1"))
 
 
 def property_records(text):
-    """Yield raw bytes, logical key, last line ending and unfinished continuation."""
+    """Yield raw bytes and the logical key and value of each property."""
     lines = iter(re.findall(rb"([^\r\n]*)(\r\n|\r|\n)|([^\r\n]+)\Z", text))
     for body, ending, tail in lines:
         body = body or tail
         raw = [body + ending]
         logical = body.lstrip(b" \t\f")
         if not logical or logical.startswith((b"#", b"!")):
-            yield raw[0], None, ending, False
+            yield raw[0], None, None
             continue
         continued = (len(body) - len(body.rstrip(b"\\"))) % 2
         while continued:
@@ -329,49 +307,27 @@ def property_records(text):
             raw.append(body + ending)
             logical += body.lstrip(b" \t\f")
             continued = (len(body) - len(body.rstrip(b"\\"))) % 2
-        match = re.match(rb"(?:\\.|[^\\ \t\f:=])+", logical)
-        key = None
-        if match:
-            escapes = {"t": "\t", "n": "\n", "r": "\r", "f": "\f", "u": "\0"}
-            key = re.sub(r"\\(?:u([0-9a-fA-F]{4})|(.))",
-                         lambda item: chr(int(item[1], 16)) if item[1] else escapes.get(item[2], item[2]),
-                         match[0].decode("latin-1"))
-        yield b"".join(raw), key, ending, bool(continued)
+        match = re.match(rb"((?:\\.|[^\\ \t\f:=])+)[ \t\f]*[:=]?[ \t\f]*(.*)", logical)
+        key = unescape_property(match[1]) if match else None
+        value = unescape_property(match[2]) if key == "resource-pack" else None
+        yield b"".join(raw), key, value
 
 
-def update_server_properties(path, values):
+def update_server_properties(path):
     mode = regular_file_mode(path)
-    if mode is not None and not values:
-        return
-    text = path.read_bytes() if mode is not None else DEFAULT_SERVER_PROPERTIES
-    entries = {key: key.encode("ascii") + b"=" + escape_property(value) for key, value in values.items()}
-    parts, seen, updated = [], set(), set()
-    continued = False
-    for raw, key, ending, continued in property_records(text):
-        if key in entries:
-            seen.add(key)
-            replacement = entries[key] + ending
-            if replacement != raw:
-                updated.add(key)
-            raw = replacement
-            continued = False
-        parts.append(raw)
-    missing = [key for key in entries if key not in seen]
-    if missing:
-        first_newline = re.search(rb"\r\n|\r|\n", text)
-        newline = first_newline[0] if first_newline else b"\n"
-        if parts and not parts[-1].endswith((b"\n", b"\r")):
-            parts.append(newline)
-        if continued:
-            parts.append(ending or newline)
-        parts.extend(entries[key] + newline for key in missing)
-    if mode is None or missing or updated:
+    if mode is None:
         with atomic_output(path, mode) as output:
-            output.write(b"".join(parts))
-        if updated:
-            print(f"Updated {', '.join(key for key in entries if key in updated)} in {path.name}")
-        if missing:
-            print(f"Added {', '.join(missing)} to {path.name}")
+            output.write(DEFAULT_SERVER_PROPERTIES)
+        return
+
+    records = list(property_records(path.read_bytes()))
+    urls = [value for _, key, value in records if key == "resource-pack"]
+    # Leave mixed duplicate URLs alone because the companion properties may belong to a custom pack.
+    if not urls or not all(LEGACY_TRANSLATION_URL.fullmatch(url) for url in urls):
+        return
+    with atomic_output(path, mode) as output:
+        output.write(b"".join(raw for raw, key, _ in records if key not in LEGACY_TRANSLATION_KEYS))
+    print(f"Removed legacy translation resource pack settings from {path.name}")
 
 
 def check_mod_targets(instance, mods, expected):
@@ -461,7 +417,6 @@ def install(args):
     check_mod_targets(instance, mods, expected)
     overrides = plan_overrides(instance)
     regular_file_mode(instance_path(instance, "server.properties"))
-    pack_properties = resource_pack_properties()
     regular_file_mode(instance_path(instance, "user_jvm_args.txt"))
     if args.accept_eula:
         regular_file_mode(instance_path(instance, "eula.txt"))
@@ -480,7 +435,7 @@ def install(args):
         print(f"Checked {len(staged)} downloadable server JAR(s)")
         apply_overrides(instance, overrides, args.force)
         ensure_jvm_args(instance_path(instance, "user_jvm_args.txt"))
-        update_server_properties(instance_path(instance, "server.properties"), pack_properties)
+        update_server_properties(instance_path(instance, "server.properties"))
 
         with publish_mods(changes, mods) as commit:
             errors = verify(instance, expected)

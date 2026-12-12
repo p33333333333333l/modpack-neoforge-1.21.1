@@ -1,6 +1,6 @@
 import hashlib
 import io
-import json
+import os
 import tempfile
 from argparse import Namespace
 from pathlib import Path
@@ -10,6 +10,10 @@ from unittest.mock import patch
 
 from tools import install_server
 import verify_pack
+
+
+LEGACY_PACK_URL = (f"https://github.com{install_server.GITHUB_PREFIX}v1.0.0/"
+                   "modpack-neoforge-1.21.1-zh_cn-012345abcdef.zip").encode("ascii")
 
 
 class JarResponse(io.BytesIO):
@@ -160,54 +164,79 @@ class InstallServerTests(unittest.TestCase):
         self.assertEqual(path.read_bytes(), b"-Xmx8G\n")
         self.assertEqual(list(path.parent.iterdir()), [path])
 
-    def test_install_updates_properties_after_overrides(self):
-        digest = "a" * 40
-        metadata = {"url": "https://example.com/zh_cn.zip?test=value", "sha1": digest, "asset": "zh_cn.zip"}
-        (self.bundle / "server-resource-pack.json").write_text(json.dumps(metadata), encoding="utf-8")
-        (self.bundle / "overrides" / "server" / "server.properties").write_bytes(
-            b"# resource-pack=comment\\\r\n"
-            b"motd=Test server\r\n"
-            b"  resource-pack : old\\\r\n"
-            b"    url\r\n"
-            b"level-name=custom\\\r\n"
-            b"    world\r\n"
-            b"resource-pack-sha\\u0031=old\r\n"
-            b"require-resource-pack true\r\n"
-            b"# keep this line")
-        args = Namespace(target=self.instance, skip_neoforge=True, force=False,
-                         allow_missing=False, accept_eula=False)
-        with patch("verify_pack.load_lock", return_value={"server": {}}), \
-                patch("verify_pack.verify", return_value=[]), patch("sys.stdout", io.StringIO()) as output:
-            self.assertEqual(install_server.install(args), 0)
-        self.assertIn("Updated resource-pack, resource-pack-sha1, require-resource-pack", output.getvalue())
-        self.assertIn("Added resource-pack-prompt", output.getvalue())
-        path = self.instance / "server.properties"
-        expected = (
-            b"# resource-pack=comment\\\r\n"
-            b"motd=Test server\r\n"
-            b"resource-pack=https\\://example.com/zh_cn.zip?test\\=value\r\n"
-            b"level-name=custom\\\r\n"
-            b"    world\r\n"
-            b"resource-pack-sha1=" + digest.encode("ascii") + b"\r\n"
-            b"require-resource-pack=false\r\n"
-            b"# keep this line\r\n"
-            b'resource-pack-prompt={"text"\\:"\\u6574\\u5408\\u5305\\u8865\\u5145\\u6c49\\u5316'
-            b'\\uff0c\\u63a5\\u53d7\\u540e\\u663e\\u793a\\u4e2d\\u6587"}\r\n')
-        self.assertEqual(path.read_bytes(), expected)
-        with patch.object(install_server, "atomic_output") as write:
-            install_server.update_server_properties(path, install_server.resource_pack_properties())
-            write.assert_not_called()
-
-    def test_server_properties_defaults_and_missing_metadata(self):
+    def test_install_removes_legacy_properties_and_keeps_unrelated_bytes(self):
         self.instance.mkdir()
         path = self.instance / "server.properties"
-        values = install_server.resource_pack_properties()
-        self.assertEqual(values, {})
-        install_server.update_server_properties(path, values)
-        self.assertEqual(path.read_bytes(), b"level-type=minecraft:normal\nlevel-name=world\ndifficulty=normal\n")
-        path.write_bytes(b"motd=existing")
-        install_server.update_server_properties(path, values)
-        self.assertEqual(path.read_bytes(), b"motd=existing")
+        escaped_url = LEGACY_PACK_URL.replace(b":", b"\\:", 1)
+        origin, asset = escaped_url.rsplit(b"/", 1)
+        path.write_bytes(
+            b"# resource-pack=comment\\\r\n"
+            b"motd=Test server\r\n"
+            b"  resource-pack : " + origin + b"/\\\r\n"
+            b"    " + asset + b"\r\n"
+            b"level-name=custom\\\r\n"
+            b"    world\n"
+            b"resource-pack-sha\\u0031=old\r\n"
+            b"require-resource-pack false\r\n"
+            b"resource-pack-prompt=old\r\n"
+            b"resource-pack-id=local\r"
+            b"# keep this line")
+        if os.name == "posix":
+            path.chmod(0o640)
+        self.assertEqual(self.install_jars([]), 0)
+        expected = (b"# resource-pack=comment\\\r\nmotd=Test server\r\nlevel-name=custom\\\r\n"
+                    b"    world\nresource-pack-id=local\r# keep this line")
+        self.assertEqual(path.read_bytes(), expected)
+        if os.name == "posix":
+            self.assertEqual(path.stat().st_mode & 0o777, 0o640)
+        inode = path.stat().st_ino
+        self.assertEqual(self.install_jars([]), 0)
+        self.assertEqual(path.read_bytes(), expected)
+        self.assertEqual(path.stat().st_ino, inode)
+
+    def test_new_install_ignores_leftover_resource_pack_metadata(self):
+        # Extracting a new server ZIP over an old one can leave this file in the bundle.
+        metadata = self.bundle / "server-resource-pack.json"
+        metadata.write_bytes(b"not JSON")
+        self.assertEqual(self.install_jars([]), 0)
+        self.assertEqual((self.instance / "server.properties").read_bytes(),
+                         b"level-type=minecraft:normal\nlevel-name=world\ndifficulty=normal\n")
+
+    def test_server_properties_keeps_custom_packs(self):
+        self.instance.mkdir()
+        path = self.instance / "server.properties"
+        for urls in (
+            (),
+            (b"",),
+            (LEGACY_PACK_URL.replace(b"github.com", b"example.com"),),
+            (LEGACY_PACK_URL.replace(b"releases/download", b"releases/other"),),
+            (LEGACY_PACK_URL.replace(b"012345abcdef", b"012345ABCDEF"),),
+            (LEGACY_PACK_URL + b"?custom=true",),
+            (b"https\\://example.com/custom.zip",),
+            (LEGACY_PACK_URL, b"https://example.com/custom.zip"),
+            (b"https://example.com/custom.zip", LEGACY_PACK_URL),
+        ):
+            with self.subTest(urls=urls):
+                original = (b"# resource-pack=" + LEGACY_PACK_URL + b"\r\n"
+                            + b"".join(b"resource-pack=" + url + b"\r\n" for url in urls)
+                            + b"resource-pack-sha1=custom\r\nrequire-resource-pack=true\r\n"
+                              b"resource-pack-prompt=custom")
+                path.write_bytes(original)
+                with patch.object(install_server, "atomic_output") as write:
+                    install_server.update_server_properties(path)
+                    write.assert_not_called()
+                self.assertEqual(path.read_bytes(), original)
+
+    def test_failed_legacy_resource_pack_cleanup_keeps_original(self):
+        self.instance.mkdir()
+        path = self.instance / "server.properties"
+        original = b"resource-pack=" + LEGACY_PACK_URL + b"\nmotd=existing\n"
+        path.write_bytes(original)
+        with patch.object(install_server.os, "fsync", side_effect=OSError("disk full")):
+            with self.assertRaisesRegex(OSError, "disk full"):
+                install_server.update_server_properties(path)
+        self.assertEqual(path.read_bytes(), original)
+        self.assertEqual(list(self.instance.iterdir()), [path])
 
     def test_source_url_validates_host_scheme_and_quotes_spaces(self):
         entry = {

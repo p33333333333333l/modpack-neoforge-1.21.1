@@ -11,6 +11,7 @@ from unittest.mock import patch
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from tools import build_release
+from tools.install_server import GITHUB_PREFIX
 from verify_pack import BASELINE
 
 
@@ -20,37 +21,29 @@ class TranslationPackTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         root = Path(temporary.name).resolve()
         self.source = root / "zh_cn"
-        self.staging = root / "dist"
-        self.staging.mkdir()
+        self.client = root / "client.mrpack"
         self.lang = self.source / "assets" / "example" / "lang" / "zh_cn.json"
         self.lang.parent.mkdir(parents=True)
-        self.meta = self.source / "pack.mcmeta"
-        self.meta.write_text('{"pack":{"pack_format":34,"description":"整合包补充汉化"}}', encoding="utf-8")
+        self.credits = self.source / "CREDITS.md"
+        self.credits.write_text("译文署名", encoding="utf-8")
         (self.source / "assets" / ".gitkeep").touch()
+
+    def build_client(self):
+        with ZipFile(self.client, "w", ZIP_DEFLATED) as archive:
+            build_release.add_client_translations(archive, self.source)
 
     def test_deterministic_archive_and_canonical_json(self):
         self.lang.write_text('{\n  "z": "末尾", "a": "开头"\n}\n', encoding="utf-8")
-        with patch.dict(os.environ, {"GITHUB_REF_TYPE": "branch", "GITHUB_REF_NAME": "main"}):
-            first = build_release.build_translation_pack(self.source, self.staging)
-        archive_path = self.staging / first["asset"]
-        before = archive_path.read_bytes()
+        self.build_client()
+        before = self.client.read_bytes()
         self.lang.write_text('{"a":"开头","z":"末尾"}', encoding="utf-8")
-        self.meta.write_text('{\n"pack": {"description": "整合包补充汉化", "pack_format": 34}}', encoding="utf-8")
         os.utime(self.lang, (1700000000, 1700000000))
         self.lang.chmod(0o600)
-        with patch.dict(os.environ, {"GITHUB_REF_TYPE": "tag", "GITHUB_REF_NAME": "v1.2.3"}):
-            second = build_release.build_translation_pack(self.source, self.staging)
-        self.assertEqual(first["asset"], second["asset"])
-        self.assertEqual(first["sha1"], second["sha1"])
-        self.assertEqual(first["sha1"], hashlib.sha1(before).hexdigest())
-        self.assertEqual(first["asset"], f"modpack-neoforge-1.21.1-zh_cn-{first['sha1'][:12]}.zip")
-        self.assertEqual(first["url"], "https://github.com/p33333333333333l/modpack-neoforge-1.21.1/"
-                                      f"releases/download/latest/{first['asset']}")
-        self.assertEqual(second["url"], first["url"].replace("/latest/", "/v1.2.3/"))
-        self.assertEqual(before, archive_path.read_bytes())
-        with ZipFile(archive_path) as archive:
-            lang = "assets/example/lang/zh_cn.json"
-            self.assertEqual(archive.namelist(), [lang, "pack.mcmeta"])
+        self.build_client()
+        self.assertEqual(before, self.client.read_bytes())
+        with ZipFile(self.client) as archive:
+            lang = "overrides/kubejs/assets/example/lang/zh_cn.json"
+            self.assertEqual(archive.namelist(), [lang, "overrides/kubejs/zh_cn-CREDITS.md"])
             self.assertEqual(archive.read(lang), '{"a":"开头","z":"末尾"}'.encode("utf-8"))
             for entry in archive.infolist():
                 self.assertEqual(entry.date_time, (1980, 1, 1, 0, 0, 0))
@@ -62,22 +55,26 @@ class TranslationPackTests(unittest.TestCase):
             with self.subTest(content=content):
                 self.lang.write_text(content, encoding="utf-8")
                 with self.assertRaisesRegex(ValueError, "zh_cn.json: expected a JSON object of string values"):
-                    build_release.build_translation_pack(self.source, self.staging)
+                    self.build_client()
 
     def test_translation_symlink_is_rejected(self):
-        self.lang.symlink_to(self.meta)
-        with self.assertRaisesRegex(ValueError, "symlink in translation pack"):
-            build_release.build_translation_pack(self.source, self.staging)
+        self.lang.symlink_to(self.credits)
+        with self.assertRaisesRegex(ValueError, "symlinked translation file"):
+            self.build_client()
 
-    def test_translation_pack_uses_local_git_tag_when_env_unset(self):
+    def test_missing_translations_or_credits_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "missing client translations"):
+            self.build_client()
         self.lang.write_text('{"a":"测试"}', encoding="utf-8")
+        self.credits.unlink()
+        with self.assertRaisesRegex(ValueError, "CREDITS.md"):
+            self.build_client()
+
+    def test_release_uses_local_git_tag_when_env_unset(self):
         env = {k: v for k, v in os.environ.items() if k not in ("GITHUB_REF_TYPE", "GITHUB_REF_NAME")}
         with patch.dict(os.environ, env, clear=True), \
                 patch.object(build_release, "git", return_value="v1.2.3"):
-            version, tag = build_release.release_version()
-            pack = build_release.build_translation_pack(self.source, self.staging)
-        self.assertEqual((version, tag), ("v1.2.3", "v1.2.3"))
-        self.assertIn("/releases/download/v1.2.3/", pack["url"])
+            self.assertEqual(build_release.release_version(), "v1.2.3")
 
 
 class BuildReleaseTests(unittest.TestCase):
@@ -144,7 +141,7 @@ class BuildReleaseTests(unittest.TestCase):
             (root / license_path).parent.mkdir()
             (root / license_path).write_text("Fixture license", encoding="utf-8")
 
-            patched_url = f"https://github.com{build_release.GITHUB_PREFIX}latest/patched.jar"
+            patched_url = f"https://github.com{GITHUB_PREFIX}latest/patched.jar"
             fixtures = (
                 ("both", "mods/shared.jar", {"provider": "modrinth", "url": "https://cdn.modrinth.com/shared.jar"}),
                 ("client", "mods/patched.jar", {"provider": "github", "url": patched_url, "license": license_path}),
@@ -210,24 +207,27 @@ class BuildReleaseTests(unittest.TestCase):
                                  server.read(f"overrides/server/world/datapacks/{preset}"))
                 self.assertEqual(client.read("overrides/configureddefaults/config/promaid-common.toml"),
                                  server.read("overrides/server/config/promaid-common.toml"))
-                translation = json.loads(server.read("server-resource-pack.json"))
+                self.assertNotIn("server-resource-pack.json", server.namelist())
+                self.assertFalse(any(name.endswith("/lang/zh_cn.json") for name in server.namelist()))
+                source = root / "translations/zh_cn"
+                self.assertIn("overrides/kubejs/assets/infiniterailways/lang/zh_cn.json", client.namelist())
+                for path in source.glob("assets/*/lang/zh_cn.json"):
+                    target = f"overrides/kubejs/{path.relative_to(source).as_posix()}"
+                    self.assertEqual(json.loads(client.read(target)), json.loads(path.read_bytes()))
+                self.assertEqual(client.read("overrides/kubejs/zh_cn-CREDITS.md"), (source / "CREDITS.md").read_bytes())
+                self.assertIn("overrides/kubejs/assets/minecraft/lang/zh_cn.json", client.namelist())
+                for path in ("config/heracles/tutorial.html", "packmenu/resources/assets/packmenu/texts/supporters.txt"):
+                    self.assertEqual(client.read(f"overrides/configureddefaults/{path}"),
+                                     (root / "overrides/client/configureddefaults" / path).read_bytes())
 
-            translation_asset = translation["asset"]
             self.assertEqual(set(path.name for path in dist.iterdir()), {
-                client_asset, server_asset, translation_asset, "RELEASE_NOTES.md", "patched.jar",
+                client_asset, server_asset, "RELEASE_NOTES.md", "patched.jar",
             })
             self.assertEqual((dist / "patched.jar").read_bytes(), b"mods/patched.jar")
             notes = (dist / "RELEASE_NOTES.md").read_text(encoding="utf-8")
-            for text in (client_asset, server_asset, translation_asset, "mods/manual.jar", "Fixture license"):
+            for text in (client_asset, server_asset, "补充汉化随客户端更新", "mods/manual.jar", "Fixture license"):
                 self.assertIn(text, notes)
-            translation_zip = dist / translation_asset
-            sha1 = hashlib.sha1(translation_zip.read_bytes()).hexdigest()
-            self.assertEqual(translation["sha1"], sha1)
-            self.assertEqual(translation_asset, f"{build_release.SLUG}-zh_cn-{sha1[:12]}.zip")
-            self.assertEqual(translation["url"], f"https://github.com{build_release.GITHUB_PREFIX}v1/{translation_asset}")
-            with ZipFile(translation_zip) as archive:
-                self.assertIsNone(archive.testzip())
-                self.assertIn("assets/infiniterailways/lang/zh_cn.json", archive.namelist())
+            self.assertNotIn("-zh_cn-", notes)
 
     def test_make_index_sets_env_and_skips_null_source(self):
         entries = [
@@ -295,9 +295,8 @@ class BuildReleaseTests(unittest.TestCase):
                 },
             }]
             baseline = {"minecraft": "1.21.1", "neoforge": "21.1.268", "java": 21}
-            pack = {"asset": "zh_cn.zip", "sha1": "a" * 40, "url": "https://example.com/zh_cn.zip"}
             with patch.object(build_release, "ROOT", root):
-                notes = build_release.release_notes(entries, baseline, "v1", "c.mrpack", "s.zip", pack)
+                notes = build_release.release_notes(entries, baseline, "v1", "c.mrpack", "s.zip")
             self.assertIn("<summary>Custom-Apache-2.0</summary>", notes)
             self.assertIn("Apache License", notes)
 

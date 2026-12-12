@@ -1,7 +1,9 @@
 {
+  "packmenu.akliz": "加入 Akliz 推广计划",
+  "packmenu.custom_button": "支持者名单",
   "packmenu.realms": "Realms 已禁用",
   "packmenu.support": "支持",
-  "packmenu.support.modpack": "支持这个整合包!",
-  "packmenu.support1": "整合包菜单!",
-  "packmenu.supporters": "感谢您的支持!"
+  "packmenu.support.modpack": "支持这个整合包！",
+  "packmenu.support1": "整合包菜单",
+  "packmenu.supporters": "感谢你的支持！"
 }

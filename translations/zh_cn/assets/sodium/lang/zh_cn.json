@@ -1,0 +1,4 @@
+{
+  "sodium.options.use_spherical_render_fog.name": "使用球形迷雾",
+  "sodium.options.use_spherical_render_fog.tooltip": "启用后，渲染距离边缘的迷雾会以玩家为中心，按球形而非圆柱形计算。这样能减少需要渲染的区块，有助于提升性能，但也会改变视野边缘的景象。"
+}

@@ -1,0 +1,9 @@
+{
+  "commands.neoforge.tags.page_info": "%s <第 %s 页，共 %s 页>",
+  "neoforge.configgui.maxAdhocChannelLimit": "临时频道数量上限",
+  "neoforge.configgui.maxAdhocChannelLimit.tooltip": "每个网络连接最多能注册的临时频道数。",
+  "neoforge.configgui.splitPacketMaxSizeLimitMb": "分片数据包大小上限（MB）",
+  "neoforge.configgui.splitPacketMaxSizeLimitMb.tooltip": "数据包重组后的最大大小，单位为 MB。超过此限制时，客户端会断开连接。",
+  "neoforge.network.adhoc_channels.too_many": "注册的临时频道过多。",
+  "neoforge.network.packet_splitter.too_big": "收到的分片数据包超出了大小限制。"
+}

@@ -2,6 +2,7 @@
   "block.railwaysuntold.dead_end": "尽头",
   "block.railwaysuntold.start": "起点",
   "entity.railwaysuntold.starting_train": "起始列车",
+  "itemGroup.railwaysuntold": "铁路秘闻（Railways Untold）",
   "railwaysuntold.configuration.allAvoidance": "避障",
   "railwaysuntold.configuration.bankingCurves": "弯道超高",
   "railwaysuntold.configuration.branchesEnabled": "启用支线",
