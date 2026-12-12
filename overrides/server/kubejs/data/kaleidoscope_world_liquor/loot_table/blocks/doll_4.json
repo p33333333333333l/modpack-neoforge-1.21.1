@@ -1,0 +1,11 @@
+{
+  "neoforge:conditions": [{"type": "neoforge:item_exists", "item": "kaleidoscope_world_liquor:doll_4"}],
+  "type": "minecraft:block",
+  "random_sequence": "kaleidoscope_world_liquor:blocks/doll_4",
+  "pools": [{
+    "bonus_rolls": 0.0,
+    "rolls": 1.0,
+    "conditions": [{"condition": "minecraft:survives_explosion"}],
+    "entries": [{"type": "minecraft:item", "name": "kaleidoscope_world_liquor:doll_4"}]
+  }]
+}

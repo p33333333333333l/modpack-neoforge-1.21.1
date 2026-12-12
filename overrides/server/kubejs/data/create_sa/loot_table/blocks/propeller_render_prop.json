@@ -1,0 +1,10 @@
+{
+  "neoforge:conditions": [{"type": "neoforge:item_exists", "item": "create_sa:propeller_render_prop"}],
+  "type": "minecraft:block",
+  "random_sequence": "create_sa:blocks/propeller_render_prop",
+  "pools": [{
+    "rolls": 1.0,
+    "conditions": [{"condition": "minecraft:survives_explosion"}],
+    "entries": [{"type": "minecraft:item", "name": "create_sa:propeller_render_prop"}]
+  }]
+}

@@ -15,8 +15,10 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 if __package__:
     from .install_server import fetch_mods
+    from .i18n_fallback import add_client_i18n_fallback
 else:
     from install_server import fetch_mods
+    from i18n_fallback import add_client_i18n_fallback
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,13 +32,14 @@ CLIENT_SHARED_FROM_SERVER = (
     (SERVER_PRESET, f"datapacks/{Path(SERVER_PRESET).name}"),
     ("config/promaid-common.toml", "configureddefaults/config/promaid-common.toml"),
     ("kubejs/server_scripts/country_roads.js", "kubejs/server_scripts/country_roads.js"),
-    ("kubejs/data/wanzi/recipe/matrix_enchanter.json", "kubejs/data/wanzi/recipe/matrix_enchanter.json"),
-    ("kubejs/data/easymagic/tags/block/unaltered_enchanting_tables.json",
-     "kubejs/data/easymagic/tags/block/unaltered_enchanting_tables.json"),
+    ("kubejs/data", "kubejs/data"),
 )
 REQUIRED_OVERRIDES = {
     "client": ("configureddefaults/config/infiniterailways-common.toml",),
-    "server": ("config/infiniterailways-common.toml", *(source for source, _ in CLIENT_SHARED_FROM_SERVER)),
+    "server": ("config/infiniterailways-common.toml", SERVER_PRESET, "config/DistantHorizons.toml",
+               "kubejs/data/wanzi/recipe/matrix_enchanter.json",
+               "kubejs/data/easymagic/tags/block/unaltered_enchanting_tables.json",
+               "config/promaid-common.toml", "kubejs/server_scripts/country_roads.js"),
 }
 SIDE_NAMES = {"client": "仅客户端", "server": "仅服务端", "both": "双端"}
 
@@ -187,6 +190,10 @@ def release_notes(entries, baseline, version, client_asset, server_asset):
     if hosted:
         lines += ["", "## 随包发布的补丁版", ""]
         for entry, asset in hosted:
+            if entry["source"].get("build_tool"):
+                lines.append(f"- `{asset}`（{SIDE_NAMES[entry['side']]}）：整合包自有兼容模组，"
+                             f"由 `{entry['source']['build_tool']}` 构建，安装时自动下载。")
+                continue
             upstream = entry["source"].get("upstream", {})
             tool = entry["source"].get("patch_tool")
             origin = f"整合包补丁 `{tool}`" if tool else f"上游补丁提交 `{upstream.get('patch_commit', '?')}`"
@@ -226,7 +233,14 @@ def build():
     server_asset = f"{SLUG}-server-{version}.zip"
     notes_asset = "RELEASE_NOTES.md"
     CACHE.mkdir(exist_ok=True)
-    downloads = fetch_mods(entries, lambda entry: CACHE / entry["sha256"].lower(), strict_cache=True)
+    # Before the first release the newly compiled JAR exists only in dist/.
+    local = {entry["sha256"]: DIST / asset for entry, asset in self_hosted(entries)
+             if entry["source"].get("build_tool") and (DIST / asset).is_file()}
+
+    def artifact(entry):
+        return local.get(entry["sha256"], CACHE / entry["sha256"].lower())
+
+    downloads = fetch_mods(entries, artifact, strict_cache=True)
     computed = sum(entry["source"] is not None and "sha512" not in entry["source"] for entry in entries)
     print(f"Verified {len(downloads)} downloadable file(s) against SHA-256, "
           f"including {len(downloads) - computed} against a locked SHA-512.")
@@ -239,6 +253,7 @@ def build():
             archive.writestr("modrinth.index.json", json.dumps(index, indent=2, ensure_ascii=False) + "\n")
             add_overrides(archive, "client", "overrides")
             add_client_translations(archive, ROOT / "translations" / "zh_cn")
+            add_client_i18n_fallback(archive, ROOT / "translations" / "i18n_fallback")
             for source_rel, target_rel in CLIENT_SHARED_FROM_SERVER:
                 add_override_tree(archive, ROOT / "overrides" / "server" / source_rel, f"overrides/{target_rel}")
         with ZipFile(staging / server_asset, "w", ZIP_DEFLATED) as archive:
@@ -250,7 +265,7 @@ def build():
             release_notes(entries, BASELINE, version, client_asset, server_asset), encoding="utf-8")
         extra = []
         for entry, asset in self_hosted(entries):
-            shutil.copyfile(CACHE / entry["sha256"].lower(), staging / asset)
+            shutil.copyfile(artifact(entry), staging / asset)
             extra.append(asset)
         for name in (client_asset, server_asset, notes_asset, *dict.fromkeys(extra)):
             (staging / name).replace(DIST / name)

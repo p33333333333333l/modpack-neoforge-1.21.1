@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {"type": "neoforge:item_exists", "item": "twilightforest:ore_meter"},
+    {"type": "neoforge:item_exists", "item": "twilightforest:pocket_watch"},
+    {"type": "neoforge:item_exists", "item": "twilightforest:moon_dial"},
+    {"type": "neoforge:item_exists", "item": "twilightforest:crumble_horn"},
+    {"type": "neoforge:item_exists", "item": "twilightforest:peacock_feather_fan"},
+    {"type": "neoforge:item_exists", "item": "twilightforest:moonworm_queen"},
+    {"type": "neoforge:item_exists", "item": "twilightforest:transformation_powder"}
+  ],
+  "type": "minecraft:advancement_reward",
+  "random_sequence": "kaleidoscope_dim_wine:advancements/twilightforest_wine",
+  "pools": [{
+    "bonus_rolls": 0.0,
+    "rolls": 2.0,
+    "entries": [
+      {
+        "type": "minecraft:item",
+        "name": "minecraft:nether_star",
+        "functions": [{"function": "minecraft:set_count", "add": false, "count": 3.0}]
+      },
+      {"type": "minecraft:item", "name": "twilightforest:ore_meter"},
+      {"type": "minecraft:item", "name": "twilightforest:pocket_watch"},
+      {"type": "minecraft:item", "name": "twilightforest:moon_dial"},
+      {"type": "minecraft:item", "name": "twilightforest:crumble_horn"},
+      {"type": "minecraft:item", "name": "twilightforest:peacock_feather_fan"},
+      {"type": "minecraft:item", "name": "twilightforest:moonworm_queen"},
+      {"type": "minecraft:item", "name": "twilightforest:transformation_powder"}
+    ]
+  }]
+}

@@ -33,17 +33,20 @@ jobs:
         run: |
           python3 -B -m unittest discover -s tests
           node tests/test_country_roads.js
-      - name: Build client pack and server bundle
-        run: python3 -B tools/build_release.py
-      - name: Verify server bundle with Java 21
+      - name: Build both packs and verify the server bundle with Java 21
         shell: bash
         run: |
           export JAVA_HOME="${JAVA_HOME_21_X64:?}"
           export PATH="$JAVA_HOME/bin:$PATH"
           java -version
           work=$(mktemp -d)
+          mkdir -p "$work/server/mods"
+          python3 -B -c 'from pathlib import Path; import sys; from tools.install_server import install_neoforge; from verify_pack import BASELINE; install_neoforge(Path(sys.argv[1]), BASELINE["neoforge"])' "$work/server"
+          python3 -B tools/wanzi_compat/build.py --java-home "$JAVA_HOME" --libraries "$work/server/libraries" --side server
+          python3 -B tools/build_release.py
+          cp dist/wanzi-compat-*.jar "$work/server/mods/"
           unzip -q dist/*-server-*.zip -d "$work/bundle"
-          python3 -B "$work/bundle/install_server.py" "$work/server"
+          python3 -B "$work/bundle/install_server.py" "$work/server" --skip-neoforge
           python3 -B verify_pack.py pack.lock.json server "$work/server"
           preset=world/datapacks/reterraforged-preset-1.21.1.zip
           cmp "overrides/server/$preset" "$work/server/$preset"
@@ -65,6 +68,17 @@ jobs:
           commit=$(git rev-parse HEAD)
 
           if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            # Both installers use immutable JAR filenames under latest, even for version tags.
+            python3 -B - <<'PY'
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          from tools.install_server import fetch_mods
+          from verify_pack import load_lock
+          with TemporaryDirectory() as tmp:
+              locked = load_lock(Path('pack.lock.json'))['server'].values()
+              built = [e for e in locked if (e['source'] or {}).get('build_tool')]
+              fetch_mods(built, lambda e: Path(tmp) / Path(e['path']).name)
+          PY
             tag="$GITHUB_REF_NAME"
             title="Pack $tag"
             create_options=(--verify-tag --latest=false)

@@ -1,0 +1,33 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "wanzi_compat"
+version = "1.0.0"
+displayName = "Wanzi Compat"
+description = "Compatibility fixes for the Wanzi modpack."
+
+[[dependencies.wanzi_compat]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1]"
+side = "BOTH"
+
+[[dependencies.wanzi_compat]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.268]"
+side = "BOTH"
+
+[[dependencies.wanzi_compat]]
+modId = "crittersandcompanions"
+type = "required"
+versionRange = "[2.7.1]"
+side = "BOTH"
+
+[[dependencies.wanzi_compat]]
+modId = "kaleidoscope_prestige"
+type = "required"
+versionRange = "[1.0]"
+side = "BOTH"

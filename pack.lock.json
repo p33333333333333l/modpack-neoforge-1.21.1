@@ -3557,6 +3557,18 @@
   },
   {
    "side": "both",
+   "path": "mods/wanzi-compat-1.0.0.jar",
+   "sha256": "f3cee355f9c1083b2652d1ca7a18573e8e56799f02bee329a107ed52875e774a",
+   "version": "1.0.0",
+   "source": {
+    "provider": "github",
+    "build_tool": "tools/wanzi_compat/build.py",
+    "url": "https://github.com/p33333333333333l/modpack-neoforge-1.21.1/releases/download/latest/wanzi-compat-1.0.0.jar",
+    "sha512": "053473eb9c86c2a4ba2300a1f33f58596cbbd416dd49b95ba8ef7b915fa405f64efa04cbe6aba0cbbaa8fe7444c9281eccd08b969a30e33b736752f53d968f01"
+   }
+  },
+  {
+   "side": "both",
    "path": "mods/waystones-neoforge-1.21.1-21.1.48.jar",
    "sha256": "55d35d06bc273a97324c0a24728d199dc9e42f43c57f62d3ec61969eb09bae06",
    "version": "21.1.48+neoforge-1.21.1",

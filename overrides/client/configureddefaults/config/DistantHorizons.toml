@@ -2,3 +2,7 @@ _version = 6
 
 [client]
 	quickEnableRendering = false
+
+[common.worldGenerator]
+	generatorPlan = "CHUNKS_ONLY"
+	chunkGeneratorMode = "PRE_EXISTING_ONLY"

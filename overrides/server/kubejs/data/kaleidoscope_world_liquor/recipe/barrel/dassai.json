@@ -1,0 +1,8 @@
+{
+  "type": "kaleidoscope_tavern:barrel",
+  "carrier": {"item": "kaleidoscope_tavern:empty_bottle"},
+  "fluid": "minecraft:water",
+  "ingredients": [{"item": "stardewcraft:rice"}],
+  "result": {"id": "kaleidoscope_world_liquor:dassai"},
+  "unit_time": 2400
+}

@@ -1,0 +1,10 @@
+{
+  "neoforge:conditions": [{"type": "neoforge:item_exists", "item": "kaleidoscope_dim_wine:mead_essence"}],
+  "type": "minecraft:advancement_reward",
+  "random_sequence": "kaleidoscope_dim_wine:advancements/mead_essence",
+  "pools": [{
+    "bonus_rolls": 0.0,
+    "rolls": 1.0,
+    "entries": [{"type": "minecraft:item", "name": "kaleidoscope_dim_wine:mead_essence"}]
+  }]
+}

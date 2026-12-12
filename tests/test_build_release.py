@@ -131,7 +131,7 @@ class BuildReleaseTests(unittest.TestCase):
             root = Path(directory).resolve()
             cache, dist = root / ".release-cache", root / "dist"
             cache.mkdir()
-            for relative in ("overrides", "translations/zh_cn"):
+            for relative in ("overrides", "translations/zh_cn", "translations/i18n_fallback"):
                 shutil.copytree(repo / relative, root / relative, symlinks=True)
             scripts = ("tools/install_server.py", "verify_pack.py")
             for relative in scripts:
@@ -142,8 +142,10 @@ class BuildReleaseTests(unittest.TestCase):
             (root / license_path).write_text("Fixture license", encoding="utf-8")
 
             patched_url = f"https://github.com{GITHUB_PREFIX}latest/patched.jar"
+            dist.mkdir()
             fixtures = (
-                ("both", "mods/shared.jar", {"provider": "modrinth", "url": "https://cdn.modrinth.com/shared.jar"}),
+                ("both", "mods/shared.jar", {"provider": "github", "url": f"https://github.com{GITHUB_PREFIX}latest/shared.jar",
+                                             "build_tool": "tools/wanzi_compat/build.py"}),
                 ("client", "mods/patched.jar", {"provider": "github", "url": patched_url, "license": license_path}),
                 ("server", "mods/server.jar", {"provider": "modrinth", "url": "https://cdn.modrinth.com/server.jar"}),
                 ("client", "mods/manual.jar", None),
@@ -153,7 +155,9 @@ class BuildReleaseTests(unittest.TestCase):
                 content = path.encode("utf-8")
                 digest = hashlib.sha256(content).hexdigest()
                 entries.append({"side": side, "path": path, "version": "1", "sha256": digest, "source": source})
-                if source is not None:
+                if source and source.get("build_tool"):
+                    (dist / Path(path).name).write_bytes(content)
+                elif source is not None:
                     (cache / digest).write_bytes(content)
             lock = json.dumps({**BASELINE, "files": entries}).encode("utf-8")
             (root / "pack.lock.json").write_bytes(lock)
@@ -203,6 +207,14 @@ class BuildReleaseTests(unittest.TestCase):
                 client_dh = client.read("overrides/configureddefaults/config/DistantHorizons.toml").decode("utf-8")
                 self.assertNotRegex(client_dh, r"(?m)^\s*numberOfThreads\s*=")
                 self.assertRegex(client_dh, r"(?m)^\s*quickEnableRendering\s*=\s*false$")
+                for config in (client_dh, server.read("overrides/server/config/DistantHorizons.toml").decode()):
+                    dh = ConfigParser()
+                    dh.read_string("[root]\n" + config)
+                    self.assertEqual(dh["common.worldGenerator"]["generatorPlan"], '"CHUNKS_ONLY"')
+                    self.assertEqual(dh["common.worldGenerator"]["chunkGeneratorMode"], '"PRE_EXISTING_ONLY"')
+                for name in server.namelist():
+                    if name.startswith("overrides/server/kubejs/data/"):
+                        self.assertEqual(client.read(name.replace("overrides/server/", "overrides/")), server.read(name))
                 self.assertEqual(client.read(f"overrides/datapacks/{preset}"),
                                  server.read(f"overrides/server/world/datapacks/{preset}"))
                 self.assertEqual(client.read("overrides/configureddefaults/config/promaid-common.toml"),
@@ -222,12 +234,22 @@ class BuildReleaseTests(unittest.TestCase):
                     self.assertEqual(json.loads(client.read(target)), json.loads(path.read_bytes()))
                 self.assertEqual(client.read("overrides/kubejs/zh_cn-CREDITS.md"), (source / "CREDITS.md").read_bytes())
                 self.assertIn("overrides/kubejs/assets/minecraft/lang/zh_cn.json", client.namelist())
-                for path in ("config/heracles/tutorial.html", "packmenu/resources/assets/packmenu/texts/supporters.txt"):
-                    self.assertEqual(client.read(f"overrides/configureddefaults/{path}"),
-                                     (root / "overrides/client/configureddefaults" / path).read_bytes())
+                # An existing packmenu/resources directory suppresses extraction of the built-in menu.
+                self.assertFalse(any("/packmenu/resources/" in name for name in client.namelist()))
+                menu = client.read("overrides/configureddefaults/config/packmenu.cfg").decode()
+                self.assertIn('B:"Draw Panorama"=true', menu)
+                self.assertIn('B:"Enable Logo"=false', menu)
+                for path in ("configureddefaults/config/heracles/tutorial.html", "kubejs/assets/packmenu/texts/supporters.txt"):
+                    self.assertEqual(client.read(f"overrides/{path}"), (root / "overrides/client" / path).read_bytes())
+                fallback = "Wanzi-I18n-Fallback-1.21.1.zip"
+                self.assertIn(f"overrides/resourcepacks/{fallback}", client.namelist())
+                self.assertNotIn(f"overrides/server/resourcepacks/{fallback}", server.namelist())
+                options = client.read("overrides/configureddefaults/options.txt").decode().splitlines()
+                packs = json.loads(next(line.split(":", 1)[1] for line in options if line.startswith("resourcePacks:")))
+                self.assertEqual(packs[0], f"file/{fallback}")
 
             self.assertEqual(set(path.name for path in dist.iterdir()), {
-                client_asset, server_asset, "RELEASE_NOTES.md", "patched.jar",
+                client_asset, server_asset, "RELEASE_NOTES.md", "patched.jar", "shared.jar",
             })
             self.assertEqual((dist / "patched.jar").read_bytes(), b"mods/patched.jar")
             notes = (dist / "RELEASE_NOTES.md").read_text(encoding="utf-8")
