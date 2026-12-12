@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import re
+import stat
 import subprocess
 import sys
 import tempfile
@@ -28,9 +29,12 @@ SERVER_PRESET = "world/datapacks/reterraforged-preset-1.21.1.zip"
 # Shared files kept once under overrides/server/ and copied into the client .mrpack at build time.
 CLIENT_SHARED_FROM_SERVER = (
     (SERVER_PRESET, f"datapacks/{Path(SERVER_PRESET).name}"),
-    ("config/infiniterailways-common.toml", "configureddefaults/config/infiniterailways-common.toml"),
     ("config/promaid-common.toml", "configureddefaults/config/promaid-common.toml"),
 )
+REQUIRED_OVERRIDES = {
+    "client": ("configureddefaults/config/infiniterailways-common.toml",),
+    "server": ("config/infiniterailways-common.toml", *(source for source, _ in CLIENT_SHARED_FROM_SERVER)),
+}
 SIDE_NAMES = {"client": "仅客户端", "server": "仅服务端", "both": "双端"}
 
 
@@ -73,6 +77,23 @@ def add_overrides(archive, side, prefix):
     if not root.is_dir() or root.resolve() != root:
         raise ValueError(f"missing or symlinked overrides/{side}")
     add_override_tree(archive, root, prefix)
+
+
+def check_required_overrides():
+    for side, paths in REQUIRED_OVERRIDES.items():
+        for relative in paths:
+            source = Path("overrides") / side / relative
+            error = f"expected a regular {side} override file: {source.as_posix()}"
+            parent = ROOT
+            try:
+                for component in source.parts[:-1]:
+                    parent /= component
+                    if not stat.S_ISDIR(parent.lstat().st_mode):
+                        raise ValueError(error)
+                if not stat.S_ISREG((ROOT / source).lstat().st_mode):
+                    raise ValueError(error)
+            except FileNotFoundError as exc:
+                raise ValueError(error) from exc
 
 
 def build_translation_pack(root, staging, tag=None):
@@ -197,6 +218,7 @@ def release_notes(entries, baseline, version, client_asset, server_asset, transl
 
 
 def build():
+    check_required_overrides()
     sys.path.insert(0, str(ROOT))
     from verify_pack import BASELINE, load_lock
 
@@ -209,10 +231,6 @@ def build():
     client_asset = f"{SLUG}-{version}.mrpack"
     server_asset = f"{SLUG}-server-{version}.zip"
     notes_asset = "RELEASE_NOTES.md"
-    for source_rel, _ in CLIENT_SHARED_FROM_SERVER:
-        source = ROOT / "overrides" / "server" / source_rel
-        if not source.is_file() or source.is_symlink():
-            raise ValueError(f"expected a regular server override file: overrides/server/{source_rel}")
     CACHE.mkdir(exist_ok=True)
     downloads = fetch_mods(entries, lambda entry: CACHE / entry["sha256"].lower(), strict_cache=True)
     computed = sum(entry["source"] is not None and "sha512" not in entry["source"] for entry in entries)

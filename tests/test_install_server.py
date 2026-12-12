@@ -4,10 +4,17 @@ import json
 import tempfile
 from argparse import Namespace
 from pathlib import Path
+from threading import Event
 import unittest
 from unittest.mock import patch
 
 from tools import install_server
+import verify_pack
+
+
+class JarResponse(io.BytesIO):
+    def geturl(self):
+        return "https://cdn.modrinth.com/"
 
 
 class InstallServerTests(unittest.TestCase):
@@ -78,10 +85,10 @@ class InstallServerTests(unittest.TestCase):
     def assert_install_stops_before_writes(self, message, *, force, accept_eula=False):
         args = Namespace(target=self.instance, skip_neoforge=False, force=force,
                          allow_missing=False, accept_eula=accept_eula)
-        expected = {"mods/locked.jar": {}}
+        expected = {"mods/locked.jar": {"source": None}}
         with patch("verify_pack.load_lock", return_value={"server": expected}), \
                 patch.object(install_server, "install_neoforge") as neoforge, \
-                patch.object(install_server, "fetch_mods") as fetch:
+                patch.object(install_server, "stage_mod") as fetch:
             with self.assertRaisesRegex(ValueError, message):
                 install_server.install(args)
             neoforge.assert_not_called()
@@ -260,6 +267,165 @@ class InstallServerTests(unittest.TestCase):
         self.assertEqual(url, "https://cdn.modrinth.com/data/a.jar")
         self.assertEqual(hashes, expected_hashes)
         self.assertEqual(size, len(good))
+
+    def jar_entry(self, name, contents, *, manual=False, with_sha512=False):
+        source = None if manual else {"provider": "modrinth", "url": f"https://cdn.modrinth.com/{name}"}
+        if with_sha512:
+            source["sha512"] = hashlib.sha512(contents).hexdigest()
+        return {"side": "server", "path": f"mods/{name}", "source": source,
+                "sha256": hashlib.sha256(contents).hexdigest()}
+
+    def install_jars(self, entries, *, allow_missing=False, skip_neoforge=True):
+        args = Namespace(target=self.instance, skip_neoforge=skip_neoforge, force=False,
+                         allow_missing=allow_missing, accept_eula=False)
+        with patch("verify_pack.load_lock", return_value={"server": {entry["path"]: entry for entry in entries}}), \
+                patch("sys.stdout", io.StringIO()):
+            return install_server.install(args)
+
+    def test_manual_preflight_rejects_missing_and_corrupt_before_work(self):
+        manual = self.jar_entry("manual.jar", b"locked", manual=True)
+        auto = self.jar_entry("auto.jar", b"downloadable")
+        target = self.instance / manual["path"]
+        for corrupt in (False, True):
+            with self.subTest(corrupt=corrupt):
+                if corrupt:
+                    target.parent.mkdir(parents=True)
+                    target.write_bytes(b"corrupt")
+                with patch.object(install_server, "install_neoforge") as neoforge, \
+                        patch.object(install_server, "stage_mod") as stage, \
+                        patch("sys.stderr", io.StringIO()) as errors:
+                    self.assertEqual(self.install_jars([auto, manual], allow_missing=corrupt, skip_neoforge=False), 1)
+                neoforge.assert_not_called()
+                stage.assert_not_called()
+                self.assertIn("Manual install:", errors.getvalue())
+                self.assertIn("SHA256 mismatch:" if corrupt else "missing:", errors.getvalue())
+                self.assertFalse(self.target.exists())
+
+    def test_failed_download_discards_successfully_staged_replacement(self):
+        good = self.jar_entry("good.jar", b"new")
+        bad = self.jar_entry("bad.jar", b"valid", with_sha512=True)
+        bad["source"]["sha512"] = hashlib.sha512(b"different").hexdigest()
+        target = self.instance / good["path"]
+        target.parent.mkdir(parents=True)
+        target.write_bytes(b"old")
+        staged = Event()
+        original_stage = install_server.stage_mod
+
+        def tracked_stage(entry, mods, staging):
+            result = original_stage(entry, mods, staging)
+            if entry == good:
+                self.assertEqual(result[0].read_bytes(), b"new")
+                staged.set()
+            return result
+
+        def respond(request, timeout):
+            if request.full_url == good["source"]["url"]:
+                return JarResponse(b"new")
+            self.assertTrue(staged.wait(2), "good download was not staged")
+            self.assertEqual(target.read_bytes(), b"old")
+            return JarResponse(b"valid")
+
+        with patch.object(install_server, "urlopen", side_effect=respond), \
+                patch.object(install_server, "stage_mod", side_effect=tracked_stage):
+            with self.assertRaisesRegex(ValueError, r"mods/bad\.jar.*SHA512 mismatch"):
+                self.install_jars([good, bad])
+        self.assertEqual(target.read_bytes(), b"old")
+        self.assertEqual(list(target.parent.iterdir()), [target])
+        self.assertFalse(self.target.exists())
+
+    def test_success_preserves_matching_jar_and_computes_only_required_digests(self):
+        cached = self.jar_entry("cached.jar", b"cached")
+        replaced = self.jar_entry("replaced.jar", b"new", with_sha512=True)
+        added = self.jar_entry("added.jar", b"added")
+        manual = self.jar_entry("manual.jar", b"manual", manual=True)
+        matched = self.instance / cached["path"]
+        old = self.instance / replaced["path"]
+        matched.parent.mkdir(parents=True)
+        matched.write_bytes(b"cached")
+        old.write_bytes(b"old")
+        cached_inode = matched.stat().st_ino
+        responses = {replaced["source"]["url"]: b"new", added["source"]["url"]: b"added"}
+
+        def respond(request, timeout):
+            return JarResponse(responses[request.full_url])
+
+        with patch.object(install_server, "urlopen", side_effect=respond) as urlopen, \
+                patch.object(install_server.hashlib, "new", wraps=hashlib.new) as digest, \
+                patch("verify_pack.verify", wraps=verify_pack.verify) as verify, \
+                patch("sys.stderr", io.StringIO()) as errors:
+            self.assertEqual(self.install_jars([cached, replaced, added, manual], allow_missing=True), 0)
+        self.assertCountEqual([call.args[0] for call in digest.call_args_list], ["sha256"] * 4 + ["sha512"] * 2)
+        self.assertEqual(urlopen.call_count, 2)
+        verify.assert_called_once()
+        self.assertIn("missing: mods/manual.jar (allowed manual install)", errors.getvalue())
+        self.assertEqual(matched.stat().st_ino, cached_inode)
+        self.assertEqual(old.read_bytes(), b"new")
+        self.assertEqual((self.instance / added["path"]).read_bytes(), b"added")
+        self.assertCountEqual([path.name for path in matched.parent.iterdir()], ["cached.jar", "replaced.jar", "added.jar"])
+
+    def test_failed_final_verification_restores_replaced_and_removes_new_jar(self):
+        replaced = self.jar_entry("replaced.jar", b"new")
+        added = self.jar_entry("added.jar", b"new")
+        manual = self.jar_entry("manual.jar", b"manual", manual=True)
+        old = self.instance / replaced["path"]
+        new = self.instance / added["path"]
+        old.parent.mkdir(parents=True)
+        old.write_bytes(b"old")
+        (self.instance / manual["path"]).write_bytes(b"manual")
+        real_verify = verify_pack.verify
+
+        def reject_installed(instance, expected):
+            self.assertEqual(old.read_bytes(), b"new")
+            self.assertEqual(new.read_bytes(), b"new")
+            (self.instance / manual["path"]).write_bytes(b"externally corrupted")
+            return real_verify(instance, expected)
+
+        with patch.object(install_server, "urlopen", side_effect=lambda *args, **kwargs: JarResponse(b"new")), \
+                patch("verify_pack.verify", side_effect=reject_installed) as verify, \
+                patch("sys.stderr", io.StringIO()) as errors:
+            self.assertEqual(self.install_jars([replaced, added, manual], allow_missing=True), 1)
+        verify.assert_called_once()
+        self.assertIn("SHA256 mismatch: mods/manual.jar", errors.getvalue())
+        self.assertEqual(old.read_bytes(), b"old")
+        self.assertCountEqual([path.name for path in old.parent.iterdir()], ["replaced.jar", "manual.jar"])
+
+    def test_failed_second_replace_restores_first_jar(self):
+        first = self.jar_entry("first.jar", b"new")
+        second = self.jar_entry("second.jar", b"new")
+        targets = [self.instance / entry["path"] for entry in (first, second)]
+        mods = targets[0].parent
+        mods.mkdir(parents=True)
+        for target in targets:
+            target.write_bytes(target.name.encode())
+        real_replace = Path.replace
+
+        def replace(pending, target):
+            if target == targets[1]:
+                self.assertEqual(targets[0].read_bytes(), b"new")
+                raise OSError("simulated second replacement failure")
+            return real_replace(pending, target)
+
+        with patch.object(install_server, "urlopen", side_effect=lambda *args, **kwargs: JarResponse(b"new")), \
+                patch.object(Path, "replace", replace):
+            with self.assertRaisesRegex(OSError, "simulated second replacement failure"):
+                self.install_jars([first, second])
+        for target in targets:
+            self.assertEqual(target.read_bytes(), target.name.encode())
+        self.assertCountEqual(list(mods.iterdir()), targets)
+
+    def test_fetch_mods_returns_all_build_digests_for_download_and_cache_hit(self):
+        contents = b"build artifact"
+        entry = self.jar_entry("build.jar", contents)
+        self.instance.mkdir()
+        target = self.instance / "build-cache"
+        result = {("server", entry["path"]): (entry["source"]["url"], {
+            "sha1": hashlib.sha1(contents).hexdigest(), "sha256": hashlib.sha256(contents).hexdigest(),
+            "sha512": hashlib.sha512(contents).hexdigest(),
+        }, len(contents))}
+        with patch.object(install_server, "urlopen", return_value=JarResponse(contents)) as urlopen:
+            self.assertEqual(install_server.fetch_mods([entry], lambda entry: target, strict_cache=True), result)
+            self.assertEqual(install_server.fetch_mods([entry], lambda entry: target, strict_cache=True), result)
+        urlopen.assert_called_once()
 
 
 if __name__ == "__main__":

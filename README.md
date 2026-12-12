@@ -9,7 +9,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 - 本机客户端和新实例预设已用 Vanilla Ultra 0.9 替换 Stay True。已核对资源包文件和启用顺序，Create Ultra 2.8 优先。LabPBR 显示效果与帧时间待[首测](#首测清单)。
 - 双端移除 Harvest Sweep，收割、食物和燃料提示统一用 Quark。旧实例退出游戏后移出 `mods/harvestsweep-1.0.3-1.21.1-neoforge.jar`，客户端另按[物品提示说明](#功能与资源重叠)关闭重复提示。收割范围与提示显示待实测。
 - 本机客户端和内测服已移除 Sable: MaidRagdoll 及 RagdollLib。内测服已冷备并用原世界重启，游戏列表查询正常，女仆跟随登船待联测。其他旧实例请退出游戏，从 `mods/` 移出 `sablemaidragdoll-2.3.3-beta-hotfix.jar` 和 `sableragdolllib-1.6-beta.jar`。
-- 新客户端把远景处理设为 2 个工作线程，单人世界沿用专服的[铁路规划预设](#infinite-railways)，缩小首次扫描范围。已有实例保留原配置，帧时间和单人开图耗时待实测。
+- 新客户端让远景处理和铁路规划后台线程自动按硬件分配；单人世界沿用专服的铁路规划范围预设，缩小首次扫描范围。已有实例保留原配置，帧时间和单人开图耗时待实测。
 - 当前锁定清单共 261 条。194 个 JAR 为双端，47 个仅客户端，2 个仅服务端（Vouch、Heracles 官方版），另有 18 个客户端外置包。客户端应有 241 个 JAR 和 18 个锁定包，标准服务端应有 196 个 JAR。游戏内项目见首测清单。[锁定清单](pack.lock.json)
 - 内测服已于 12-11 用 ReTerraForged: From the Ashes（FTA）重新开世界，全程使用收紧地表裂隙后的预设，旧世界已归档。登录需要正版验证和 Vouch 0.4.1 的本服独立密码。
 - BlueMap 移出标准服务端配装，内测服在清单之外单独保留一份，网页地图 `map.p3l.me` 已恢复。BlueMap 只在区域文件保存后更新，已保存的区块才会上地图，预生成的区块和玩家新走到的区域要等保存后才陆续上地图。带 BlueMap 的这次启动没有再触发看门狗。见[已知问题与补丁](#已知问题与补丁)。
@@ -27,7 +27,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 
 服务端安装脚本给新建的 `server.properties` 写入 `difficulty=normal`，已有实例需自行确认这一项；内测服已改为普通。移除 Moonlight 后，睡眠跳过夜晚的比例、Millager 野外戍民巡逻队和 Promaid 殉道坛生成沿用原版及各模组自身的默认值，已有世界保留这几项的存档值。
 
-进服时服务器会提示下载补充汉化包，接受后自动下载并启用，拒绝也能正常进服。这个包有 142 个命名空间、9,221 条简体中文条目。I18n 会自动更新，部分译名可能随资源包优先级变化。约 2,400 条合并自 CFPA 待合并 PR 和其他整合包的公开汉化，其余由本整合包自行翻译。包以 CC BY-NC-SA 4.0 发布，来源和许可见 [CREDITS](translations/zh_cn/CREDITS.md)。源文件在 `translations/zh_cn/`，单人游戏不会自动加载，需要时可从 Release 下载 `*-zh_cn-*.zip` 放进 `resourcepacks/`。
+进服时服务器会提示下载补充汉化包，接受后自动下载并启用，拒绝也能正常进服。这个包有 141 个命名空间、9,180 条简体中文条目。I18n 会自动更新，部分译名可能随资源包优先级变化。约 2,400 条合并自 CFPA 待合并 PR 和其他整合包的公开汉化，其余由本整合包自行翻译。包以 CC BY-NC-SA 4.0 发布，来源和许可见 [CREDITS](translations/zh_cn/CREDITS.md)。源文件在 `translations/zh_cn/`，单人游戏不会自动加载，需要时可从 Release 下载 `*-zh_cn-*.zip` 放进 `resourcepacks/`。
 
 资源包从下到上依次为 Serilum Mod Translations（Collective 在非英文语言下联网下载的 Serilum 模组译文。原版读取启用列表时这个包还没下载，会把它从列表里删掉，所以整合包预置了它的 `data/serilum/translations/pack.mcmeta`，让它从首次启动起就处于启用状态。首次下载的译文要按 F3+T 或重启后才显示）、模组自带包、Vanilla Ultra、Create Ultra、机械动力附属汉化、Modded Swords x Punchy!、Hyper Punchy、Punchy Swimming Fix、Drigo 3D Lanterns、Just 3D Potions、Animated 3D Wind Charge、Fresh End Crystal、Itemed arrows、Waystones 材质、I18n 汉化、钠汉化、Explorer's Compass 结构汉化。Punchy Swimming Fix 只标了 1.21.9 以后的包格式，内容只有 Punchy 的动作文件；它和结构汉化一样预设为「不兼容仍启用」。
 
@@ -58,6 +58,8 @@ I18n 汉化包由 I18n Update Mod 在运行时生成，不计入锁定清单的�
 
 实例根目录 `datapacks/` 里的 4 个 ZIP 需手动启用，其中 `reterraforged-preset-1.21.1.zip` 是与内测服相同的 FTA 地形预设。单人新世界在「创建世界 → 更多 → 数据包」拖入 ZIP，世界类型保持默认，专服放进世界目录的 `datapacks/`。已有世界只在新区块生成这些结构。FTA 隔离服已验证三个包共同加载、重启和退出正常，能定位高塔和熊猫神殿。废弃传送门定位及单人导入见[首测清单](#首测清单)。
 
+服务端安装器先核对手动安装项，再将需要更新的模组下载到临时目录。整批校验通过后才替换 JAR，替换或最终校验失败时尝试恢复原 JAR。回滚不包括 NeoForge、配置和世界，升级前仍需停服备份。
+
 安装脚本只补齐 `user_jvm_args.txt` 中缺少的 Country Roads 参数。已有的 `-Dcountryroads.scanThreads` 和 `-Dcountryroads.deferAll` 即使用单引号或双引号包住整项，也保留自定义值。旧版脚本若已追加重复项，升级前请删掉多余的默认值。
 
 ### 校验已有实例
@@ -74,11 +76,11 @@ python3 -B verify_pack.py pack.lock.json server "$SERVER_INSTANCE"
 - 推送到 `main` 且改了 `pack.lock.json`、`overrides/`、`translations/`、`licenses/`、`tools/`、`verify_pack.py` 或 `.github/workflows/release.yml` 时，GitHub Actions 重新构建并更新滚动的 `latest` Release。推送 `v*` 标签会生成对应版本的 Release，也可以手动触发。
 - 本地构建用 `python3 -B tools/build_release.py`，产物在 `dist/`。
 - 补充汉化包随 Release 单独发布，文件名为 `modpack-neoforge-1.21.1-zh_cn-<SHA-1 前 12 位>.zip`。发布更新时保留旧汉化包，已有服务器配置仍可下载原版本。
-- 发布前运行 `python3 -B -m unittest discover -s tests`。用 Java 21 从本次生成的 ZIP 安装后，按「校验已有实例」核对服务端 JAR，并检查世界 `datapacks/` 下的 FTA 预设与仓库一致。
+- 发布流程先运行 `python3 -B -m unittest discover -s tests`，构建后用 Java 21 从服务端 ZIP 安装到临时目录，按仓库清单校验服务端 JAR，并逐字节比对世界 `datapacks/` 下的 FTA 预设。任一步失败就停止发布。此步骤不启动游戏服。
 - Release 附带版本号的客户端 `.mrpack`、服务端 ZIP 和 Heracles 补丁 JAR，补丁的 MIT 许可证在 Release 正文。其余模组用官方下载地址。构建核对锁定的 SHA-256 和清单中已有的 SHA-512，再从实际下载的文件计算 `.mrpack` 索引所需的 SHA-1 和 SHA-512。
 - `main` 的 `latest` Release 额外提供固定文件名 `modpack-neoforge-1.21.1.mrpack`，内容与同次构建的带版本号附件完全相同。更新 Release 时清理旧整合包附件，保留旧包引用的补丁 JAR。[下载最新发布的客户端整合包](https://github.com/p33333333333333l/modpack-neoforge-1.21.1/releases/download/latest/modpack-neoforge-1.21.1.mrpack)
 - 构建从 `latest` 下载并校验 Heracles 补丁。发布时保留摘要相同的补丁附件，补丁内容有变化时使用新文件名。若误删 `latest`，先恢复 Release 及补丁 JAR，再触发构建。
-- 两端预置文件按实例根目录的相对路径放入 `overrides/client/` 或 `overrides/server/`。构建前会检查两端共用的 FTA 预设、`infiniterailways-common.toml` 和 `promaid-common.toml`，缺失、同名目录或符号链接都会中止构建。
+- 两端预置文件按实例根目录的相对路径放入 `overrides/client/` 或 `overrides/server/`。构建前会检查两端各自的铁路配置，以及共用的 FTA 预设和 `promaid-common.toml`，缺失、同名目录或符号链接都会中止构建。
 - CurseForge CDN 优先用 `edge.forgecdn.net`。Spice of Life: Carrot Edition 的 `/files/7374/098/` 曾返回 403，改用 `edge.forgecdn.net/files/7374/98/` 可下载。
 
 ## 服务器维护
@@ -124,11 +126,11 @@ Create: Infinite Railways 0.3.1 和前置 Railways Untold 1.2.2 装在两端，�
 | `useMainLines` | false | 主干线按半径 30000 设计，缩到 8000 后一条都规划不出来。关闭后相邻车站直连。 |
 | `maxConnectDist` | 4000 | 相邻车站直连的最远距离。 |
 | `avoidStructures` | false | 开启后要逐个核对约 9 万个结构，预计 6 小时以上。 |
-| `backgroundThreads` | 4 | 扫描与寻路用 4 个后台线程，替代自动分配。 |
+| `backgroundThreads` | 单人 `0`，专服 `4` | 单人由模组自动分配，专服固定 4 个后台线程。 |
 
-构建时把专服配置放入客户端的 `configureddefaults/config/`。单人首次规划半径从 30,000 格降至 8,000 格，按半径平方估算，覆盖面积约为原来的 7%。这是范围变化，不代表耗时同比缩短。线路随探索分批规划，不再主动绕开非村庄结构。联机仍由专服决定线路。
+客户端线程数使用模组的自动分配；单人首次规划半径从 30,000 格降至 8,000 格，按半径平方估算，覆盖面积约为原来的 7%。这是范围变化，不代表耗时同比缩短。线路随探索分批规划，不再主动绕开非村庄结构。联机仍由专服决定线路。
 
-已有实例不会覆盖 `config/infiniterailways-common.toml`。要沿用新预设，先退出游戏，备份单人存档和原配置，再用新版包中 `configureddefaults/config/` 下的同名文件替换它。这个改动会影响该实例所有单人世界后续规划的线路，想保留旧规划规则请另建实例。
+已有实例不会覆盖 `config/infiniterailways-common.toml`。要沿用新预设，先退出游戏，备份单人存档和原配置，再将规划半径和线路选项同步到该文件；这个改动会影响该实例所有单人世界后续规划的线路，想保留旧规划规则请另建实例。
 
 - 规划在后台线程运行，结果随停服存盘，重启不用重扫。
 - 12-11 新世界首次联机后完成第一轮规划，当时站名数据有 5 条，后续探索时仍观察到规划线程。出生点周围 1,000 格半径内，新旧世界每千个完整区块分别有 115 和 119 个含轨道方块，单计 Create 轨道则是 17 和 4 个。统计含地下轨道，地表线路是否连通仍需试车。
@@ -150,7 +152,7 @@ Create: Infinite Railways 0.3.1 和前置 Railways Untold 1.2.2 装在两端，�
 
 Diorama 提示改用处理器绘图时，影响的是客户端帧率。
 
-新客户端仍默认关闭 Distant Horizons 渲染。开启后，远景处理使用 2 个工作线程，减少与游戏争用 CPU，代价是远景补齐更慢。已有实例可退出游戏后，在 `config/DistantHorizons.toml` 的 `[common.multiThreading]` 下把 `numberOfThreads` 改为 `2`，记下原值以便恢复。对照测试时保持光影、视距和路线相同，开启远景后比较帧时间尖峰和远景补齐耗时；只有尖峰减少且未出现持续空洞才算通过。
+新客户端默认关闭 Distant Horizons 渲染，不预设线程数，由模组按硬件选择默认值。已有实例如需恢复自动分配，先退出游戏并备份配置，删除 `config/DistantHorizons.toml` 中 `[common.multiThreading]` 下的 `numberOfThreads` 一行，再把 `config/infiniterailways-common.toml` 中 `[Performance]` 下的 `backgroundThreads` 设为 `0`。重启后核对这两项，保持光影、视距和路线相同，开启远景后比较帧时间尖峰和远景补齐耗时。
 
 12-10 线程转储显示，玩家进服后 Country Roads 的 `CountryRoads-scan` 线程会长时间占满 CPU。它为规划道路反复计算村庄和结构位置，每次都调用 FTA 的地形计算，结果不跨会话保存，每次进服都重算。扫描线程数默认是 CPU 核心数的一半，可用 `-Dcountryroads.scanThreads` 调整。
 

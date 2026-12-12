@@ -2,6 +2,3 @@ _version = 6
 
 [client]
 	quickEnableRendering = false
-
-[common.multiThreading]
-	numberOfThreads = 2

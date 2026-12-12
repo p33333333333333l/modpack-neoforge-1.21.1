@@ -22,6 +22,7 @@ from urllib.request import Request, urlopen
 
 BUNDLE = Path(__file__).resolve().parent
 CHUNK = 1024 * 1024
+BUILD_HASHES = ("sha1", "sha256", "sha512")
 # From the official NeoForge Maven .jar.sha256 sidecar for each installer.
 NEOFORGE_INSTALLER_SHA256 = {
     "21.1.268": "6e9da1f350ab34b303ebdec2d446389bd176632d84b61f7ba52eb5a80086c8ff",
@@ -51,8 +52,8 @@ def source_url(entry):
     return urlunsplit((parts.scheme, parts.netloc, path, query, ""))
 
 
-def hash_stream(stream, output=None):
-    hashes = {name: hashlib.new(name) for name in ("sha1", "sha256", "sha512")}
+def hash_stream(stream, output=None, *, algorithms=BUILD_HASHES):
+    hashes = {name: hashlib.new(name) for name in algorithms}
     size = 0
     while chunk := stream.read(CHUNK):
         size += len(chunk)
@@ -69,8 +70,10 @@ def check_hashes(hashes, expected):
             raise ValueError(f"{name.upper()} mismatch (expected {digest}, got {hashes[name]})")
 
 
-def download(url, target, expected):
+def download(url, target, expected, *, algorithms=None):
     """Verify bytes before replacing the target, and retry transient transfer errors."""
+    if algorithms is None:
+        algorithms = expected
     request = Request(url, headers={"User-Agent": "modpack-neoforge-1.21.1 release downloader"})
     for attempt in range(3):
         try:
@@ -80,7 +83,7 @@ def download(url, target, expected):
                     with urlopen(request, timeout=45) as stream:
                         if urlsplit(stream.geturl()).scheme != "https":
                             raise ValueError("download redirected away from HTTPS")
-                        hashes, size = hash_stream(stream, output)
+                        hashes, size = hash_stream(stream, output, algorithms=algorithms)
                     check_hashes(hashes, expected)
                     output.close()
                     pending.replace(target)
@@ -108,8 +111,7 @@ def regular_file_mode(path):
     return mode
 
 
-def fetch_mod(entry, target, *, strict_cache=False):
-    url = source_url(entry)
+def mod_hashes(entry):
     expected = {"sha256": entry["sha256"].lower()}
     source = entry["source"]
     if "sha512" in source:
@@ -117,6 +119,12 @@ def fetch_mod(entry, target, *, strict_cache=False):
         if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-fA-F]{128}", digest):
             raise ValueError(f"{entry['path']}: invalid source SHA-512")
         expected["sha512"] = digest.lower()
+    return expected
+
+
+def fetch_mod(entry, target, *, strict_cache=False):
+    url = source_url(entry)
+    expected = mod_hashes(entry)
     try:
         if regular_file_mode(target) is not None:
             with target.open("rb") as stream:
@@ -127,17 +135,16 @@ def fetch_mod(entry, target, *, strict_cache=False):
             except ValueError:
                 if strict_cache:
                     raise
-        hashes, size = download(url, target, expected)
+        hashes, size = download(url, target, expected, algorithms=BUILD_HASHES)
         return url, hashes, size
     except (ValueError, OSError, HTTPException) as exc:
         raise ValueError(f"{entry['path']} ({url}): {exc}") from exc
 
 
-def fetch_mods(entries, target_for, *, strict_cache=False):
+def run_mod_jobs(entries, submit):
     results, errors = {}, []
     with ThreadPoolExecutor(max_workers=10) as pool:
-        jobs = [(entry, pool.submit(fetch_mod, entry, target_for(entry), strict_cache=strict_cache))
-                for entry in entries if entry["source"] is not None]
+        jobs = [(entry, submit(pool, entry)) for entry in entries if entry["source"] is not None]
         for entry, job in jobs:
             try:
                 results[entry["side"], entry["path"]] = job.result()
@@ -146,6 +153,71 @@ def fetch_mods(entries, target_for, *, strict_cache=False):
     if errors:
         raise ValueError(f"{len(errors)} mod download(s) failed:\n" + "\n".join(errors))
     return results
+
+
+def fetch_mods(entries, target_for, *, strict_cache=False):
+    return run_mod_jobs(entries, lambda pool, entry: pool.submit(
+        fetch_mod, entry, target_for(entry), strict_cache=strict_cache))
+
+
+def stage_mod(entry, mods, staging):
+    url = source_url(entry)
+    expected = mod_hashes(entry)
+    target = mods / Path(entry["path"]).name
+    pending = staging / target.name
+    try:
+        if regular_file_mode(target) is not None:
+            with target.open("rb") as stream:
+                hashes, _ = hash_stream(stream, algorithms=expected)
+            if hashes == expected:
+                return None
+        download(url, pending, expected)
+        return pending, target
+    except (ValueError, OSError, HTTPException) as exc:
+        raise ValueError(f"{entry['path']} ({url}): {exc}") from exc
+
+
+@contextmanager
+def publish_mods(changes, mods):
+    """Keep the old JARs until the published instance passes verification."""
+    backups = Path(tempfile.mkdtemp(prefix=".jar-backups-", dir=mods)) if changes else None
+    originals = {}
+    published = []
+    committed = False
+
+    def commit():
+        nonlocal committed
+        committed = True
+
+    try:
+        for _, target in changes:
+            if regular_file_mode(target) is None:
+                continue
+            backup = backups / target.name
+            try:
+                os.link(target, backup)
+            except OSError:
+                shutil.copy2(target, backup)
+            originals[target] = backup
+        for pending, target in changes:
+            pending.replace(target)
+            published.append(target)
+        yield commit
+    finally:
+        rollback_errors = []
+        if not committed:
+            for target in reversed(published):
+                try:
+                    if target in originals:
+                        originals[target].replace(target)
+                    else:
+                        target.unlink(missing_ok=True)
+                except OSError as exc:
+                    rollback_errors.append(str(exc))
+        if rollback_errors:
+            raise OSError(f"JAR rollback failed; recovery directory: {backups}\n" + "\n".join(rollback_errors))
+        if backups is not None:
+            shutil.rmtree(backups)
 
 
 def instance_path(instance, relative):
@@ -352,10 +424,38 @@ def ensure_jvm_args(path):
         print(f"Added {' '.join(missing)} to {path.name}")
 
 
+def check_manual_mods(instance, manual):
+    from verify_pack import sha256_of
+
+    errors = []
+    for relative, entry in sorted(manual.items()):
+        target = instance / relative
+        if regular_file_mode(target) is None:
+            errors.append(f"missing: {relative}")
+            continue
+        wanted, got = entry["sha256"].lower(), sha256_of(target)
+        if wanted != got:
+            errors.append(f"SHA256 mismatch: {relative} (expected {wanted}, got {got})")
+    return errors
+
+
+def report_mod_errors(instance, manual, errors, allowed):
+    for path, entry in sorted(manual.items()):
+        if any(error == f"missing: {path}" or error.startswith((f"SHA256 mismatch: {path} (",
+                                                                f"not a regular JAR file: {path}"))
+               for error in errors):
+            print(f"Manual install: obtain the exact locked JAR and place it at {instance / path} "
+                  f"(SHA-256 {entry['sha256']}).", file=sys.stderr)
+    for error in errors:
+        print(error + (" (allowed manual install)" if error in allowed else ""), file=sys.stderr)
+
+
 def install(args):
     from verify_pack import BASELINE, load_lock, verify
 
     expected = load_lock(BUNDLE / "pack.lock.json")["server"]
+    manual = {path: entry for path, entry in expected.items() if entry["source"] is None}
+    allowed = {f"missing: {path}" for path in manual} if args.allow_missing else set()
     instance = args.target.resolve()
     mods = instance_path(instance, "mods")
     check_mod_targets(instance, mods, expected)
@@ -365,31 +465,31 @@ def install(args):
     regular_file_mode(instance_path(instance, "user_jvm_args.txt"))
     if args.accept_eula:
         regular_file_mode(instance_path(instance, "eula.txt"))
+    errors = check_manual_mods(instance, manual)
+    if any(error not in allowed for error in errors):
+        report_mod_errors(instance, manual, errors, allowed)
+        return 1
+
     mods.mkdir(parents=True, exist_ok=True)
     if not args.skip_neoforge:
         install_neoforge(instance, BASELINE["neoforge"])
-    fetched = fetch_mods(expected.values(), lambda entry: instance / entry["path"])
-    print(f"Checked {len(fetched)} downloadable server JAR(s)")
-    apply_overrides(instance, overrides, args.force)
-    ensure_jvm_args(instance_path(instance, "user_jvm_args.txt"))
-    update_server_properties(instance_path(instance, "server.properties"), pack_properties)
+    with tempfile.TemporaryDirectory(prefix=".jar-staging-", dir=mods) as directory:
+        staging = Path(directory)
+        staged = run_mod_jobs(expected.values(), lambda pool, entry: pool.submit(stage_mod, entry, mods, staging))
+        changes = [change for change in staged.values() if change is not None]
+        print(f"Checked {len(staged)} downloadable server JAR(s)")
+        apply_overrides(instance, overrides, args.force)
+        ensure_jvm_args(instance_path(instance, "user_jvm_args.txt"))
+        update_server_properties(instance_path(instance, "server.properties"), pack_properties)
 
-    manual = {path for path, entry in expected.items() if entry["source"] is None}
-    errors = verify(instance, expected)
-    for path in sorted(manual):
-        if any(error == f"missing: {path}" or error.startswith((f"SHA256 mismatch: {path} (",
-                                                                f"not a regular JAR file: {path}"))
-               for error in errors):
-            print(f"Manual install: obtain the exact locked JAR and place it at {instance / path} "
-                  f"(SHA-256 {expected[path]['sha256']}).", file=sys.stderr)
-    allowed = {f"missing: {path}" for path in manual} if args.allow_missing else set()
-    for error in errors:
-        print(error + (" (allowed manual install)" if error in allowed else ""), file=sys.stderr)
-    if any(error not in allowed for error in errors):
-        return 1
-
-    if args.accept_eula:
-        instance_path(instance, "eula.txt").write_text("eula=true\n", encoding="utf-8")
+        with publish_mods(changes, mods) as commit:
+            errors = verify(instance, expected)
+            report_mod_errors(instance, manual, errors, allowed)
+            if any(error not in allowed for error in errors):
+                return 1
+            if args.accept_eula:
+                instance_path(instance, "eula.txt").write_text("eula=true\n", encoding="utf-8")
+            commit()
     print(f"server: verified {len(expected) - len(errors)} of {len(expected)} locked JAR(s)")
     return 0
 

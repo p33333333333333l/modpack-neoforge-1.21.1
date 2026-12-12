@@ -1,0 +1,15 @@
+[Network]
+	useMainLines = false
+	maxConnectDist = 4000
+
+[MainLines]
+	hubSpacing = 3500
+	maxCrossingDist = 3000
+
+[Scanning]
+	precomputeRadius = 8000
+	rescanDistance = 4000
+
+[Performance]
+	backgroundThreads = 0
+	avoidStructures = false
