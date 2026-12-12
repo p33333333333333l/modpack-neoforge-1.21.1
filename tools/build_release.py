@@ -210,8 +210,8 @@ def build():
     notes_asset = "RELEASE_NOTES.md"
     for source_rel, _ in CLIENT_SHARED_FROM_SERVER:
         source = ROOT / "overrides" / "server" / source_rel
-        if not source.exists() or source.is_symlink():
-            raise ValueError(f"missing required server override: overrides/server/{source_rel}")
+        if not source.is_file() or source.is_symlink():
+            raise ValueError(f"expected a regular server override file: overrides/server/{source_rel}")
     CACHE.mkdir(exist_ok=True)
     downloads = fetch_mods(entries, lambda entry: CACHE / entry["sha256"].lower(), strict_cache=True)
     computed = sum(entry["source"] is not None and "sha512" not in entry["source"] for entry in entries)

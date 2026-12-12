@@ -135,6 +135,14 @@ class InstallServerTests(unittest.TestCase):
             install_server.ensure_jvm_args(path)
         self.assertEqual(path.read_bytes(), original + b"-Dcountryroads.deferAll=true\n")
 
+    def test_quoted_jvm_args_keep_custom_values(self):
+        path = self.instance / "user_jvm_args.txt"
+        path.parent.mkdir(parents=True)
+        original = b'"-Dcountryroads.scanThreads=6"\n\'-Dcountryroads.deferAll=false\'\n'
+        path.write_bytes(original)
+        install_server.ensure_jvm_args(path)
+        self.assertEqual(path.read_bytes(), original)
+
     def test_failed_jvm_args_write_keeps_original(self):
         path = self.instance / "user_jvm_args.txt"
         path.parent.mkdir(parents=True)

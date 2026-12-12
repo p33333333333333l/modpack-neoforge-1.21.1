@@ -333,18 +333,14 @@ JVM_ARGS = ("-Dcountryroads.scanThreads=3", "-Dcountryroads.deferAll=true")
 def ensure_jvm_args(path):
     mode = regular_file_mode(path)
     text = path.read_bytes() if mode is not None else b""
-    tokens = []
+    keys = set()
     for line in text.splitlines():
-        for token in line.split():
-            if token.startswith(b"#"): 
+        # Keep quoted arguments together, including spaces and '#' in values.
+        for token in re.findall(rb'''(?:[^\s'"#]+|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')+|#''', line):
+            if token == b"#":
                 break
-            tokens.append(token)
-    missing = []
-    for arg in JVM_ARGS:
-        key = (arg.split("=", 1)[0] + "=").encode("ascii") if "=" in arg else None
-        exact = arg.encode("ascii")
-        if not any(token.startswith(key) if key else token == exact for token in tokens):
-            missing.append(arg)
+            keys.add(token.partition(b"=")[0].replace(b'"', b'').replace(b"'", b''))
+    missing = [arg for arg in JVM_ARGS if arg.partition("=")[0].encode("ascii") not in keys]
     if missing:
         newline = b"\r\n" if b"\r\n" in text else b"\n"
         with atomic_output(path, mode) as output:

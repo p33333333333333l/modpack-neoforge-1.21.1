@@ -12,6 +12,18 @@ def _sha256(data):
 
 
 class LockTests(unittest.TestCase):
+    def test_case_collisions_are_checked_per_side(self):
+        client = dict(path="mods/A.jar", side="client", version="1", sha256="0" * 64, source=None)
+        server = dict(client, path="mods/a.jar", side="server")
+        with TemporaryDirectory() as directory:
+            lock = Path(directory) / "pack.lock.json"
+            lock.write_text(json.dumps(dict(BASELINE, files=[client, server])), encoding="utf-8")
+            self.assertIn("mods/A.jar", load_lock(lock)["client"])
+            server["side"] = "both"
+            lock.write_text(json.dumps(dict(BASELINE, files=[client, server])), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "duplicate client target"):
+                load_lock(lock)
+
     def test_each_side_requires_at_least_one_jar(self):
         jar = {"path": "mods/example.jar", "version": "1", "sha256": "0" * 64, "source": None}
         pack = dict(jar, side="client", path="resourcepacks/example.zip")

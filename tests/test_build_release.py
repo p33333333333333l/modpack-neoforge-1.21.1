@@ -76,6 +76,19 @@ class TranslationPackTests(unittest.TestCase):
 
 
 class BuildReleaseTests(unittest.TestCase):
+    def test_required_preset_cannot_be_a_directory(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            (root / "overrides/server" / build_release.SERVER_PRESET).mkdir(parents=True)
+            with patch.object(build_release, "ROOT", root), \
+                    patch.object(build_release, "release_version", return_value=("v1", "v1")), \
+                    patch("verify_pack.load_lock", return_value={}), \
+                    patch.object(build_release, "fetch_mods") as fetch, \
+                    patch.object(build_release.sys, "path", list(build_release.sys.path)):
+                with self.assertRaisesRegex(ValueError, "regular server override file: .*reterraforged"):
+                    build_release.build()
+                fetch.assert_not_called()
+
     def test_make_index_sets_env_and_skips_null_source(self):
         entries = [
             {"side": "both", "path": "mods/both.jar", "source": {"provider": "modrinth"}},

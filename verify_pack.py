@@ -30,6 +30,7 @@ def load_lock(path):
         raise ValueError("lock files must be an array")
 
     by_side = {side: {} for side in SIDES}
+    seen = set()
     for index, entry in enumerate(lock["files"]):
         label = f"files[{index}]"
         if not isinstance(entry, dict):
@@ -52,10 +53,11 @@ def load_lock(path):
         ):
             raise ValueError(f"{label}.source must be an object or null")
         for applicable in SIDES if side == "both" else (side,):
-            targets = by_side[applicable]
-            if target in targets:
+            identity = (applicable, target.casefold())
+            if identity in seen:
                 raise ValueError(f"duplicate {applicable} target: {target}")
-            targets[target] = entry
+            seen.add(identity)
+            by_side[applicable][target] = entry
     for side, targets in by_side.items():
         if not any(JAR_PATH.fullmatch(target) for target in targets):
             raise ValueError(f"lock has no {side} JARs")

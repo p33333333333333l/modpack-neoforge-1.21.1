@@ -50,13 +50,15 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · Java **21**。原版风格的�
 | [Hopo Better Ruined Portals](https://modrinth.com/datapack/hIpLSyga/version/LPzbrvx2)（数据包） | 1.4.4b | 废弃传送门改版 |
 | [Panda Temple](https://modrinth.com/datapack/z0qJSbtP/version/iH5FicSI)（数据包） | V1-1.21+ | 竹林熊猫神殿 |
 
-I18n 汉化包由 I18n Update Mod 在运行时生成，不占锁定清单的 17 个外置包。
+I18n 汉化包由 I18n Update Mod 在运行时生成，不计入锁定清单的外置包。
 
 实例根目录 `datapacks/` 里的 4 个 ZIP 需手动启用，其中 `reterraforged-preset-1.21.1.zip` 是与内测服相同的 FTA 地形预设。单人新世界在「创建世界 → 更多 → 数据包」拖入 ZIP，世界类型保持默认，专服放进世界目录的 `datapacks/`。已有世界只在新区块生成这些结构。FTA 隔离服已验证三个包共同加载、重启和退出正常，能定位高塔和熊猫神殿。废弃传送门定位及单人导入见[首测清单](#首测清单)。
 
+安装脚本只补齐 `user_jvm_args.txt` 中缺少的 Country Roads 参数。已有的 `-Dcountryroads.scanThreads` 和 `-Dcountryroads.deferAll` 即使用单引号或双引号包住整项，也保留自定义值。旧版脚本若已追加重复项，升级前请删掉多余的默认值。
+
 ### 校验已有实例
 
-在仓库根目录运行，把参数换成实例目录。脚本只读核对 `mods/` 顶层 JAR 的文件名和 SHA-256，客户端也核对清单内的资源包、光影包和数据包。随包复制的 FTA 预设是预置文件，独立于锁定清单。
+在仓库根目录运行，把参数换成实例目录。脚本只读核对 `mods/` 顶层 JAR 的文件名和 SHA-256，客户端也核对清单内的资源包、光影包和数据包。为兼容不区分大小写的文件系统，同一端的锁定路径不能仅大小写不同。随包复制的 FTA 预设是预置文件，独立于锁定清单。
 
 ```sh
 python3 -B verify_pack.py pack.lock.json client "$CLIENT_INSTANCE"
@@ -72,7 +74,7 @@ python3 -B verify_pack.py pack.lock.json server "$SERVER_INSTANCE"
 - Release 附带版本号的客户端 `.mrpack`、服务端 ZIP 和 Heracles 补丁 JAR，补丁的 MIT 许可证在 Release 正文。其余模组用官方下载地址。构建核对锁定的 SHA-256 和清单中已有的 SHA-512，再从实际下载的文件计算 `.mrpack` 索引所需的 SHA-1 和 SHA-512。
 - `main` 的 `latest` Release 额外提供固定文件名 `modpack-neoforge-1.21.1.mrpack`，内容与同次构建的带版本号附件完全相同。更新 Release 时清理旧整合包附件，保留旧包引用的补丁 JAR。[下载最新发布的客户端整合包](https://github.com/p33333333333333l/modpack-neoforge-1.21.1/releases/download/latest/modpack-neoforge-1.21.1.mrpack)
 - 构建从 `latest` 下载并校验 Heracles 补丁。发布时保留摘要相同的补丁附件，补丁内容有变化时使用新文件名。若误删 `latest`，先恢复 Release 及补丁 JAR，再触发构建。
-- 两端预置文件按实例根目录的相对路径放入 `overrides/client/` 或 `overrides/server/`。
+- 两端预置文件按实例根目录的相对路径放入 `overrides/client/` 或 `overrides/server/`。构建前会检查两端共用的 FTA 预设和 `promaid-common.toml`，缺失、同名目录或符号链接都会中止构建。
 - CurseForge CDN 优先用 `edge.forgecdn.net`。Spice of Life: Carrot Edition 的 `/files/7374/098/` 曾返回 403，改用 `edge.forgecdn.net/files/7374/98/` 可下载。
 
 ## 服务器维护
